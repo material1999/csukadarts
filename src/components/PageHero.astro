@@ -1,0 +1,98 @@
+---
+/**
+ * Dark page header.
+ *
+ * Default: large hero (home page).
+ * compact: smaller header for inner pages, so the content
+ *          starts higher on the screen.
+ */
+interface Props {
+  title: string;
+  subtitle?: string;
+  compact?: boolean;
+}
+
+const { title, subtitle, compact = false } = Astro.props;
+---
+
+<section class:list={["hero", compact && "compact"]}>
+  <div class="hero-inner">
+    <p class="eyebrow">CSUKA UTCA INVITATIONAL MASTERS</p>
+
+    <h1>{title}</h1>
+
+    {subtitle && <p class="subtitle">{subtitle}</p>}
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--dark);
+    color: white;
+    padding: 80px 0 90px;
+  }
+
+  .hero-inner {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .eyebrow {
+    margin: 0 0 10px;
+
+    color: #999;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+  }
+
+  h1 {
+    margin: 0;
+
+    font-size: clamp(42px, 7vw, 82px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+  }
+
+  .subtitle {
+    max-width: 500px;
+    margin: 24px 0 0;
+
+    color: #aaa;
+    font-size: 16px;
+  }
+
+  /* ---------- compact ---------- */
+
+  .hero.compact {
+    padding: 40px 0 44px;
+  }
+
+  .compact h1 {
+    font-size: clamp(32px, 4.5vw, 48px);
+    line-height: 1;
+  }
+
+  .compact .subtitle {
+    margin-top: 12px;
+    font-size: 15px;
+  }
+
+  @media (max-width: 800px) {
+    .hero {
+      padding: 56px 0 64px;
+    }
+
+    .hero.compact {
+      padding: 32px 0 36px;
+    }
+
+    .hero-inner {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
 import DataTable from "../components/DataTable.astro";
 import { getImage } from "astro:assets";
 import fs from "node:fs";
@@ -97,17 +98,10 @@ const standingsRows = await Promise.all(
 
 <Layout>
   <div class="page">
-    <section class="hero">
-      <div class="container">
-        <p class="eyebrow">CSUKA UTCA INVITATIONAL MASTERS</p>
-
-        <h1>{currentSeason} Season</h1>
-
-        <p class="subtitle">
-          Current standings, results and tournament statistics.
-        </p>
-      </div>
-    </section>
+    <PageHero
+      title={`${currentSeason} Season`}
+      subtitle="Current standings, results and tournament statistics."
+    />
 
     <section class="content container">
       <!-- ======================================================
@@ -213,20 +207,6 @@ const standingsRows = await Promise.all(
      HERO
      ============================================================ */
 
-  .hero {
-    background: var(--dark);
-    color: white;
-    padding: 80px 0 90px;
-  }
-
-  .hero .container {
-    width: 100%;
-  }
-
-  .hero .eyebrow {
-    color: #999;
-  }
-
   .eyebrow {
     margin: 0 0 10px;
 
@@ -236,27 +216,6 @@ const standingsRows = await Promise.all(
 
     color: var(--muted);
   }
-
-  h1 {
-    margin: 0;
-
-    font-size: clamp(42px, 7vw, 82px);
-    line-height: 0.95;
-    letter-spacing: -0.04em;
-  }
-
-  .subtitle {
-    max-width: 500px;
-    margin: 24px 0 0;
-
-    color: #aaa;
-    font-size: 16px;
-  }
-
-
-  /* ============================================================
-     CONTENT
-     ============================================================ */
 
   .content {
     padding-top: 56px;
@@ -424,10 +383,6 @@ const standingsRows = await Promise.all(
     .container {
       padding-left: 20px;
       padding-right: 20px;
-    }
-
-    .hero {
-      padding: 56px 0 64px;
     }
 
     .content {

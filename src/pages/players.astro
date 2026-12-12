@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
 import { Image } from "astro:assets";
 import fs from "node:fs";
 import path from "node:path";
@@ -63,17 +64,11 @@ const avatars = import.meta.glob(
 
 <Layout title="Players | Csuka Utca Invitational Masters">
   <div class="page">
-    <section class="hero">
-      <div class="container">
-        <p class="eyebrow">CSUKA UTCA INVITATIONAL MASTERS</p>
-
-        <h1>Players</h1>
-
-        <p class="subtitle">
-          Meet the players of the Csuka Utca Invitational Masters.
-        </p>
-      </div>
-    </section>
+    <PageHero
+      compact
+      title="Players"
+      subtitle="Meet the players of the Csuka Utca Invitational Masters."
+    />
 
     <section class="content container">
       <div class="section-header">
@@ -244,20 +239,6 @@ const avatars = import.meta.glob(
     padding-right: 32px;
   }
 
-  .hero {
-    background: var(--dark);
-    color: white;
-    padding: 80px 0 90px;
-  }
-
-  .hero .container {
-    width: 100%;
-  }
-
-  .hero .eyebrow {
-    color: #999;
-  }
-
   .eyebrow {
     margin: 0 0 10px;
 
@@ -266,22 +247,6 @@ const avatars = import.meta.glob(
     letter-spacing: 0.16em;
 
     color: var(--muted);
-  }
-
-  h1 {
-    margin: 0;
-
-    font-size: clamp(42px, 7vw, 82px);
-    line-height: 0.95;
-    letter-spacing: -0.04em;
-  }
-
-  .subtitle {
-    max-width: 500px;
-    margin: 24px 0 0;
-
-    color: #aaa;
-    font-size: 16px;
   }
 
   .content {
@@ -470,10 +435,6 @@ const avatars = import.meta.glob(
     .container {
       padding-left: 20px;
       padding-right: 20px;
-    }
-
-    .hero {
-      padding: 56px 0 64px;
     }
 
     .content {
