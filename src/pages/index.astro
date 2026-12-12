@@ -1,5 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import DataTable from "../components/DataTable.astro";
+import { getImage } from "astro:assets";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -20,6 +22,77 @@ const lastRound = homeData.last_round;
 const lastRoundWinner = homeData.last_round_winner;
 const lastRoundRunnerUp = homeData.last_round_runner_up;
 const standings = homeData.standings;
+
+// player_id -> real name (from the player bio)
+const bioPath = path.join(
+  process.cwd(),
+  "src",
+  "assets",
+  "players",
+  "player_bio.csv"
+);
+
+const [bioHeader, ...bioLines] = fs
+  .readFileSync(bioPath, "utf-8")
+  .split("\n")
+  .filter((line) => line.trim() !== "");
+
+const bioColumns = bioHeader.split(";").map((h) => h.trim());
+const idIndex = bioColumns.indexOf("player_id");
+const nameIndex = bioColumns.indexOf("player");
+
+const playerNames: Record<string, string> = Object.fromEntries(
+  bioLines.map((line) => {
+    const values = line.split(";");
+    return [values[idIndex].trim(), values[nameIndex].trim()];
+  })
+);
+
+const getPlayerName = (id: string) => playerNames[id] || id;
+
+// player_id -> avatar url (optimised, falls back to default.jpg)
+const avatarImports = import.meta.glob(
+  "../assets/players/avatar/*.jpg",
+  { eager: true, import: "default" }
+) as Record<string, ImageMetadata>;
+
+const getAvatarUrl = async (id: string) => {
+  const image =
+    avatarImports[`../assets/players/avatar/${id}.jpg`] ??
+    avatarImports["../assets/players/avatar/default.jpg"];
+
+  const optimised = await getImage({
+    src: image,
+    width: 72,
+    height: 72,
+    format: "webp",
+  });
+
+  return optimised.src;
+};
+
+const standingsColumns = [
+  { id: "position", name: "#", width: "60px", muted: true },
+  { id: "player", name: "Player", type: "player" },
+  { id: "nights_won", name: "Nights Won", align: "center" },
+  { id: "matches_won", name: "Matches Won", align: "center" },
+  { id: "leg_difference", name: "Leg Difference", align: "center" },
+  { id: "legs_won", name: "Legs Won", align: "center" },
+  { id: "total_points", name: "Points", align: "right", bold: true },
+];
+
+const standingsRows = await Promise.all(
+  standings.map(async (row: any) => ({
+    ...row,
+    position: row["#"],
+    player: {
+      id: row.player_id,
+      name: getPlayerName(row.player_id),
+      avatar: await getAvatarUrl(row.player_id),
+      href: `/players/${row.player_id}`,
+    },
+  }))
+);
 ---
 
 <Layout>
@@ -48,51 +121,7 @@ const standings = homeData.standings;
         </div>
       </div>
 
-      <div class="standings-card">
-        <div class="standings-header">
-          <span>#</span>
-          <span>Player</span>
-          <span>Nights Won</span>
-          <span>Matches Won</span>
-          <span>Leg Difference</span>
-          <span>Legs Won</span>
-          <span>Points</span>
-        </div>
-
-        {
-          standings.map((player: any) => (
-            <div class="standing-row">
-              <span class="position">
-                {player["#"]}
-              </span>
-
-              <span class="player">
-                {player.player_id}
-              </span>
-
-              <span class="other">
-                {player.nights_won}
-              </span>
-
-              <span class="other">
-                {player.matches_won}
-              </span>
-
-              <span class="other">
-                {player.leg_difference}
-              </span>
-
-              <span class="other">
-                {player.legs_won}
-              </span>
-
-              <span class="points">
-                {player.total_points}
-              </span>
-            </div>
-          ))
-        }
-      </div>
+      <DataTable columns={standingsColumns} rows={standingsRows} />
 
       <a
         href={`/standings?season=${currentSeason}`}
@@ -115,7 +144,7 @@ const standings = homeData.standings;
           <h3>{currentSeason} - Round {lastRound}</h3>
 
           <p class="card-placeholder">
-            {lastRoundWinner} won against {lastRoundRunnerUp}.
+            {getPlayerName(lastRoundWinner)} won against {getPlayerName(lastRoundRunnerUp)}.
           </p>
 
           <a
@@ -133,7 +162,7 @@ const standings = homeData.standings;
           <h3>{currentSeason} Statistics</h3>
 
           <p class="card-placeholder">
-            {standings[0].player_id} is leading with {standings[0].total_points} points.
+            {getPlayerName(standings[0].player_id)} is leading with {standings[0].total_points} points.
           </p>
 
           <a
@@ -276,79 +305,6 @@ const standings = homeData.standings;
   /* ============================================================
      STANDINGS
      ============================================================ */
-
-  .standings-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-  }
-
-  .standings-header,
-  .standing-row {
-    display: grid;
-    grid-template-columns: 40px 2fr repeat(4, 1fr) 180px;
-    align-items: center;
-    padding: 14px 20px;
-  }
-
-  .standings-header {
-    border-bottom: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .standings-header span:last-child,
-  .points {
-    text-align: right;
-  }
-
-  .standings-header span:nth-child(n + 3):nth-child(-n + 6),
-  .standing-row span:nth-child(n + 3):nth-child(-n + 6) {
-    text-align: center;
-  }
-
-  .standings-header span:nth-child(1),
-  .standing-row span:nth-child(1),
-  .standings-header span:nth-child(2),
-  .standing-row span:nth-child(2) {
-    text-align: left;
-  }
-
-  .standings-header span:last-child,
-  .standing-row span:last-child {
-    text-align: right;
-  }
-
-  .standing-row {
-    border-bottom: 1px solid var(--border);
-  }
-
-  .standing-row:last-child {
-    border-bottom: none;
-  }
-
-  .position {
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 700;
-  }
-
-  .player {
-    font-weight: 600;
-  }
-
-  .points {
-    font-weight: 800;
-  }
-
-  .other {
-    font-size: 14px;
-    font-weight: 400;
-  }
 
   .standings-button {
     display: inline-block;

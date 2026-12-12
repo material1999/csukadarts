@@ -1,0 +1,280 @@
+---
+/**
+ * Reusable Grid.js table.
+ *
+ * columns: [{
+ *   id: "legs_won",        // key in the row objects
+ *   name: "Legs Won",      // header text
+ *   type?: "text" | "player",
+ *   align?: "left" | "center" | "right",
+ *   bold?: boolean,
+ *   muted?: boolean,
+ *   width?: string,        // e.g. "40px"
+ *   sortable?: boolean,
+ * }]
+ *
+ * rows: array of objects. For a "player" column the value must be
+ *   { id, name, avatar, href? }
+ */
+interface Column {
+  id: string;
+  name: string;
+  type?: "text" | "player";
+  align?: "left" | "center" | "right";
+  bold?: boolean;
+  muted?: boolean;
+  width?: string;
+  sortable?: boolean;
+}
+
+interface Props {
+  columns: Column[];
+  rows: Record<string, unknown>[];
+  search?: boolean;
+}
+
+const { columns, rows, search = false } = Astro.props;
+
+const config = JSON.stringify({ columns, rows, search });
+---
+
+<div class="data-table" data-config={config}></div>
+
+<script>
+  import { Grid, h } from "gridjs";
+
+  type Column = {
+    id: string;
+    name: string;
+    type?: "text" | "player";
+    align?: "left" | "center" | "right";
+    bold?: boolean;
+    muted?: boolean;
+    width?: string;
+    sortable?: boolean;
+  };
+
+  document
+    .querySelectorAll<HTMLElement>(".data-table")
+    .forEach((element) => {
+      const { columns, rows, search } = JSON.parse(
+        element.dataset.config ?? "{}"
+      ) as { columns: Column[]; rows: any[]; search: boolean };
+
+      new Grid({
+        search,
+        sort: columns.some((c) => c.sortable),
+        columns: columns.map((column) => ({
+          id: column.id,
+          name: column.name,
+          width: column.width,
+          sort: column.sortable
+            ? column.type === "player"
+              ? {
+                  compare: (a: any, b: any) =>
+                    a.name.localeCompare(b.name, "hu"),
+                }
+              : true
+            : false,
+          // data attributes (not class) so Grid.js keeps its own classes
+          attributes: () => ({
+            "data-align": column.align ?? "left",
+            "data-bold": column.bold ? "" : undefined,
+            "data-muted": column.muted ? "" : undefined,
+          }),
+          formatter:
+            column.type === "player"
+              ? (cell: any) => {
+                  const content = [
+                    h("img", {
+                      class: "dt-avatar",
+                      src: cell.avatar,
+                      alt: "",
+                      loading: "lazy",
+                    }),
+                    h("span", {}, cell.name),
+                  ];
+
+                  return cell.href
+                    ? h(
+                        "a",
+                        { class: "dt-player", href: cell.href },
+                        content
+                      )
+                    : h("span", { class: "dt-player" }, content);
+                }
+              : undefined,
+        })),
+        data: rows.map((row) => columns.map((c) => row[c.id])),
+        className: {
+          container: "dt-container",
+          table: "dt-table",
+          thead: "dt-thead",
+          tbody: "dt-tbody",
+          th: "dt-th",
+          td: "dt-td",
+          tr: "dt-tr",
+          search: "dt-search",
+        },
+      }).render(element);
+    });
+</script>
+
+<style is:global>
+  .dt-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-x: auto;
+  }
+
+  .dt-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .dt-th {
+    padding: 14px 20px;
+
+    border-bottom: 1px solid var(--border);
+
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .dt-td {
+    padding: 12px 20px;
+
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+
+  .dt-tr:last-child .dt-td {
+    border-bottom: none;
+  }
+
+  /* Row highlight */
+
+  .dt-td {
+    transition:
+      background-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .dt-tbody .dt-tr:hover .dt-td {
+    background: #f6f6f6;
+  }
+
+  /* dark accent bar on the left edge of the hovered row */
+  .dt-tbody .dt-tr:hover .dt-td:first-child {
+    box-shadow: inset 3px 0 0 var(--dark);
+  }
+
+  .dt-tbody .dt-tr:hover .dt-td[data-muted] {
+    color: var(--text);
+  }
+
+  .dt-container [data-align="left"] {
+    text-align: left;
+  }
+
+  .dt-container [data-align="center"] {
+    text-align: center;
+  }
+
+  .dt-container [data-align="right"] {
+    text-align: right;
+  }
+
+  .dt-td[data-bold] {
+    font-weight: 800;
+  }
+
+  .dt-td[data-muted] {
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  /* Player cell: avatar + name */
+
+  .dt-player {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  a.dt-player:hover span {
+    text-decoration: underline;
+  }
+
+  .dt-avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    transition: transform 0.2s ease;
+
+    border-radius: 50%;
+    object-fit: cover;
+    background: #ededed;
+  }
+
+  .dt-tr:hover .dt-avatar {
+    transform: scale(1.1);
+  }
+
+  /* Sortable headers */
+
+  .dt-th.gridjs-th-sort {
+    cursor: pointer;
+  }
+
+  .dt-th .gridjs-sort {
+    float: none;
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 6px;
+
+    width: 10px;
+    height: 12px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+  }
+
+  .dt-th .gridjs-sort-neutral {
+    opacity: 0.3;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'><path d='M5 0l4 5H1zM5 12L1 7h8z' fill='%23111'/></svg>");
+  }
+
+  .dt-th .gridjs-sort-asc {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'><path d='M5 2l4 6H1z' fill='%23111'/></svg>");
+  }
+
+  .dt-th .gridjs-sort-desc {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'><path d='M5 10L1 4h8z' fill='%23111'/></svg>");
+  }
+
+  /* Search */
+
+  .dt-search {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dt-search input {
+    width: 100%;
+    padding: 8px 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+</style>

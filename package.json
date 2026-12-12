@@ -12,7 +12,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.5.1"
+    "astro": "^7.5.1",
+    "gridjs": "^6.2.0"
   },
   "allowScripts": {
     "esbuild": true
