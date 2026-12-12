@@ -1,35 +1,35 @@
 {
   "season": 2026,
-  "last_round": 6,
-  "last_round_winner": "feri_gyulai_nagy",
-  "last_round_runner_up": "mate_vass",
+  "last_round": 7,
+  "last_round_winner": "mate_vass",
+  "last_round_runner_up": "akos_szvetnik",
   "standings": [
     {
       "#": 1,
       "player_id": "laci_ferenczi",
       "nights_won": 4,
-      "matches_won": 51,
-      "leg_difference": 60,
-      "legs_won": 123,
-      "total_points": 49
+      "matches_won": 56,
+      "leg_difference": 61,
+      "legs_won": 134,
+      "total_points": 53
     },
     {
       "#": 2,
       "player_id": "mate_vass",
-      "nights_won": 0,
-      "matches_won": 46,
-      "leg_difference": 48,
-      "legs_won": 112,
-      "total_points": 35
+      "nights_won": 1,
+      "matches_won": 56,
+      "leg_difference": 66,
+      "legs_won": 135,
+      "total_points": 47
     },
     {
       "#": 3,
       "player_id": "tomi_csank",
       "nights_won": 1,
-      "matches_won": 39,
-      "leg_difference": 22,
-      "legs_won": 95,
-      "total_points": 31
+      "matches_won": 42,
+      "leg_difference": 20,
+      "legs_won": 104,
+      "total_points": 33
     },
     {
       "#": 4,
@@ -42,12 +42,12 @@
     },
     {
       "#": 5,
-      "player_id": "dani_boldizsar",
+      "player_id": "akos_szvetnik",
       "nights_won": 0,
-      "matches_won": 17,
-      "leg_difference": 12,
-      "legs_won": 46,
-      "total_points": 9
+      "matches_won": 36,
+      "leg_difference": 10,
+      "legs_won": 97,
+      "total_points": 16
     }
   ]
 }
