@@ -1,18 +1,39 @@
+from pathlib import Path
+
 import pandas as pd
 
 
-MATCHES_FILE = "../public/results/matches.csv"
-BONUS_FILE = "../public/results/bonus_points.csv"
+# Paths are resolved from this file, so the scripts work
+# no matter which directory they are started from.
+ROOT = Path(__file__).resolve().parent.parent
+RESULTS_DIR = ROOT / "public" / "results"
+GENERATED_DIR = RESULTS_DIR / "generated"
+
+MATCHES_FILE = RESULTS_DIR / "matches.csv"
+BONUS_FILE = RESULTS_DIR / "bonus_points.csv"
 
 OUTPUT_FILES = {
-    "home": "../public/results/generated/home.json",
-    "standings": "../public/results/generated/standings.json",
-    "results": "../public/results/generated/results.json",
-    "stats": "../public/results/generated/stats.json",
-    "players": "../public/results/generated/players.json",
-    "head_to_head": "../public/results/generated/head_to_head.json",
-    "memories": "../public/results/generated/memories.json"
+    "home": GENERATED_DIR / "home.json",
+    "standings": GENERATED_DIR / "standings.json",
+    "results": GENERATED_DIR / "results.json",
+    "players": GENERATED_DIR / "players.json",
 }
+
+
+def bonus_points_for(bonus):
+    """
+    Points for one row of bonus_points.csv.
+
+    180            -> 2 points
+    170 checkout   -> 2 points
+    other checkout -> 1 point (highest checkout of the round)
+    """
+    bonus = int(bonus)
+
+    if bonus == 180 or bonus == 170:
+        return 2
+
+    return 1
 
 
 def prepare_data(matches, bonus_points):
@@ -507,10 +528,9 @@ def calculate_round_results(season, round, matches, bonus_points):
         (bonus_points["round"] == round)
     ].copy()
 
-    # 180 -> 2 points
-    # Anything below 180 -> 1 point
+    # See bonus_points_for() for the rules
     round_bonus["bonus_points"] = round_bonus["bonus"].apply(
-        lambda x: 2 if x == 180 else 1
+        bonus_points_for
     )
 
     bonus_totals = (
@@ -664,11 +684,40 @@ def calculate_round_info(season, round, matches, bonus_points):
         "players": players,
         "matches_played": int(matches_played),
         "legs_played": int(legs_played),
-        "highest_checkout": int(highest_checkout),
+        "highest_checkout": (
+            int(highest_checkout)
+            if highest_checkout is not None
+            else None
+        ),
         "highest_checkout_by": highest_checkout_by,
         "180s": int(total_180s),
-        "180s_by": one_eighties_by,
+        "180s_by": {
+            player_id: int(count)
+            for player_id, count in one_eighties_by.items()
+        },
         "podium": podium
+    }
+
+
+def calculate_season_round_results(season, matches, bonus_points):
+    """
+    Results of every round of a season: {round_number: dataframe}.
+    """
+
+    rounds = (
+        matches[matches["season"] == season]["round"]
+        .drop_duplicates()
+        .sort_values()
+    )
+
+    return {
+        int(round): calculate_round_results(
+            season,
+            int(round),
+            matches,
+            bonus_points
+        )
+        for round in rounds
     }
 
 
@@ -677,37 +726,26 @@ def calculate_season_standings(
     matches,
     bonus_points,
     until_round=None,
+    round_results=None,
 ):
+    """
+    Season table after `until_round` (all rounds if None).
 
-    # -------------------------
-    # Get rounds in season
-    # -------------------------
-    rounds = (
-        matches[matches["season"] == season]["round"]
-        .drop_duplicates()
-        .sort_values()
-    )
+    `round_results` can be passed in to avoid recalculating
+    every round (see calculate_season_round_results()).
+    """
 
-    if until_round is not None:
-        rounds = rounds[
-            rounds <= until_round
-        ]
-
-    # -------------------------
-    # Calculate round results
-    # -------------------------
-    round_results = []
-
-    for round in rounds:
-
-        result = calculate_round_results(
+    if round_results is None:
+        round_results = calculate_season_round_results(
             season,
-            round,
             matches,
             bonus_points
         )
 
-        round_results.append(result)
+    round_results = [
+        df for round, df in round_results.items()
+        if until_round is None or round <= until_round
+    ]
 
     # -------------------------
     # Aggregate results
@@ -904,34 +942,13 @@ def calculate_season_info(
     )
 
     # -------------------------
-    # Standings history
+    # Round by round progression
     # -------------------------
-    history = []
-
-    season_rounds = (
-        season_matches["round"]
-        .drop_duplicates()
-        .sort_values()
+    history = calculate_season_progression(
+        season,
+        matches,
+        bonus_points,
     )
-
-    for round in season_rounds:
-
-        standings = calculate_season_standings(
-            season,
-            matches,
-            bonus_points,
-            until_round=int(round),
-        )
-
-        history.extend(
-            {
-                "round": int(round),
-                "player_id": row["player_id"],
-                "position": int(row["#"]),
-                "total_points": int(row["total_points"]),
-            }
-            for _, row in standings.iterrows()
-        )
 
     # -------------------------
     # Return
@@ -956,3 +973,66 @@ def calculate_season_info(
         },
         "history": history,
     }
+
+
+def calculate_season_progression(
+    season,
+    matches,
+    bonus_points,
+):
+    """
+    One row per player per round they played.
+
+    round_*      -> what the player got in that round only
+    position /
+    total_points -> the season table after that round
+    """
+
+    round_results = calculate_season_round_results(
+        season,
+        matches,
+        bonus_points
+    )
+
+    history = []
+    previous_positions = {}
+
+    for round, round_df in round_results.items():
+
+        table = calculate_season_standings(
+            season,
+            matches,
+            bonus_points,
+            until_round=round,
+            round_results=round_results,
+        ).set_index("player_id")
+
+        for _, row in round_df.iterrows():
+
+            player_id = row["player_id"]
+            position = int(table.loc[player_id, "#"])
+            previous = previous_positions.get(player_id)
+
+            history.append({
+                "round": round,
+                "player_id": player_id,
+                "round_position": int(row["#"]),
+                "round_points": int(row["points"]),
+                "round_bonus_points": int(row["bonus_points"]),
+                "round_total_points": int(row["total_points"]),
+                "position": position,
+                "position_change": (
+                    None if previous is None
+                    else previous - position
+                ),
+                "total_points": int(
+                    table.loc[player_id, "total_points"]
+                ),
+            })
+
+        previous_positions = {
+            player_id: int(row["#"])
+            for player_id, row in table.iterrows()
+        }
+
+    return history

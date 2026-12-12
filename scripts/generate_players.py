@@ -11,6 +11,9 @@ from utils import (
     BONUS_FILE,
     OUTPUT_FILES,
     prepare_data,
+    bonus_points_for,
+    calculate_season_progression,
+    calculate_season_standings,
 )
 
 # ============================================================
@@ -261,6 +264,40 @@ player_ids.update(
 
 
 # ============================================================
+# Standings (same calculation as standings.json)
+# ============================================================
+
+# progression[season][player_id][round] -> the player's row for
+# that round: round result + season table after the round
+progression = {}
+
+# season_tables[season] -> final season table, indexed by player_id
+season_tables = {}
+
+for season in sorted(matches["season"].unique()):
+
+    season = int(season)
+
+    progression[season] = {}
+
+    for row in calculate_season_progression(
+        season, matches, bonus_points
+    ):
+        progression[season].setdefault(
+            row["player_id"], {}
+        )[row["round"]] = row
+
+    season_tables[season] = (
+        calculate_season_standings(
+            season, matches, bonus_points
+        )
+        .set_index("player_id")
+    )
+
+current_season = max(season_tables)
+current_table = season_tables[current_season]
+
+# ============================================================
 # Generate statistics
 # ============================================================
 
@@ -408,6 +445,26 @@ for player_id in sorted(player_ids):
             season_matches["opponent_score"].sum()
         )
 
+        season_table = season_tables[int(season)]
+        in_table = player_id in season_table.index
+
+        season_standing = (
+            int(season_table.loc[player_id, "#"])
+            if in_table else None
+        )
+        season_points = (
+            int(season_table.loc[player_id, "total_points"])
+            if in_table else None
+        )
+        season_bonus_points = (
+            int(season_table.loc[player_id, "bonus_points"])
+            if in_table else None
+        )
+        season_nights_won = (
+            int(season_table.loc[player_id, "nights_won"])
+            if in_table else None
+        )
+
         seasons[str(int(season))] = {
 
             "matches": {
@@ -439,15 +496,15 @@ for player_id in sorted(player_ids):
                 .nunique()
             ),
 
-            # TODO:
-            # Add season standing once the ranking/
-            # points system is known.
-            "standing": None,
+            # Final position in the season table
+            "standing": season_standing,
 
-            # TODO:
-            # Add total season points once the
-            # points system is known.
-            "points": None,
+            # Total points (incl. bonus) in the season
+            "points": season_points,
+
+            "bonusPoints": season_bonus_points,
+
+            "nightsWon": season_nights_won,
         }
 
     # --------------------------------------------------------
@@ -493,6 +550,10 @@ for player_id in sorted(player_ids):
             round_matches["opponent_score"].sum()
         )
 
+        round_row = progression[int(season)][player_id][
+            int(round_number)
+        ]
+
         round_results.append({
 
             "season": int(season),
@@ -520,15 +581,22 @@ for player_id in sorted(player_ids):
                 + round_legs_lost
             ),
 
-            # TODO:
-            # This is the player's standing after
-            # this round. Requires the competition's
-            # ranking/points rules.
-            "standing": None,
+            # Position in this round (1 = night winner)
+            "standing": round_row["round_position"],
 
-            # TODO:
-            # Points awarded during this round.
-            "points": None,
+            # Points earned in this round (incl. bonus)
+            "points": round_row["round_total_points"],
+
+            "roundPoints": round_row["round_points"],
+
+            "bonusPoints": round_row["round_bonus_points"],
+
+            # Season table after this round
+            "seasonStanding": round_row["position"],
+
+            "seasonPoints": round_row["total_points"],
+
+            "positionChange": round_row["position_change"],
         })
 
     round_results.sort(
@@ -605,13 +673,8 @@ for player_id in sorted(player_ids):
             # Checkout
             else:
 
-                # 170 checkout is worth 2 points
-                # Any other highest checkout is worth 1 point
-                checkout_points = (
-                    2
-                    if bonus == 170
-                    else 1
-                )
+                # See bonus_points_for() in utils.py
+                checkout_points = bonus_points_for(bonus)
 
                 round_checkout_points += checkout_points
                 round_bonus_points += checkout_points
@@ -809,6 +872,79 @@ for player_id in sorted(player_ids):
         })
 
     # --------------------------------------------------------
+    # Standing-based statistics
+    # --------------------------------------------------------
+
+    round_standings = [
+        r["standing"] for r in round_results
+    ]
+
+    night_wins = [
+        r for r in round_results if r["standing"] == 1
+    ]
+
+    best_round = (
+        min(round_results, key=lambda r: (r["standing"], -r["points"]))
+        if round_results else None
+    )
+    worst_round = (
+        max(round_results, key=lambda r: (r["standing"], -r["points"]))
+        if round_results else None
+    )
+
+    def round_ref(r):
+        return (
+            None if r is None else {
+                "season": r["season"],
+                "round": r["round"],
+                "standing": r["standing"],
+                "points": r["points"],
+            }
+        )
+
+    season_standings_list = [
+        {"season": int(k), "standing": v["standing"], "points": v["points"]}
+        for k, v in seasons.items()
+    ]
+
+    current = None
+    chasing = None
+    chased_by = None
+    gap_to_leader = None
+
+    if player_id in current_table.index:
+
+        position = int(current_table.loc[player_id, "#"])
+        points = int(current_table.loc[player_id, "total_points"])
+
+        current = {
+            "season": int(current_season),
+            "standing": position,
+            "points": points,
+        }
+
+        gap_to_leader = int(
+            current_table["total_points"].max() - points
+        )
+
+        def table_neighbour(pos):
+            row = current_table[current_table["#"] == pos]
+            if row.empty:
+                return None
+            return {
+                "playerId": row.index[0],
+                "standing": pos,
+                "points": int(row["total_points"].iloc[0]),
+                "pointDifference": abs(
+                    int(row["total_points"].iloc[0]) - points
+                ),
+            }
+
+        # player directly above / below in the current table
+        chasing = table_neighbour(position - 1)
+        chased_by = table_neighbour(position + 1)
+
+    # --------------------------------------------------------
     # Build final player object
     # --------------------------------------------------------
 
@@ -884,18 +1020,13 @@ for player_id in sorted(player_ids):
 
             "last10": last10_rounds,
 
-            # TODO:
-            # This is specifically the average standing
-            # per round, not average match result.
-            "averageStanding": None,
+            # Average position over the rounds played
+            "averageStanding": average(round_standings),
 
-            # TODO:
-            # Depends on the round ranking system.
-            "best": None,
+            # Best / worst round (by position, then points)
+            "best": round_ref(best_round),
 
-            # TODO:
-            # Depends on the round ranking system.
-            "worst": None,
+            "worst": round_ref(worst_round),
         },
 
         # ====================================================
@@ -980,41 +1111,45 @@ for player_id in sorted(player_ids):
         # ====================================================
         # Standing-related statistics
         #
-        # These intentionally remain TODO until the exact
-        # round/standing system is provided.
+        # current: position in the table of the latest season
+        # chasing: the player directly above, chasedBy: below
         # ====================================================
 
         "standing": {
 
-            # TODO
-            "current": None,
+            "current": current,
 
-            # TODO
-            "currentPoints": None,
+            "currentPoints": (
+                current["points"] if current else None
+            ),
 
-            # TODO
-            "bestSeason": None,
+            "bestSeason": (
+                min(season_standings_list,
+                    key=lambda x: (x["standing"], -x["points"]))
+                if season_standings_list else None
+            ),
 
-            # TODO
-            "worstSeason": None,
+            "worstSeason": (
+                max(season_standings_list,
+                    key=lambda x: (x["standing"], -x["points"]))
+                if season_standings_list else None
+            ),
 
-            # TODO
-            "chasing": None,
+            "chasing": chasing,
 
-            # TODO
-            "chasedBy": None,
+            "chasedBy": chased_by,
 
-            # TODO
-            "gapToLeader": None,
+            "gapToLeader": gap_to_leader,
 
-            # TODO
-            "firstNightWon": None,
+            "firstNightWon": round_ref(
+                night_wins[0] if night_wins else None
+            ),
 
-            # TODO
-            "lastNightWon": None,
+            "lastNightWon": round_ref(
+                night_wins[-1] if night_wins else None
+            ),
 
-            # TODO
-            "nightsWon": None,
+            "nightsWon": len(night_wins),
         },
 
         # ====================================================
@@ -1042,3 +1177,4 @@ with open(
     )
 
 print("Players generated successfully.")
+

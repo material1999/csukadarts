@@ -1,14 +1,13 @@
 import os
 import pandas as pd
 
+from utils import RESULTS_DIR, MATCHES_FILE
+
 # Folder containing the yearly result folders
-results_folder = "public/results"
+results_folder = str(RESULTS_DIR)
 
 # Output file
-merged_file = os.path.join(
-    results_folder,
-    "matches.csv"
-)
+merged_file = str(MATCHES_FILE)
 
 all_matches = []
 
@@ -64,7 +63,8 @@ matches = matches.sort_values(
         "month",
         "day",
         "round"
-    ]
+    ],
+    kind="stable"  # keep the match order inside a round
 ).reset_index(drop=True)
 
 
