@@ -945,6 +945,50 @@ for player_id in sorted(player_ids):
         chased_by = table_neighbour(position + 1)
 
     # --------------------------------------------------------
+    # Round form: result of the last 10 rounds + trend
+    #
+    # Trend compares the average round position of the more
+    # recent half with the earlier half (lower position is
+    # better): up / flat / down. A change of less than half a
+    # position counts as flat. Needs at least 4 rounds.
+    # --------------------------------------------------------
+
+    last_rounds_form = [
+        {
+            "season": r["season"],
+            "round": r["round"],
+            "standing": r["standing"],
+            "points": r["points"],
+        }
+        for r in round_results[-10:]
+    ]
+
+    form_trend = None
+
+    if len(last_rounds_form) >= 4:
+
+        half = len(last_rounds_form) // 2
+
+        earlier_avg = average(
+            [r["standing"] for r in last_rounds_form[:-half]]
+        )
+        recent_avg = average(
+            [r["standing"] for r in last_rounds_form[-half:]]
+        )
+
+        change = earlier_avg - recent_avg  # > 0: moved up
+
+        form_trend = {
+            "direction": (
+                "up" if change >= 0.5
+                else "down" if change <= -0.5
+                else "flat"
+            ),
+            "earlierAverage": earlier_avg,
+            "recentAverage": recent_avg,
+        }
+
+    # --------------------------------------------------------
     # Build final player object
     # --------------------------------------------------------
 
@@ -1035,6 +1079,16 @@ for player_id in sorted(player_ids):
 
         "form": {
 
+            # Result of the last 10 rounds, oldest first
+            "lastRounds": last_rounds_form,
+
+            "averageStanding": average(
+                [r["standing"] for r in last_rounds_form]
+            ),
+
+            "trend": form_trend,
+
+            # Match based form (last 10 matches)
             "last10": last10,
 
             "last10WinRate": percentage(

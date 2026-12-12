@@ -378,22 +378,27 @@ const getAvatar = (playerId: string) => {
 
       <div class="section-heading section-gap">
         <p class="eyebrow">FORM</p>
-        <h2>Last 10 Matches</h2>
+        <h2>Last 10 Rounds</h2>
       </div>
 
       <div class="form-card">
 
+        <div class="form-row">
+
         <div class="form-results">
           {
-            stats.form.last10.map((result: string) => (
-              <span
+            stats.form.lastRounds.map((r: any) => (
+              <div
                 class:list={[
-                  "form-result",
-                  result === "W" ? "win" : "loss",
+                  "form-round",
+                  r.standing === 1 && "winner",
+                  r.standing > 1 && r.standing <= 4 && "semi",
                 ]}
+                title={`${r.season} round ${r.round}: ${r.points} pts`}
               >
-                {result}
-              </span>
+                <span class="form-result">#{r.standing}</span>
+                <small>{r.season % 100}/{r.round}</small>
+              </div>
             ))
           }
         </div>
@@ -401,37 +406,55 @@ const getAvatar = (playerId: string) => {
         <div class="form-summary">
 
           <div>
-            <span>Win rate</span>
+            <span>Trend</span>
 
-            <strong>
-              {formatPercent(stats.form.last10WinRate)}
+            <strong
+              class:list={["trend", stats.form.trend?.direction]}
+            >
+              {
+                stats.form.trend
+                  ? { up: "▲ Rising", flat: "▶ Steady", down: "▼ Falling" }[
+                      stats.form.trend.direction as string
+                    ]
+                  : "—"
+              }
             </strong>
           </div>
 
           <div>
-            <span>Current streak</span>
+            <span>Average position</span>
 
             <strong>
-              {stats.form.streaks.current}
-              {stats.form.streaks.currentType === "W" ? "W" : "L"}
+              {formatValue(stats.form.averageStanding)}
             </strong>
           </div>
 
           <div>
-            <span>Longest win streak</span>
+            <span>Nights won</span>
 
             <strong>
-              {stats.form.streaks.longestWinning}
+              {
+                stats.form.lastRounds.filter(
+                  (r: any) => r.standing === 1
+                ).length
+              }
             </strong>
           </div>
 
           <div>
-            <span>Longest loss streak</span>
+            <span>Points</span>
 
             <strong>
-              {stats.form.streaks.longestLosing}
+              {
+                stats.form.lastRounds.reduce(
+                  (sum: number, r: any) => sum + r.points,
+                  0
+                )
+              }
             </strong>
           </div>
+
+        </div>
 
         </div>
 
@@ -1256,7 +1279,7 @@ const getAvatar = (playerId: string) => {
 
 .form-results {
   display: flex;
-  gap: 8px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
@@ -1274,24 +1297,48 @@ const getAvatar = (playerId: string) => {
   font-weight: 800;
 }
 
-.form-result.win {
+.form-round {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.form-round small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.form-result {
+  background: #ededed;
+  color: #888;
+}
+
+.form-round.semi .form-result {
+  background: #cfcfcf;
+  color: #222;
+}
+
+.form-round.winner .form-result {
   background: #111;
   color: white;
 }
 
-.form-result.loss {
-  background: #ededed;
-  color: #888;
+.trend.up { color: #1a7f37; }
+.trend.down { color: #c0392b; }
+.trend.flat { color: var(--muted); }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 24px 40px;
 }
 
 .form-summary {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-
-  margin-top: 28px;
-  padding-top: 24px;
-
-  border-top: 1px solid var(--border);
+  gap: 16px;
 }
 
 .form-summary div {
@@ -1788,9 +1835,8 @@ const getAvatar = (playerId: string) => {
     padding-top: 40px;
   }
 
-  .form-summary {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+  .form-row {
+    grid-template-columns: 1fr;
   }
 
   /*

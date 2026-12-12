@@ -835,6 +835,74 @@
       }
     },
     "form": {
+      "lastRounds": [
+        {
+          "season": 2025,
+          "round": 8,
+          "standing": 7,
+          "points": 0
+        },
+        {
+          "season": 2025,
+          "round": 9,
+          "standing": 7,
+          "points": 0
+        },
+        {
+          "season": 2025,
+          "round": 10,
+          "standing": 8,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 1,
+          "standing": 5,
+          "points": 2
+        },
+        {
+          "season": 2026,
+          "round": 2,
+          "standing": 6,
+          "points": 1
+        },
+        {
+          "season": 2026,
+          "round": 3,
+          "standing": 8,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 4,
+          "standing": 5,
+          "points": 2
+        },
+        {
+          "season": 2026,
+          "round": 5,
+          "standing": 8,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 6,
+          "standing": 4,
+          "points": 4
+        },
+        {
+          "season": 2026,
+          "round": 7,
+          "standing": 2,
+          "points": 7
+        }
+      ],
+      "averageStanding": 6.0,
+      "trend": {
+        "direction": "up",
+        "earlierAverage": 6.6,
+        "recentAverage": 5.4
+      },
       "last10": [
         "L",
         "W",
@@ -4146,6 +4214,74 @@
       }
     },
     "form": {
+      "lastRounds": [
+        {
+          "season": 2025,
+          "round": 1,
+          "standing": 7,
+          "points": 0
+        },
+        {
+          "season": 2025,
+          "round": 2,
+          "standing": 9,
+          "points": 0
+        },
+        {
+          "season": 2025,
+          "round": 4,
+          "standing": 9,
+          "points": 0
+        },
+        {
+          "season": 2025,
+          "round": 5,
+          "standing": 8,
+          "points": 0
+        },
+        {
+          "season": 2025,
+          "round": 6,
+          "standing": 11,
+          "points": 0
+        },
+        {
+          "season": 2025,
+          "round": 8,
+          "standing": 11,
+          "points": 2
+        },
+        {
+          "season": 2025,
+          "round": 10,
+          "standing": 10,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 2,
+          "standing": 7,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 3,
+          "standing": 6,
+          "points": 1
+        },
+        {
+          "season": 2026,
+          "round": 7,
+          "standing": 7,
+          "points": 1
+        }
+      ],
+      "averageStanding": 8.5,
+      "trend": {
+        "direction": "up",
+        "earlierAverage": 8.8,
+        "recentAverage": 8.2
+      },
       "last10": [
         "W",
         "L",
@@ -5909,6 +6045,56 @@
       }
     },
     "form": {
+      "lastRounds": [
+        {
+          "season": 2025,
+          "round": 1,
+          "standing": 10,
+          "points": 0
+        },
+        {
+          "season": 2025,
+          "round": 2,
+          "standing": 10,
+          "points": 1
+        },
+        {
+          "season": 2025,
+          "round": 8,
+          "standing": 10,
+          "points": 0
+        },
+        {
+          "season": 2025,
+          "round": 9,
+          "standing": 8,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 3,
+          "standing": 11,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 5,
+          "standing": 11,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 6,
+          "standing": 10,
+          "points": 0
+        }
+      ],
+      "averageStanding": 10.0,
+      "trend": {
+        "direction": "down",
+        "earlierAverage": 9.5,
+        "recentAverage": 10.67
+      },
       "last10": [
         "L",
         "L",
@@ -7639,6 +7825,74 @@
       }
     },
     "form": {
+      "lastRounds": [
+        {
+          "season": 2025,
+          "round": 6,
+          "standing": 7,
+          "points": 0
+        },
+        {
+          "season": 2025,
+          "round": 7,
+          "standing": 1,
+          "points": 10
+        },
+        {
+          "season": 2025,
+          "round": 8,
+          "standing": 8,
+          "points": 0
+        },
+        {
+          "season": 2025,
+          "round": 9,
+          "standing": 6,
+          "points": 1
+        },
+        {
+          "season": 2025,
+          "round": 10,
+          "standing": 7,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 1,
+          "standing": 8,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 2,
+          "standing": 9,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 3,
+          "standing": 9,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 4,
+          "standing": 8,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 6,
+          "standing": 9,
+          "points": 0
+        }
+      ],
+      "averageStanding": 7.2,
+      "trend": {
+        "direction": "down",
+        "earlierAverage": 5.8,
+        "recentAverage": 8.6
+      },
       "last10": [
         "L",
         "L",
@@ -10996,6 +11250,74 @@
       }
     },
     "form": {
+      "lastRounds": [
+        {
+          "season": 2025,
+          "round": 8,
+          "standing": 2,
+          "points": 6
+        },
+        {
+          "season": 2025,
+          "round": 9,
+          "standing": 4,
+          "points": 4
+        },
+        {
+          "season": 2025,
+          "round": 10,
+          "standing": 4,
+          "points": 4
+        },
+        {
+          "season": 2026,
+          "round": 1,
+          "standing": 3,
+          "points": 4
+        },
+        {
+          "season": 2026,
+          "round": 2,
+          "standing": 8,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 3,
+          "standing": 4,
+          "points": 4
+        },
+        {
+          "season": 2026,
+          "round": 4,
+          "standing": 7,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 5,
+          "standing": 9,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 6,
+          "standing": 6,
+          "points": 1
+        },
+        {
+          "season": 2026,
+          "round": 7,
+          "standing": 3,
+          "points": 4
+        }
+      ],
+      "averageStanding": 5.0,
+      "trend": {
+        "direction": "down",
+        "earlierAverage": 4.2,
+        "recentAverage": 5.8
+      },
       "last10": [
         "W",
         "L",
@@ -14302,6 +14624,44 @@
       }
     },
     "form": {
+      "lastRounds": [
+        {
+          "season": 2025,
+          "round": 6,
+          "standing": 2,
+          "points": 6
+        },
+        {
+          "season": 2025,
+          "round": 7,
+          "standing": 3,
+          "points": 4
+        },
+        {
+          "season": 2026,
+          "round": 1,
+          "standing": 4,
+          "points": 4
+        },
+        {
+          "season": 2026,
+          "round": 4,
+          "standing": 3,
+          "points": 4
+        },
+        {
+          "season": 2026,
+          "round": 5,
+          "standing": 6,
+          "points": 1
+        }
+      ],
+      "averageStanding": 3.6,
+      "trend": {
+        "direction": "down",
+        "earlierAverage": 3.0,
+        "recentAverage": 4.5
+      },
       "last10": [
         "W",
         "W",
@@ -15878,6 +16238,74 @@
       }
     },
     "form": {
+      "lastRounds": [
+        {
+          "season": 2025,
+          "round": 8,
+          "standing": 4,
+          "points": 4
+        },
+        {
+          "season": 2025,
+          "round": 9,
+          "standing": 2,
+          "points": 6
+        },
+        {
+          "season": 2025,
+          "round": 10,
+          "standing": 5,
+          "points": 2
+        },
+        {
+          "season": 2026,
+          "round": 1,
+          "standing": 6,
+          "points": 1
+        },
+        {
+          "season": 2026,
+          "round": 2,
+          "standing": 5,
+          "points": 3
+        },
+        {
+          "season": 2026,
+          "round": 3,
+          "standing": 10,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 4,
+          "standing": 6,
+          "points": 1
+        },
+        {
+          "season": 2026,
+          "round": 5,
+          "standing": 4,
+          "points": 4
+        },
+        {
+          "season": 2026,
+          "round": 6,
+          "standing": 7,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 7,
+          "standing": 6,
+          "points": 1
+        }
+      ],
+      "averageStanding": 5.5,
+      "trend": {
+        "direction": "down",
+        "earlierAverage": 4.4,
+        "recentAverage": 6.6
+      },
       "last10": [
         "L",
         "L",
@@ -19405,6 +19833,74 @@
       }
     },
     "form": {
+      "lastRounds": [
+        {
+          "season": 2025,
+          "round": 6,
+          "standing": 12,
+          "points": 0
+        },
+        {
+          "season": 2025,
+          "round": 7,
+          "standing": 9,
+          "points": 0
+        },
+        {
+          "season": 2025,
+          "round": 8,
+          "standing": 5,
+          "points": 3
+        },
+        {
+          "season": 2025,
+          "round": 10,
+          "standing": 9,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 1,
+          "standing": 9,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 3,
+          "standing": 7,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 4,
+          "standing": 9,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 5,
+          "standing": 7,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 6,
+          "standing": 8,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 7,
+          "standing": 9,
+          "points": 0
+        }
+      ],
+      "averageStanding": 8.4,
+      "trend": {
+        "direction": "up",
+        "earlierAverage": 8.8,
+        "recentAverage": 8.0
+      },
       "last10": [
         "L",
         "W",
@@ -22011,6 +22507,62 @@
       }
     },
     "form": {
+      "lastRounds": [
+        {
+          "season": 2025,
+          "round": 5,
+          "standing": 10,
+          "points": 0
+        },
+        {
+          "season": 2025,
+          "round": 6,
+          "standing": 5,
+          "points": 2
+        },
+        {
+          "season": 2025,
+          "round": 9,
+          "standing": 9,
+          "points": 0
+        },
+        {
+          "season": 2025,
+          "round": 10,
+          "standing": 6,
+          "points": 1
+        },
+        {
+          "season": 2026,
+          "round": 2,
+          "standing": 3,
+          "points": 4
+        },
+        {
+          "season": 2026,
+          "round": 3,
+          "standing": 2,
+          "points": 6
+        },
+        {
+          "season": 2026,
+          "round": 5,
+          "standing": 5,
+          "points": 2
+        },
+        {
+          "season": 2026,
+          "round": 6,
+          "standing": 1,
+          "points": 10
+        }
+      ],
+      "averageStanding": 5.12,
+      "trend": {
+        "direction": "up",
+        "earlierAverage": 7.5,
+        "recentAverage": 2.75
+      },
       "last10": [
         "L",
         "L",
@@ -23212,6 +23764,28 @@
       }
     },
     "form": {
+      "lastRounds": [
+        {
+          "season": 2025,
+          "round": 1,
+          "standing": 12,
+          "points": 1
+        },
+        {
+          "season": 2025,
+          "round": 4,
+          "standing": 10,
+          "points": 0
+        },
+        {
+          "season": 2025,
+          "round": 8,
+          "standing": 9,
+          "points": 0
+        }
+      ],
+      "averageStanding": 10.33,
+      "trend": null,
       "last10": [
         "L",
         "L",
@@ -24547,6 +25121,74 @@
       }
     },
     "form": {
+      "lastRounds": [
+        {
+          "season": 2025,
+          "round": 8,
+          "standing": 1,
+          "points": 10
+        },
+        {
+          "season": 2025,
+          "round": 9,
+          "standing": 1,
+          "points": 10
+        },
+        {
+          "season": 2025,
+          "round": 10,
+          "standing": 1,
+          "points": 13
+        },
+        {
+          "season": 2026,
+          "round": 1,
+          "standing": 1,
+          "points": 10
+        },
+        {
+          "season": 2026,
+          "round": 2,
+          "standing": 1,
+          "points": 10
+        },
+        {
+          "season": 2026,
+          "round": 3,
+          "standing": 1,
+          "points": 10
+        },
+        {
+          "season": 2026,
+          "round": 4,
+          "standing": 1,
+          "points": 11
+        },
+        {
+          "season": 2026,
+          "round": 5,
+          "standing": 2,
+          "points": 6
+        },
+        {
+          "season": 2026,
+          "round": 6,
+          "standing": 5,
+          "points": 2
+        },
+        {
+          "season": 2026,
+          "round": 7,
+          "standing": 4,
+          "points": 4
+        }
+      ],
+      "averageStanding": 1.8,
+      "trend": {
+        "direction": "down",
+        "earlierAverage": 1.0,
+        "recentAverage": 2.6
+      },
       "last10": [
         "W",
         "W",
@@ -28092,6 +28734,74 @@
       }
     },
     "form": {
+      "lastRounds": [
+        {
+          "season": 2025,
+          "round": 1,
+          "standing": 8,
+          "points": 0
+        },
+        {
+          "season": 2025,
+          "round": 2,
+          "standing": 11,
+          "points": 0
+        },
+        {
+          "season": 2025,
+          "round": 3,
+          "standing": 9,
+          "points": 0
+        },
+        {
+          "season": 2025,
+          "round": 4,
+          "standing": 11,
+          "points": 0
+        },
+        {
+          "season": 2025,
+          "round": 6,
+          "standing": 10,
+          "points": 0
+        },
+        {
+          "season": 2025,
+          "round": 8,
+          "standing": 12,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 1,
+          "standing": 11,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 5,
+          "standing": 10,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 6,
+          "standing": 11,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 7,
+          "standing": 8,
+          "points": 0
+        }
+      ],
+      "averageStanding": 10.1,
+      "trend": {
+        "direction": "down",
+        "earlierAverage": 9.8,
+        "recentAverage": 10.4
+      },
       "last10": [
         "L",
         "L",
@@ -30392,6 +31102,74 @@
       }
     },
     "form": {
+      "lastRounds": [
+        {
+          "season": 2025,
+          "round": 8,
+          "standing": 3,
+          "points": 4
+        },
+        {
+          "season": 2025,
+          "round": 9,
+          "standing": 3,
+          "points": 5
+        },
+        {
+          "season": 2025,
+          "round": 10,
+          "standing": 2,
+          "points": 6
+        },
+        {
+          "season": 2026,
+          "round": 1,
+          "standing": 2,
+          "points": 6
+        },
+        {
+          "season": 2026,
+          "round": 2,
+          "standing": 2,
+          "points": 8
+        },
+        {
+          "season": 2026,
+          "round": 3,
+          "standing": 3,
+          "points": 4
+        },
+        {
+          "season": 2026,
+          "round": 4,
+          "standing": 4,
+          "points": 4
+        },
+        {
+          "season": 2026,
+          "round": 5,
+          "standing": 3,
+          "points": 5
+        },
+        {
+          "season": 2026,
+          "round": 6,
+          "standing": 2,
+          "points": 8
+        },
+        {
+          "season": 2026,
+          "round": 7,
+          "standing": 1,
+          "points": 12
+        }
+      ],
+      "averageStanding": 2.5,
+      "trend": {
+        "direction": "flat",
+        "earlierAverage": 2.4,
+        "recentAverage": 2.6
+      },
       "last10": [
         "W",
         "W",
@@ -34220,6 +34998,74 @@
       }
     },
     "form": {
+      "lastRounds": [
+        {
+          "season": 2025,
+          "round": 8,
+          "standing": 6,
+          "points": 1
+        },
+        {
+          "season": 2025,
+          "round": 9,
+          "standing": 5,
+          "points": 2
+        },
+        {
+          "season": 2025,
+          "round": 10,
+          "standing": 3,
+          "points": 4
+        },
+        {
+          "season": 2026,
+          "round": 1,
+          "standing": 7,
+          "points": 1
+        },
+        {
+          "season": 2026,
+          "round": 2,
+          "standing": 4,
+          "points": 6
+        },
+        {
+          "season": 2026,
+          "round": 3,
+          "standing": 5,
+          "points": 3
+        },
+        {
+          "season": 2026,
+          "round": 4,
+          "standing": 2,
+          "points": 6
+        },
+        {
+          "season": 2026,
+          "round": 5,
+          "standing": 1,
+          "points": 10
+        },
+        {
+          "season": 2026,
+          "round": 6,
+          "standing": 3,
+          "points": 5
+        },
+        {
+          "season": 2026,
+          "round": 7,
+          "standing": 5,
+          "points": 2
+        }
+      ],
+      "averageStanding": 4.1,
+      "trend": {
+        "direction": "up",
+        "earlierAverage": 5.0,
+        "recentAverage": 3.2
+      },
       "last10": [
         "L",
         "L",
@@ -36972,6 +37818,16 @@
       }
     },
     "form": {
+      "lastRounds": [
+        {
+          "season": 2026,
+          "round": 1,
+          "standing": 10,
+          "points": 0
+        }
+      ],
+      "averageStanding": 10.0,
+      "trend": null,
       "last10": [
         "L",
         "L",
@@ -37409,6 +38265,22 @@
       }
     },
     "form": {
+      "lastRounds": [
+        {
+          "season": 2024,
+          "round": 6,
+          "standing": 7,
+          "points": 0
+        },
+        {
+          "season": 2026,
+          "round": 5,
+          "standing": 12,
+          "points": 0
+        }
+      ],
+      "averageStanding": 9.5,
+      "trend": null,
       "last10": [
         "L",
         "L",
