@@ -18,12 +18,14 @@ const isHeader = (p: { path: string }) => /^team\/header\.[^.]+$/i.test(p.path);
 const hero = team.find(isHeader);
 const olderTeams = team.filter((p) => !isHeader(p)).reverse();
 
+// same order as the sections below
 const links = [
   { id: "story", label: "Our Story" },
+  ...(olderTeams.length > 0 ? [{ id: "teams", label: "The Teams" }] : []),
   { id: "then-now", label: "Then & Now" },
-  { id: "winners", label: "Winners" },
+  { id: "winners", label: "Champions" },
   { id: "videos", label: "Videos" },
-  { id: "albums", label: "Albums" },
+  { id: "albums", label: "Photo Albums" },
 ];
 ---
 
@@ -44,7 +46,7 @@ const links = [
     {
       olderTeams.length > 0 && (
         <>
-          <PageSection spaced eyebrow="THE TEAM" title="Teams Through the Years" />
+          <PageSection id="teams" spaced eyebrow="THE TEAM" title="Teams Through the Years" />
           <TeamYears photos={olderTeams} />
         </>
       )
@@ -59,7 +61,7 @@ const links = [
     <PageSection id="videos" spaced eyebrow="WATCH" title="Videos" />
     <Videos />
 
-    <PageSection id="albums" spaced eyebrow="PHOTOS" title="Albums" />
+    <PageSection id="albums" spaced eyebrow="PHOTOS" title="Photo Albums" />
     <Albums />
   </section>
 </Layout>

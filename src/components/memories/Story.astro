@@ -19,6 +19,8 @@ const facts = [
 
   {story.paragraphs.map((text) => <p>{text}</p>)}
 
+  {story.closing && <p class="closing">{story.closing}</p>}
+
   {story.signature && <p class="signature">{story.signature}</p>}
 
   <dl class="facts">
@@ -57,6 +59,10 @@ const facts = [
   .signature {
     color: var(--muted);
     font-style: italic;
+  }
+
+  .closing {
+    font-weight: 700;
   }
 
   .facts {
