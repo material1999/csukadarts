@@ -1,8 +1,8 @@
 ---
 /**
- * YouTube videos (memories.json -> videos). The player loads only when
- * clicked, so the page stays light and nothing is requested from YouTube
- * before that. An entry without a video id shows an empty slot.
+ * YouTube videos (memories.json -> videos). The thumbnail is YouTube's own
+ * picture of the video (i.ytimg.com, no cookies); the player itself loads
+ * only when clicked. An entry without a video id shows an empty slot.
  */
 import { content } from "../../lib/memories";
 import { roundUrl } from "../../lib/urls";
@@ -23,6 +23,13 @@ const videos = content.videos.map((video: any) => ({
       <div class="video">
         {video.youtube ? (
           <button type="button" class="player" data-youtube={video.youtube} aria-label={`Play: ${video.title}`}>
+            <img
+              class="thumb"
+              src={`https://i.ytimg.com/vi/${video.youtube}/maxresdefault.jpg`}
+              onerror={`this.onerror=null;this.src='https://i.ytimg.com/vi/${video.youtube}/mqdefault.jpg'`}
+              alt=""
+              loading="lazy"
+            />
             <span class="play" aria-hidden="true">▶</span>
           </button>
         ) : (
@@ -68,6 +75,21 @@ const videos = content.videos.map((video: any) => ({
     min-width: 0;
   }
 
+  .player {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .thumb {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+  }
+
   .player,
   .video :global(.frame) {
     display: flex;
@@ -88,6 +110,7 @@ const videos = content.videos.map((video: any) => ({
   }
 
   .play {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -95,7 +118,8 @@ const videos = content.videos.map((video: any) => ({
     width: 64px;
     height: 64px;
 
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(0, 0, 0, 0.55);
+    border: 2px solid rgba(255, 255, 255, 0.85);
     border-radius: 50%;
 
     font-size: 22px;
@@ -105,7 +129,7 @@ const videos = content.videos.map((video: any) => ({
   }
 
   .player:hover .play {
-    background: rgba(255, 255, 255, 0.26);
+    background: rgba(0, 0, 0, 0.75);
     transform: scale(1.08);
   }
 

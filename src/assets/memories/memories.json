@@ -17,18 +17,18 @@
   },
   "videos": [
     {
-      "youtube": "",
-      "title": "First video",
-      "season": null,
-      "round": null,
-      "caption": ""
+      "youtube": "SD9acHdD-mk",
+      "title": "🎯 1st Csuka Utca Invitational Masters - Final - Berci vs. Dáni 🎯",
+      "season": 2024,
+      "round": 1,
+      "caption": "Dáni wins the very first final 4-2 and becomes the league's first champion."
     },
     {
-      "youtube": "",
-      "title": "Second video",
-      "season": null,
-      "round": null,
-      "caption": ""
+      "youtube": "HAATwl3KCmk",
+      "title": "🎯 2nd Csuka Utca Invitational Masters - Final - Berci vs. Máté 🎯",
+      "season": 2024,
+      "round": 2,
+      "caption": "Berci answers a round later with a 4-1 win over Máté in the final."
     }
   ],
   "captions": {}
