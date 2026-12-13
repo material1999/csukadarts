@@ -6,9 +6,10 @@ Nothing has to be listed anywhere; an empty folder simply shows
 placeholders on the Memories page.
 
 ```
-team/                  team photo(s). The newest file name (alphabetically
-                       last) is the big photo at the top. With more than
-                       one, the others appear under "Teams through the years".
+team/                  header.jpg is the big photo at the top of the page.
+                       Every other photo here is a team picture and appears
+                       under "Teams Through the Years" (newest file name
+                       first), e.g. team_2025.jpg, team_2026.jpg.
 winners/               one portrait per round winner, named
                        <season>-round-<n>.jpg   e.g. 2025-round-8.jpg
                        (no photo -> the winner's avatar is shown)

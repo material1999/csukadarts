@@ -11,10 +11,12 @@ import Videos from "../components/memories/Videos.astro";
 import Albums from "../components/memories/Albums.astro";
 import { photosIn } from "../lib/memories";
 
-// the newest team photo (last file name) is the big one at the top
+// team/header.* is the big photo at the top, every other photo in team/
+// is a team picture (newest file name first) under "Teams Through the Years"
 const team = await photosIn("team");
-const hero = team[team.length - 1];
-const olderTeams = team.slice(0, -1).reverse();
+const isHeader = (p: { path: string }) => /^team\/header\.[^.]+$/i.test(p.path);
+const hero = team.find(isHeader);
+const olderTeams = team.filter((p) => !isHeader(p)).reverse();
 
 const links = [
   { id: "story", label: "Our Story" },
