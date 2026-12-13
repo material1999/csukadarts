@@ -2,8 +2,11 @@
 /**
  * Choose two players and go to their head to head page.
  * Only pairs that have met are available (there is no page otherwise).
+ *
+ * Two custom dropdowns (avatar + name) in place of plain <select>s;
+ * the choice lives in two hidden inputs.
  */
-import { getPlayerName } from "../../lib/players";
+import { getPlayerName, getAvatarUrl } from "../../lib/players";
 
 interface Props {
   players: string[];
@@ -15,31 +18,65 @@ interface Props {
 
 const { players, keys, first, second } = Astro.props;
 
-const options = players.map((id) => ({ id, name: getPlayerName(id) }));
+const options = await Promise.all(
+  players.map(async (id) => ({
+    id,
+    name: getPlayerName(id),
+    avatar: await getAvatarUrl(id, 64),
+  }))
+);
+
+const sides = [
+  { name: "a", label: "First player", value: first ?? options[0].id },
+  { name: "b", label: "Second player", value: second ?? options[1].id },
+].map((side) => ({
+  ...side,
+  current: options.find((o) => o.id === side.value) ?? options[0],
+}));
 ---
 
 <form class="picker" data-keys={JSON.stringify(keys)}>
-  <select name="a" aria-label="First player">
-    {
-      options.map((o) => (
-        <option value={o.id} selected={o.id === first}>
-          {o.name}
-        </option>
-      ))
-    }
-  </select>
+  {
+    sides.map((side, index) => (
+      <>
+        {index === 1 && <span class="vs">vs</span>}
 
-  <span class="vs">vs</span>
+        <div class="dropdown" data-side={side.name}>
+          <input type="hidden" name={side.name} value={side.current.id} />
 
-  <select name="b" aria-label="Second player">
-    {
-      options.map((o, index) => (
-        <option value={o.id} selected={second ? o.id === second : index === 1}>
-          {o.name}
-        </option>
-      ))
-    }
-  </select>
+          <button
+            type="button"
+            class="trigger"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-label={side.label}
+          >
+            <img src={side.current.avatar} alt="" width="26" height="26" />
+            <span class="current">{side.current.name}</span>
+            <svg class="chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <ul class="menu" role="listbox" aria-label={side.label} hidden>
+            {options.map((o) => (
+              <li
+                role="option"
+                tabindex="-1"
+                data-id={o.id}
+                data-name={o.name}
+                data-avatar={o.avatar}
+                aria-selected={o.id === side.current.id}
+              >
+                <img src={o.avatar} alt="" width="28" height="28" loading="lazy" />
+                <span>{o.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </>
+    ))
+  }
 
   <button type="submit" class="btn">Compare →</button>
 
@@ -52,12 +89,117 @@ const options = players.map((id) => ({ id, name: getPlayerName(id) }));
     .forEach((form) => {
       const keys: string[] = JSON.parse(form.dataset.keys ?? "[]");
       const message = form.querySelector<HTMLElement>(".message")!;
+      const dropdowns = [...form.querySelectorAll<HTMLElement>(".dropdown")];
+
+      const valueOf = (dropdown: HTMLElement) =>
+        dropdown.querySelector<HTMLInputElement>("input")!.value;
+
+      // the player picked on the other side is dimmed (a pair needs two)
+      const refresh = () => {
+        dropdowns.forEach((dropdown) => {
+          const other = dropdowns.find((d) => d !== dropdown)!;
+
+          dropdown.querySelectorAll<HTMLElement>("li").forEach((li) => {
+            li.classList.toggle("taken", li.dataset.id === valueOf(other));
+          });
+        });
+      };
+
+      const close = (dropdown: HTMLElement) => {
+        dropdown.querySelector<HTMLElement>(".menu")!.hidden = true;
+        dropdown
+          .querySelector(".trigger")!
+          .setAttribute("aria-expanded", "false");
+      };
+
+      const closeAll = (except?: HTMLElement) =>
+        dropdowns.forEach((d) => d !== except && close(d));
+
+      const open = (dropdown: HTMLElement) => {
+        closeAll(dropdown);
+        dropdown.querySelector<HTMLElement>(".menu")!.hidden = false;
+        dropdown
+          .querySelector(".trigger")!
+          .setAttribute("aria-expanded", "true");
+
+        const selected =
+          dropdown.querySelector<HTMLElement>('li[aria-selected="true"]');
+
+        selected?.scrollIntoView({ block: "nearest" });
+        selected?.focus();
+      };
+
+      const choose = (dropdown: HTMLElement, li: HTMLElement) => {
+        dropdown.querySelector<HTMLInputElement>("input")!.value = li.dataset.id!;
+        dropdown.querySelector(".current")!.textContent = li.dataset.name!;
+        dropdown.querySelector<HTMLImageElement>(".trigger img")!.src =
+          li.dataset.avatar!;
+
+        dropdown
+          .querySelectorAll("li")
+          .forEach((item) =>
+            item.setAttribute("aria-selected", String(item === li))
+          );
+
+        message.hidden = true;
+        refresh();
+        close(dropdown);
+        dropdown.querySelector<HTMLElement>(".trigger")!.focus();
+      };
+
+      dropdowns.forEach((dropdown) => {
+        const trigger = dropdown.querySelector<HTMLElement>(".trigger")!;
+        const menu = dropdown.querySelector<HTMLElement>(".menu")!;
+
+        trigger.addEventListener("click", () =>
+          menu.hidden ? open(dropdown) : close(dropdown)
+        );
+
+        menu.addEventListener("click", (event) => {
+          const li = (event.target as HTMLElement).closest<HTMLElement>("li");
+          if (li) choose(dropdown, li);
+        });
+
+        dropdown.addEventListener("keydown", (event) => {
+          const items = [...menu.querySelectorAll<HTMLElement>("li")];
+          const index = items.indexOf(document.activeElement as HTMLElement);
+
+          if (event.key === "Escape") {
+            close(dropdown);
+            trigger.focus();
+          } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+
+            if (menu.hidden) return open(dropdown);
+
+            const next =
+              event.key === "ArrowDown"
+                ? Math.min(index + 1, items.length - 1)
+                : Math.max(index - 1, 0);
+
+            items[next].focus();
+          } else if (
+            (event.key === "Enter" || event.key === " ") &&
+            index >= 0 &&
+            !menu.hidden
+          ) {
+            event.preventDefault();
+            choose(dropdown, items[index]);
+          }
+        });
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!form.contains(event.target as Node)) closeAll();
+      });
+
+      refresh();
 
       form.addEventListener("submit", (event) => {
         event.preventDefault();
 
-        const a = (form.elements.namedItem("a") as HTMLSelectElement).value;
-        const b = (form.elements.namedItem("b") as HTMLSelectElement).value;
+        const a = valueOf(dropdowns[0]);
+        const b = valueOf(dropdowns[1]);
 
         if (a === b) {
           message.textContent = "Choose two different players.";
@@ -78,29 +220,153 @@ const options = players.map((id) => ({ id, name: getPlayerName(id) }));
 
 <style>
   .picker {
+    --control-height: 42px;
+
     display: flex;
     align-items: center;
     gap: 12px;
     flex-wrap: wrap;
   }
 
-  select {
-    min-width: 200px;
-    padding: 10px 14px;
+  .dropdown {
+    position: relative;
+    min-width: 240px;
+  }
+
+  .trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    height: var(--control-height);
+    padding: 0 14px 0 7px;
 
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius);
 
     color: var(--text);
+    cursor: pointer;
     font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .trigger:hover {
+    border-color: var(--border-strong);
+  }
+
+  .trigger:focus-visible,
+  .trigger[aria-expanded="true"] {
+    outline: none;
+    border-color: var(--dark);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+  }
+
+  .trigger img {
+    width: 26px;
+    height: 26px;
+
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .current {
+    flex: 1;
+    min-width: 0;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .chevron {
+    flex-shrink: 0;
+    color: var(--muted);
+    transition: transform 0.2s ease;
+  }
+
+  .trigger[aria-expanded="true"] .chevron {
+    transform: rotate(180deg);
+  }
+
+  .menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 30;
+
+    width: 100%;
+    max-height: 320px;
+    margin: 0;
+    padding: 6px;
+
+    overflow-y: auto;
+
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    list-style: none;
+  }
+
+  .menu[hidden] {
+    display: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 6px 10px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
     font-size: 14px;
     font-weight: 600;
   }
 
-  select:focus {
+  li img {
+    width: 28px;
+    height: 28px;
+
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  li:hover,
+  li:focus-visible {
     outline: none;
-    border-color: var(--dark);
+    background: var(--surface-2);
+  }
+
+  li[aria-selected="true"] {
+    background: var(--surface-2);
+    box-shadow: inset 3px 0 0 var(--dark);
+    font-weight: 800;
+  }
+
+  li.taken {
+    color: var(--muted-2);
+  }
+
+  li.taken img {
+    opacity: 0.45;
+  }
+
+  /* the button is as tall as the pickers */
+  .picker .btn {
+    height: var(--control-height);
+    padding-top: 0;
+    padding-bottom: 0;
   }
 
   .vs {
@@ -117,5 +383,16 @@ const options = players.map((id) => ({ id, name: getPlayerName(id) }));
 
     color: var(--muted);
     font-size: 13px;
+  }
+
+  @media (max-width: 640px) {
+    .dropdown {
+      flex: 1 1 100%;
+    }
+
+    .vs {
+      flex: 1 1 100%;
+      text-align: center;
+    }
   }
 </style>
