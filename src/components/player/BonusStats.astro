@@ -31,7 +31,7 @@ const labels = rounds.map((r) => `${r.season % 100}/${r.round}`);
   <StatCard
     label="Bonus points"
     value={bonuses?.total ?? 0}
-    detail="from 180s and round-best checkouts"
+    detail="from 180s and highest checkouts"
   />
   <StatCard
     label="Tournament 180s"
@@ -39,14 +39,14 @@ const labels = rounds.map((r) => `${r.season % 100}/${r.round}`);
     detail="180s thrown in tournament rounds"
   />
   <StatCard
-    label="Round-best checkouts"
+    label="Highest checkouts"
     value={`${(bonuses?.events ?? 0) - total180s}x`}
     detail="times the highest checkout of a round"
   />
   <StatCard
     label="Highest checkout"
     value={bonuses?.highestCheckout ?? "—"}
-    detail="biggest of those round-best checkouts"
+    detail="the biggest of them"
   />
 </StatGrid>
 
