@@ -1,0 +1,106 @@
+---
+import PageSection from "../PageSection.astro";
+import Chart from "../Chart.astro";
+
+interface Props {
+  stats: any;
+}
+
+const { stats } = Astro.props;
+
+const rounds: any[] = stats.rounds.all;
+
+const seasons = [...new Set<number>(rounds.map((r) => r.season))].sort();
+const maxRound = Math.max(...rounds.map((r) => r.round));
+const labels = Array.from({ length: maxRound }, (_, i) => String(i + 1));
+
+// newest season is dark and solid, older ones get lighter
+const COLORS = ["#111111", "#6f6f6f", "#a9a9a9", "#c9c9c9"];
+const POINTS = ["circle", "rect", "triangle", "rectRot"];
+
+const series = (field: "seasonStanding" | "seasonPoints" | "standing") =>
+  seasons.map((season, index) => {
+    const age = seasons.length - 1 - index;
+
+    return {
+      label: String(season),
+      color: COLORS[Math.min(age, COLORS.length - 1)],
+      pointStyle: POINTS[Math.min(age, POINTS.length - 1)],
+      dashed: age > 0,
+      // null = the player did not play that round
+      data: labels.map((_, i) => {
+        const round = rounds.find(
+          (r) => r.season === season && r.round === i + 1
+        );
+
+        return round ? round[field] : null;
+      }),
+    };
+  });
+---
+
+<PageSection id="progress" spaced eyebrow="TOURNAMENTS" title="Season Progress" />
+
+<div class="progress-grid">
+  <div class="wide">
+    <p class="eyebrow">ROUND RESULT</p>
+
+    <Chart
+      labels={labels}
+      datasets={series("standing")}
+      yReverse
+      yPrefix="#"
+      yMin={1}
+      xTitle="Round"
+    />
+  </div>
+
+  <div>
+    <p class="eyebrow">POINTS AFTER EACH ROUND</p>
+
+    <Chart
+      labels={labels}
+      datasets={series("seasonPoints")}
+      xTitle="Round"
+    />
+  </div>
+  <div>
+    <p class="eyebrow">POSITION AFTER EACH ROUND</p>
+
+    <Chart
+      labels={labels}
+      datasets={series("seasonStanding")}
+      yReverse
+      yPrefix="#"
+      yMin={1}
+      xTitle="Round"
+    />
+  </div>
+
+</div>
+
+<style>
+  .progress-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .progress-grid > div {
+    min-width: 0;
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  .eyebrow {
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 800px) {
+    .progress-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

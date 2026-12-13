@@ -69,7 +69,34 @@
           "lost": 30,
           "winRate": 34.78
         }
+      },
+      "knockout": {
+        "matches": {
+          "played": 15,
+          "won": 4,
+          "lost": 11,
+          "winRate": 26.67
+        },
+        "legs": {
+          "played": 65,
+          "won": 23,
+          "lost": 42,
+          "winRate": 35.38
+        }
       }
+    },
+    "podium": {
+      "first": 1,
+      "second": 2,
+      "third": 3,
+      "nights": 28
+    },
+    "knockoutRounds": {
+      "nights": 28,
+      "reached": 11,
+      "lostInSemi": 8,
+      "runnerUp": 2,
+      "won": 1
     },
     "seasons": {
       "2024": {
@@ -821,6 +848,7 @@
         }
       ],
       "averageStanding": 5.21,
+      "averagePoints": 2.46,
       "best": {
         "season": 2024,
         "round": 7,
@@ -961,6 +989,10 @@
     "headToHead": {
       "armin_szucs": {
         "matches": 13,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 7,
         "losses": 6,
         "winRate": 53.85,
@@ -970,6 +1002,10 @@
       },
       "balazs_papai": {
         "matches": 7,
+        "streak": {
+          "type": "W",
+          "length": 7
+        },
         "wins": 7,
         "losses": 0,
         "winRate": 100.0,
@@ -979,6 +1015,10 @@
       },
       "balint_bakos": {
         "matches": 26,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 16,
         "losses": 10,
         "winRate": 61.54,
@@ -988,6 +1028,10 @@
       },
       "berci_pusztai": {
         "matches": 33,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 11,
         "losses": 22,
         "winRate": 33.33,
@@ -997,6 +1041,10 @@
       },
       "dani_boldizsar": {
         "matches": 5,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 4,
         "winRate": 20.0,
@@ -1006,6 +1054,10 @@
       },
       "dani_gyulai_nagy": {
         "matches": 30,
+        "streak": {
+          "type": "W",
+          "length": 2
+        },
         "wins": 14,
         "losses": 16,
         "winRate": 46.67,
@@ -1015,6 +1067,10 @@
       },
       "dani_pusztai": {
         "matches": 22,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 16,
         "losses": 6,
         "winRate": 72.73,
@@ -1024,6 +1080,10 @@
       },
       "feri_gyulai_nagy": {
         "matches": 8,
+        "streak": {
+          "type": "L",
+          "length": 5
+        },
         "wins": 3,
         "losses": 5,
         "winRate": 37.5,
@@ -1033,6 +1093,10 @@
       },
       "geri_vass": {
         "matches": 3,
+        "streak": {
+          "type": "W",
+          "length": 3
+        },
         "wins": 3,
         "losses": 0,
         "winRate": 100.0,
@@ -1042,6 +1106,10 @@
       },
       "laci_ferenczi": {
         "matches": 32,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 10,
         "losses": 22,
         "winRate": 31.25,
@@ -1051,6 +1119,10 @@
       },
       "mark_sipos": {
         "matches": 13,
+        "streak": {
+          "type": "W",
+          "length": 12
+        },
         "wins": 12,
         "losses": 1,
         "winRate": 92.31,
@@ -1060,6 +1132,10 @@
       },
       "mate_vass": {
         "matches": 32,
+        "streak": {
+          "type": "L",
+          "length": 3
+        },
         "wins": 11,
         "losses": 21,
         "winRate": 34.38,
@@ -1069,6 +1145,10 @@
       },
       "tomi_csank": {
         "matches": 26,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 10,
         "losses": 16,
         "winRate": 38.46,
@@ -1078,6 +1158,10 @@
       },
       "tomi_szollosy": {
         "matches": 1,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 0,
         "winRate": 100.0,
@@ -1087,6 +1171,10 @@
       },
       "zsombor_gulacsi": {
         "matches": 2,
+        "streak": {
+          "type": "W",
+          "length": 2
+        },
         "wins": 2,
         "losses": 0,
         "winRate": 100.0,
@@ -3718,7 +3806,34 @@
           "lost": 186,
           "winRate": 36.08
         }
+      },
+      "knockout": {
+        "matches": {
+          "played": 0,
+          "won": 0,
+          "lost": 0,
+          "winRate": null
+        },
+        "legs": {
+          "played": 0,
+          "won": 0,
+          "lost": 0,
+          "winRate": null
+        }
       }
+    },
+    "podium": {
+      "first": 0,
+      "second": 0,
+      "third": 0,
+      "nights": 13
+    },
+    "knockoutRounds": {
+      "nights": 13,
+      "reached": 0,
+      "lostInSemi": 0,
+      "runnerUp": 0,
+      "won": 0
     },
     "seasons": {
       "2024": {
@@ -4200,6 +4315,7 @@
         }
       ],
       "averageStanding": 8.38,
+      "averagePoints": 0.31,
       "best": {
         "season": 2026,
         "round": 3,
@@ -4331,6 +4447,10 @@
     "headToHead": {
       "akos_szvetnik": {
         "matches": 13,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 6,
         "losses": 7,
         "winRate": 46.15,
@@ -4340,6 +4460,10 @@
       },
       "balazs_papai": {
         "matches": 4,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 3,
         "losses": 1,
         "winRate": 75.0,
@@ -4349,6 +4473,10 @@
       },
       "balint_bakos": {
         "matches": 12,
+        "streak": {
+          "type": "L",
+          "length": 4
+        },
         "wins": 2,
         "losses": 10,
         "winRate": 16.67,
@@ -4358,6 +4486,10 @@
       },
       "berci_pusztai": {
         "matches": 13,
+        "streak": {
+          "type": "L",
+          "length": 12
+        },
         "wins": 1,
         "losses": 12,
         "winRate": 7.69,
@@ -4367,6 +4499,10 @@
       },
       "dani_boldizsar": {
         "matches": 1,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 0,
         "losses": 1,
         "winRate": 0.0,
@@ -4376,6 +4512,10 @@
       },
       "dani_gyulai_nagy": {
         "matches": 13,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 5,
         "losses": 8,
         "winRate": 38.46,
@@ -4385,6 +4525,10 @@
       },
       "dani_pusztai": {
         "matches": 11,
+        "streak": {
+          "type": "W",
+          "length": 2
+        },
         "wins": 4,
         "losses": 7,
         "winRate": 36.36,
@@ -4394,6 +4538,10 @@
       },
       "feri_gyulai_nagy": {
         "matches": 5,
+        "streak": {
+          "type": "W",
+          "length": 3
+        },
         "wins": 4,
         "losses": 1,
         "winRate": 80.0,
@@ -4403,6 +4551,10 @@
       },
       "geri_vass": {
         "matches": 3,
+        "streak": {
+          "type": "L",
+          "length": 2
+        },
         "wins": 1,
         "losses": 2,
         "winRate": 33.33,
@@ -4412,6 +4564,10 @@
       },
       "laci_ferenczi": {
         "matches": 13,
+        "streak": {
+          "type": "L",
+          "length": 9
+        },
         "wins": 2,
         "losses": 11,
         "winRate": 15.38,
@@ -4421,6 +4577,10 @@
       },
       "mark_sipos": {
         "matches": 7,
+        "streak": {
+          "type": "W",
+          "length": 2
+        },
         "wins": 4,
         "losses": 3,
         "winRate": 57.14,
@@ -4430,6 +4590,10 @@
       },
       "mate_vass": {
         "matches": 13,
+        "streak": {
+          "type": "L",
+          "length": 5
+        },
         "wins": 2,
         "losses": 11,
         "winRate": 15.38,
@@ -4439,6 +4603,10 @@
       },
       "tomi_csank": {
         "matches": 12,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 3,
         "losses": 9,
         "winRate": 25.0,
@@ -5730,7 +5898,34 @@
           "lost": 124,
           "winRate": 29.14
         }
+      },
+      "knockout": {
+        "matches": {
+          "played": 0,
+          "won": 0,
+          "lost": 0,
+          "winRate": null
+        },
+        "legs": {
+          "played": 0,
+          "won": 0,
+          "lost": 0,
+          "winRate": null
+        }
       }
+    },
+    "podium": {
+      "first": 0,
+      "second": 0,
+      "third": 0,
+      "nights": 7
+    },
+    "knockoutRounds": {
+      "nights": 7,
+      "reached": 0,
+      "lostInSemi": 0,
+      "runnerUp": 0,
+      "won": 0
     },
     "seasons": {
       "2025": {
@@ -6031,6 +6226,7 @@
         }
       ],
       "averageStanding": 10.0,
+      "averagePoints": 0.14,
       "best": {
         "season": 2025,
         "round": 9,
@@ -6135,6 +6331,10 @@
     "headToHead": {
       "akos_szvetnik": {
         "matches": 7,
+        "streak": {
+          "type": "L",
+          "length": 7
+        },
         "wins": 0,
         "losses": 7,
         "winRate": 0.0,
@@ -6144,6 +6344,10 @@
       },
       "armin_szucs": {
         "matches": 4,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 1,
         "losses": 3,
         "winRate": 25.0,
@@ -6153,6 +6357,10 @@
       },
       "balint_bakos": {
         "matches": 6,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 1,
         "losses": 5,
         "winRate": 16.67,
@@ -6162,6 +6370,10 @@
       },
       "berci_pusztai": {
         "matches": 7,
+        "streak": {
+          "type": "L",
+          "length": 5
+        },
         "wins": 1,
         "losses": 6,
         "winRate": 14.29,
@@ -6171,6 +6383,10 @@
       },
       "dani_boldizsar": {
         "matches": 1,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 0,
         "losses": 1,
         "winRate": 0.0,
@@ -6180,6 +6396,10 @@
       },
       "dani_gyulai_nagy": {
         "matches": 7,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 6,
         "winRate": 14.29,
@@ -6189,6 +6409,10 @@
       },
       "dani_pusztai": {
         "matches": 6,
+        "streak": {
+          "type": "L",
+          "length": 3
+        },
         "wins": 1,
         "losses": 5,
         "winRate": 16.67,
@@ -6198,6 +6422,10 @@
       },
       "feri_gyulai_nagy": {
         "matches": 4,
+        "streak": {
+          "type": "L",
+          "length": 3
+        },
         "wins": 1,
         "losses": 3,
         "winRate": 25.0,
@@ -6207,6 +6435,10 @@
       },
       "geri_vass": {
         "matches": 2,
+        "streak": {
+          "type": "W",
+          "length": 2
+        },
         "wins": 2,
         "losses": 0,
         "winRate": 100.0,
@@ -6216,6 +6448,10 @@
       },
       "laci_ferenczi": {
         "matches": 7,
+        "streak": {
+          "type": "L",
+          "length": 6
+        },
         "wins": 1,
         "losses": 6,
         "winRate": 14.29,
@@ -6225,6 +6461,10 @@
       },
       "mark_sipos": {
         "matches": 5,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 3,
         "losses": 2,
         "winRate": 60.0,
@@ -6234,6 +6474,10 @@
       },
       "mate_vass": {
         "matches": 7,
+        "streak": {
+          "type": "L",
+          "length": 7
+        },
         "wins": 0,
         "losses": 7,
         "winRate": 0.0,
@@ -6243,6 +6487,10 @@
       },
       "tomi_csank": {
         "matches": 7,
+        "streak": {
+          "type": "L",
+          "length": 7
+        },
         "wins": 0,
         "losses": 7,
         "winRate": 0.0,
@@ -6252,6 +6500,10 @@
       },
       "zsombor_gulacsi": {
         "matches": 1,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 0,
         "winRate": 100.0,
@@ -7095,7 +7347,34 @@
           "lost": 14,
           "winRate": 30.0
         }
+      },
+      "knockout": {
+        "matches": {
+          "played": 7,
+          "won": 3,
+          "lost": 4,
+          "winRate": 42.86
+        },
+        "legs": {
+          "played": 32,
+          "won": 13,
+          "lost": 19,
+          "winRate": 40.62
+        }
       }
+    },
+    "podium": {
+      "first": 1,
+      "second": 0,
+      "third": 3,
+      "nights": 26
+    },
+    "knockoutRounds": {
+      "nights": 26,
+      "reached": 5,
+      "lostInSemi": 4,
+      "runnerUp": 0,
+      "won": 1
     },
     "seasons": {
       "2024": {
@@ -7811,6 +8090,7 @@
         }
       ],
       "averageStanding": 6.23,
+      "averagePoints": 1.69,
       "best": {
         "season": 2025,
         "round": 7,
@@ -7969,6 +8249,10 @@
     "headToHead": {
       "akos_szvetnik": {
         "matches": 26,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 10,
         "losses": 16,
         "winRate": 38.46,
@@ -7978,6 +8262,10 @@
       },
       "armin_szucs": {
         "matches": 12,
+        "streak": {
+          "type": "W",
+          "length": 4
+        },
         "wins": 10,
         "losses": 2,
         "winRate": 83.33,
@@ -7987,6 +8275,10 @@
       },
       "balazs_papai": {
         "matches": 6,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 5,
         "losses": 1,
         "winRate": 83.33,
@@ -7996,6 +8288,10 @@
       },
       "berci_pusztai": {
         "matches": 26,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 5,
         "losses": 21,
         "winRate": 19.23,
@@ -8005,6 +8301,10 @@
       },
       "dani_boldizsar": {
         "matches": 5,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 3,
         "losses": 2,
         "winRate": 60.0,
@@ -8014,6 +8314,10 @@
       },
       "dani_gyulai_nagy": {
         "matches": 29,
+        "streak": {
+          "type": "L",
+          "length": 2
+        },
         "wins": 6,
         "losses": 23,
         "winRate": 20.69,
@@ -8023,6 +8327,10 @@
       },
       "dani_pusztai": {
         "matches": 20,
+        "streak": {
+          "type": "L",
+          "length": 2
+        },
         "wins": 15,
         "losses": 5,
         "winRate": 75.0,
@@ -8032,6 +8340,10 @@
       },
       "feri_gyulai_nagy": {
         "matches": 7,
+        "streak": {
+          "type": "L",
+          "length": 4
+        },
         "wins": 2,
         "losses": 5,
         "winRate": 28.57,
@@ -8041,6 +8353,10 @@
       },
       "geri_vass": {
         "matches": 3,
+        "streak": {
+          "type": "W",
+          "length": 2
+        },
         "wins": 2,
         "losses": 1,
         "winRate": 66.67,
@@ -8050,6 +8366,10 @@
       },
       "laci_ferenczi": {
         "matches": 27,
+        "streak": {
+          "type": "L",
+          "length": 6
+        },
         "wins": 7,
         "losses": 20,
         "winRate": 25.93,
@@ -8059,6 +8379,10 @@
       },
       "mark_sipos": {
         "matches": 11,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 9,
         "losses": 2,
         "winRate": 81.82,
@@ -8068,6 +8392,10 @@
       },
       "mate_vass": {
         "matches": 27,
+        "streak": {
+          "type": "L",
+          "length": 8
+        },
         "wins": 9,
         "losses": 18,
         "winRate": 33.33,
@@ -8077,6 +8405,10 @@
       },
       "tomi_csank": {
         "matches": 25,
+        "streak": {
+          "type": "L",
+          "length": 4
+        },
         "wins": 13,
         "losses": 12,
         "winRate": 52.0,
@@ -8086,6 +8418,10 @@
       },
       "tomi_szollosy": {
         "matches": 1,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 0,
         "winRate": 100.0,
@@ -8095,6 +8431,10 @@
       },
       "zsombor_gulacsi": {
         "matches": 1,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 0,
         "winRate": 100.0,
@@ -10484,7 +10824,34 @@
           "lost": 37,
           "winRate": 60.22
         }
+      },
+      "knockout": {
+        "matches": {
+          "played": 37,
+          "won": 20,
+          "lost": 17,
+          "winRate": 54.05
+        },
+        "legs": {
+          "played": 172,
+          "won": 95,
+          "lost": 77,
+          "winRate": 55.23
+        }
       }
+    },
+    "podium": {
+      "first": 6,
+      "second": 8,
+      "third": 4,
+      "nights": 28
+    },
+    "knockoutRounds": {
+      "nights": 28,
+      "reached": 23,
+      "lostInSemi": 9,
+      "runnerUp": 8,
+      "won": 6
     },
     "seasons": {
       "2024": {
@@ -11236,6 +11603,7 @@
         }
       ],
       "averageStanding": 3.29,
+      "averagePoints": 5.29,
       "best": {
         "season": 2024,
         "round": 2,
@@ -11376,6 +11744,10 @@
     "headToHead": {
       "akos_szvetnik": {
         "matches": 33,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 22,
         "losses": 11,
         "winRate": 66.67,
@@ -11385,6 +11757,10 @@
       },
       "armin_szucs": {
         "matches": 13,
+        "streak": {
+          "type": "W",
+          "length": 12
+        },
         "wins": 12,
         "losses": 1,
         "winRate": 92.31,
@@ -11394,6 +11770,10 @@
       },
       "balazs_papai": {
         "matches": 7,
+        "streak": {
+          "type": "W",
+          "length": 5
+        },
         "wins": 6,
         "losses": 1,
         "winRate": 85.71,
@@ -11403,6 +11783,10 @@
       },
       "balint_bakos": {
         "matches": 26,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 21,
         "losses": 5,
         "winRate": 80.77,
@@ -11412,6 +11796,10 @@
       },
       "dani_boldizsar": {
         "matches": 5,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 3,
         "losses": 2,
         "winRate": 60.0,
@@ -11421,6 +11809,10 @@
       },
       "dani_gyulai_nagy": {
         "matches": 35,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 23,
         "losses": 12,
         "winRate": 65.71,
@@ -11430,6 +11822,10 @@
       },
       "dani_pusztai": {
         "matches": 22,
+        "streak": {
+          "type": "W",
+          "length": 2
+        },
         "wins": 17,
         "losses": 5,
         "winRate": 77.27,
@@ -11439,6 +11835,10 @@
       },
       "feri_gyulai_nagy": {
         "matches": 9,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 5,
         "losses": 4,
         "winRate": 55.56,
@@ -11448,6 +11848,10 @@
       },
       "geri_vass": {
         "matches": 3,
+        "streak": {
+          "type": "W",
+          "length": 3
+        },
         "wins": 3,
         "losses": 0,
         "winRate": 100.0,
@@ -11457,6 +11861,10 @@
       },
       "laci_ferenczi": {
         "matches": 38,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 17,
         "losses": 21,
         "winRate": 44.74,
@@ -11466,6 +11874,10 @@
       },
       "mark_sipos": {
         "matches": 13,
+        "streak": {
+          "type": "W",
+          "length": 2
+        },
         "wins": 10,
         "losses": 3,
         "winRate": 76.92,
@@ -11475,6 +11887,10 @@
       },
       "mate_vass": {
         "matches": 41,
+        "streak": {
+          "type": "L",
+          "length": 7
+        },
         "wins": 21,
         "losses": 20,
         "winRate": 51.22,
@@ -11484,6 +11900,10 @@
       },
       "tomi_csank": {
         "matches": 27,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 17,
         "losses": 10,
         "winRate": 62.96,
@@ -11493,6 +11913,10 @@
       },
       "tomi_szollosy": {
         "matches": 1,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 0,
         "winRate": 100.0,
@@ -11502,6 +11926,10 @@
       },
       "zsombor_gulacsi": {
         "matches": 2,
+        "streak": {
+          "type": "W",
+          "length": 2
+        },
         "wins": 2,
         "losses": 0,
         "winRate": 100.0,
@@ -14381,7 +14809,34 @@
           "lost": 11,
           "winRate": 38.89
         }
+      },
+      "knockout": {
+        "matches": {
+          "played": 5,
+          "won": 1,
+          "lost": 4,
+          "winRate": 20.0
+        },
+        "legs": {
+          "played": 24,
+          "won": 9,
+          "lost": 15,
+          "winRate": 37.5
+        }
       }
+    },
+    "podium": {
+      "first": 0,
+      "second": 1,
+      "third": 2,
+      "nights": 5
+    },
+    "knockoutRounds": {
+      "nights": 5,
+      "reached": 4,
+      "lostInSemi": 3,
+      "runnerUp": 1,
+      "won": 0
     },
     "seasons": {
       "2025": {
@@ -14610,6 +15065,7 @@
         }
       ],
       "averageStanding": 3.6,
+      "averagePoints": 3.8,
       "best": {
         "season": 2025,
         "round": 6,
@@ -14692,6 +15148,10 @@
     "headToHead": {
       "akos_szvetnik": {
         "matches": 5,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 4,
         "losses": 1,
         "winRate": 80.0,
@@ -14701,6 +15161,10 @@
       },
       "armin_szucs": {
         "matches": 1,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 0,
         "winRate": 100.0,
@@ -14710,6 +15174,10 @@
       },
       "balazs_papai": {
         "matches": 1,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 0,
         "winRate": 100.0,
@@ -14719,6 +15187,10 @@
       },
       "balint_bakos": {
         "matches": 5,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 2,
         "losses": 3,
         "winRate": 40.0,
@@ -14728,6 +15200,10 @@
       },
       "berci_pusztai": {
         "matches": 5,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 2,
         "losses": 3,
         "winRate": 40.0,
@@ -14737,6 +15213,10 @@
       },
       "dani_gyulai_nagy": {
         "matches": 5,
+        "streak": {
+          "type": "W",
+          "length": 5
+        },
         "wins": 5,
         "losses": 0,
         "winRate": 100.0,
@@ -14746,6 +15226,10 @@
       },
       "dani_pusztai": {
         "matches": 5,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 3,
         "losses": 2,
         "winRate": 60.0,
@@ -14755,6 +15239,10 @@
       },
       "feri_gyulai_nagy": {
         "matches": 2,
+        "streak": {
+          "type": "W",
+          "length": 2
+        },
         "wins": 2,
         "losses": 0,
         "winRate": 100.0,
@@ -14764,6 +15252,10 @@
       },
       "laci_ferenczi": {
         "matches": 7,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 3,
         "losses": 4,
         "winRate": 42.86,
@@ -14773,6 +15265,10 @@
       },
       "mark_sipos": {
         "matches": 3,
+        "streak": {
+          "type": "W",
+          "length": 3
+        },
         "wins": 3,
         "losses": 0,
         "winRate": 100.0,
@@ -14782,6 +15278,10 @@
       },
       "mate_vass": {
         "matches": 6,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 1,
         "losses": 5,
         "winRate": 16.67,
@@ -14791,6 +15291,10 @@
       },
       "tomi_csank": {
         "matches": 6,
+        "streak": {
+          "type": "L",
+          "length": 4
+        },
         "wins": 2,
         "losses": 4,
         "winRate": 33.33,
@@ -14800,6 +15304,10 @@
       },
       "tomi_szollosy": {
         "matches": 1,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 0,
         "winRate": 100.0,
@@ -14809,6 +15317,10 @@
       },
       "zsombor_gulacsi": {
         "matches": 1,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 0,
         "winRate": 100.0,
@@ -15472,7 +15984,34 @@
           "lost": 23,
           "winRate": 51.06
         }
+      },
+      "knockout": {
+        "matches": {
+          "played": 19,
+          "won": 9,
+          "lost": 10,
+          "winRate": 47.37
+        },
+        "legs": {
+          "played": 83,
+          "won": 39,
+          "lost": 44,
+          "winRate": 46.99
+        }
       }
+    },
+    "podium": {
+      "first": 3,
+      "second": 3,
+      "third": 0,
+      "nights": 28
+    },
+    "knockoutRounds": {
+      "nights": 28,
+      "reached": 12,
+      "lostInSemi": 6,
+      "runnerUp": 3,
+      "won": 3
     },
     "seasons": {
       "2024": {
@@ -16224,6 +16763,7 @@
         }
       ],
       "averageStanding": 5.0,
+      "averagePoints": 3.14,
       "best": {
         "season": 2024,
         "round": 1,
@@ -16364,6 +16904,10 @@
     "headToHead": {
       "akos_szvetnik": {
         "matches": 30,
+        "streak": {
+          "type": "L",
+          "length": 2
+        },
         "wins": 16,
         "losses": 14,
         "winRate": 53.33,
@@ -16373,6 +16917,10 @@
       },
       "armin_szucs": {
         "matches": 13,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 8,
         "losses": 5,
         "winRate": 61.54,
@@ -16382,6 +16930,10 @@
       },
       "balazs_papai": {
         "matches": 7,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 6,
         "losses": 1,
         "winRate": 85.71,
@@ -16391,6 +16943,10 @@
       },
       "balint_bakos": {
         "matches": 29,
+        "streak": {
+          "type": "W",
+          "length": 2
+        },
         "wins": 23,
         "losses": 6,
         "winRate": 79.31,
@@ -16400,6 +16956,10 @@
       },
       "berci_pusztai": {
         "matches": 35,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 12,
         "losses": 23,
         "winRate": 34.29,
@@ -16409,6 +16969,10 @@
       },
       "dani_boldizsar": {
         "matches": 5,
+        "streak": {
+          "type": "L",
+          "length": 5
+        },
         "wins": 0,
         "losses": 5,
         "winRate": 0.0,
@@ -16418,6 +16982,10 @@
       },
       "dani_pusztai": {
         "matches": 22,
+        "streak": {
+          "type": "W",
+          "length": 4
+        },
         "wins": 13,
         "losses": 9,
         "winRate": 59.09,
@@ -16427,6 +16995,10 @@
       },
       "feri_gyulai_nagy": {
         "matches": 8,
+        "streak": {
+          "type": "L",
+          "length": 4
+        },
         "wins": 2,
         "losses": 6,
         "winRate": 25.0,
@@ -16436,6 +17008,10 @@
       },
       "geri_vass": {
         "matches": 3,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 2,
         "losses": 1,
         "winRate": 66.67,
@@ -16445,6 +17021,10 @@
       },
       "laci_ferenczi": {
         "matches": 32,
+        "streak": {
+          "type": "L",
+          "length": 3
+        },
         "wins": 10,
         "losses": 22,
         "winRate": 31.25,
@@ -16454,6 +17034,10 @@
       },
       "mark_sipos": {
         "matches": 13,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 11,
         "losses": 2,
         "winRate": 84.62,
@@ -16463,6 +17047,10 @@
       },
       "mate_vass": {
         "matches": 31,
+        "streak": {
+          "type": "L",
+          "length": 2
+        },
         "wins": 7,
         "losses": 24,
         "winRate": 22.58,
@@ -16472,6 +17060,10 @@
       },
       "tomi_csank": {
         "matches": 26,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 18,
         "losses": 8,
         "winRate": 69.23,
@@ -16481,6 +17073,10 @@
       },
       "tomi_szollosy": {
         "matches": 1,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 0,
         "winRate": 100.0,
@@ -16490,6 +17086,10 @@
       },
       "zsombor_gulacsi": {
         "matches": 2,
+        "streak": {
+          "type": "W",
+          "length": 2
+        },
         "wins": 2,
         "losses": 0,
         "winRate": 100.0,
@@ -19175,7 +19775,34 @@
           "lost": 3,
           "winRate": 0.0
         }
+      },
+      "knockout": {
+        "matches": {
+          "played": 1,
+          "won": 0,
+          "lost": 1,
+          "winRate": 0.0
+        },
+        "legs": {
+          "played": 3,
+          "won": 0,
+          "lost": 3,
+          "winRate": 0.0
+        }
       }
+    },
+    "podium": {
+      "first": 0,
+      "second": 0,
+      "third": 1,
+      "nights": 22
+    },
+    "knockoutRounds": {
+      "nights": 22,
+      "reached": 1,
+      "lostInSemi": 1,
+      "runnerUp": 0,
+      "won": 0
     },
     "seasons": {
       "2024": {
@@ -19819,6 +20446,7 @@
         }
       ],
       "averageStanding": 7.27,
+      "averagePoints": 0.68,
       "best": {
         "season": 2024,
         "round": 10,
@@ -19941,6 +20569,10 @@
     "headToHead": {
       "akos_szvetnik": {
         "matches": 22,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 6,
         "losses": 16,
         "winRate": 27.27,
@@ -19950,6 +20582,10 @@
       },
       "armin_szucs": {
         "matches": 11,
+        "streak": {
+          "type": "L",
+          "length": 2
+        },
         "wins": 7,
         "losses": 4,
         "winRate": 63.64,
@@ -19959,6 +20595,10 @@
       },
       "balazs_papai": {
         "matches": 6,
+        "streak": {
+          "type": "W",
+          "length": 3
+        },
         "wins": 5,
         "losses": 1,
         "winRate": 83.33,
@@ -19968,6 +20608,10 @@
       },
       "balint_bakos": {
         "matches": 20,
+        "streak": {
+          "type": "W",
+          "length": 2
+        },
         "wins": 5,
         "losses": 15,
         "winRate": 25.0,
@@ -19977,6 +20621,10 @@
       },
       "berci_pusztai": {
         "matches": 22,
+        "streak": {
+          "type": "L",
+          "length": 2
+        },
         "wins": 5,
         "losses": 17,
         "winRate": 22.73,
@@ -19986,6 +20634,10 @@
       },
       "dani_boldizsar": {
         "matches": 5,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 2,
         "losses": 3,
         "winRate": 40.0,
@@ -19995,6 +20647,10 @@
       },
       "dani_gyulai_nagy": {
         "matches": 22,
+        "streak": {
+          "type": "L",
+          "length": 4
+        },
         "wins": 9,
         "losses": 13,
         "winRate": 40.91,
@@ -20004,6 +20660,10 @@
       },
       "feri_gyulai_nagy": {
         "matches": 6,
+        "streak": {
+          "type": "L",
+          "length": 5
+        },
         "wins": 1,
         "losses": 5,
         "winRate": 16.67,
@@ -20013,6 +20673,10 @@
       },
       "geri_vass": {
         "matches": 3,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 2,
         "losses": 1,
         "winRate": 66.67,
@@ -20022,6 +20686,10 @@
       },
       "laci_ferenczi": {
         "matches": 23,
+        "streak": {
+          "type": "L",
+          "length": 4
+        },
         "wins": 6,
         "losses": 17,
         "winRate": 26.09,
@@ -20031,6 +20699,10 @@
       },
       "mark_sipos": {
         "matches": 13,
+        "streak": {
+          "type": "L",
+          "length": 2
+        },
         "wins": 10,
         "losses": 3,
         "winRate": 76.92,
@@ -20040,6 +20712,10 @@
       },
       "mate_vass": {
         "matches": 22,
+        "streak": {
+          "type": "L",
+          "length": 2
+        },
         "wins": 7,
         "losses": 15,
         "winRate": 31.82,
@@ -20049,6 +20725,10 @@
       },
       "tomi_csank": {
         "matches": 20,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 7,
         "losses": 13,
         "winRate": 35.0,
@@ -20058,6 +20738,10 @@
       },
       "tomi_szollosy": {
         "matches": 1,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 0,
         "winRate": 100.0,
@@ -20067,6 +20751,10 @@
       },
       "zsombor_gulacsi": {
         "matches": 1,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 0,
         "winRate": 100.0,
@@ -22156,7 +22844,34 @@
           "lost": 6,
           "winRate": 50.0
         }
+      },
+      "knockout": {
+        "matches": {
+          "played": 5,
+          "won": 3,
+          "lost": 2,
+          "winRate": 60.0
+        },
+        "legs": {
+          "played": 23,
+          "won": 11,
+          "lost": 12,
+          "winRate": 47.83
+        }
       }
+    },
+    "podium": {
+      "first": 1,
+      "second": 1,
+      "third": 1,
+      "nights": 8
+    },
+    "knockoutRounds": {
+      "nights": 8,
+      "reached": 3,
+      "lostInSemi": 1,
+      "runnerUp": 1,
+      "won": 1
     },
     "seasons": {
       "2025": {
@@ -22493,6 +23208,7 @@
         }
       ],
       "averageStanding": 5.12,
+      "averagePoints": 3.12,
       "best": {
         "season": 2026,
         "round": 6,
@@ -22593,6 +23309,10 @@
     "headToHead": {
       "akos_szvetnik": {
         "matches": 8,
+        "streak": {
+          "type": "W",
+          "length": 5
+        },
         "wins": 5,
         "losses": 3,
         "winRate": 62.5,
@@ -22602,6 +23322,10 @@
       },
       "armin_szucs": {
         "matches": 5,
+        "streak": {
+          "type": "L",
+          "length": 3
+        },
         "wins": 1,
         "losses": 4,
         "winRate": 20.0,
@@ -22611,6 +23335,10 @@
       },
       "balazs_papai": {
         "matches": 4,
+        "streak": {
+          "type": "W",
+          "length": 3
+        },
         "wins": 3,
         "losses": 1,
         "winRate": 75.0,
@@ -22620,6 +23348,10 @@
       },
       "balint_bakos": {
         "matches": 7,
+        "streak": {
+          "type": "W",
+          "length": 4
+        },
         "wins": 5,
         "losses": 2,
         "winRate": 71.43,
@@ -22629,6 +23361,10 @@
       },
       "berci_pusztai": {
         "matches": 9,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 4,
         "losses": 5,
         "winRate": 44.44,
@@ -22638,6 +23374,10 @@
       },
       "dani_boldizsar": {
         "matches": 2,
+        "streak": {
+          "type": "L",
+          "length": 2
+        },
         "wins": 0,
         "losses": 2,
         "winRate": 0.0,
@@ -22647,6 +23387,10 @@
       },
       "dani_gyulai_nagy": {
         "matches": 8,
+        "streak": {
+          "type": "W",
+          "length": 4
+        },
         "wins": 6,
         "losses": 2,
         "winRate": 75.0,
@@ -22656,6 +23400,10 @@
       },
       "dani_pusztai": {
         "matches": 6,
+        "streak": {
+          "type": "W",
+          "length": 5
+        },
         "wins": 5,
         "losses": 1,
         "winRate": 83.33,
@@ -22665,6 +23413,10 @@
       },
       "laci_ferenczi": {
         "matches": 9,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 3,
         "losses": 6,
         "winRate": 33.33,
@@ -22674,6 +23426,10 @@
       },
       "mark_sipos": {
         "matches": 3,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 2,
         "losses": 1,
         "winRate": 66.67,
@@ -22683,6 +23439,10 @@
       },
       "mate_vass": {
         "matches": 10,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 4,
         "losses": 6,
         "winRate": 40.0,
@@ -22692,6 +23452,10 @@
       },
       "tomi_csank": {
         "matches": 9,
+        "streak": {
+          "type": "W",
+          "length": 4
+        },
         "wins": 4,
         "losses": 5,
         "winRate": 44.44,
@@ -22701,6 +23465,10 @@
       },
       "zsombor_gulacsi": {
         "matches": 1,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 0,
         "winRate": 100.0,
@@ -23612,7 +24380,34 @@
           "lost": 54,
           "winRate": 29.87
         }
+      },
+      "knockout": {
+        "matches": {
+          "played": 0,
+          "won": 0,
+          "lost": 0,
+          "winRate": null
+        },
+        "legs": {
+          "played": 0,
+          "won": 0,
+          "lost": 0,
+          "winRate": null
+        }
       }
+    },
+    "podium": {
+      "first": 0,
+      "second": 0,
+      "third": 0,
+      "nights": 3
+    },
+    "knockoutRounds": {
+      "nights": 3,
+      "reached": 0,
+      "lostInSemi": 0,
+      "runnerUp": 0,
+      "won": 0
     },
     "seasons": {
       "2025": {
@@ -23750,6 +24545,7 @@
         }
       ],
       "averageStanding": 10.33,
+      "averagePoints": 0.33,
       "best": {
         "season": 2025,
         "round": 8,
@@ -23826,6 +24622,10 @@
     "headToHead": {
       "akos_szvetnik": {
         "matches": 3,
+        "streak": {
+          "type": "L",
+          "length": 3
+        },
         "wins": 0,
         "losses": 3,
         "winRate": 0.0,
@@ -23835,6 +24635,10 @@
       },
       "armin_szucs": {
         "matches": 3,
+        "streak": {
+          "type": "W",
+          "length": 2
+        },
         "wins": 2,
         "losses": 1,
         "winRate": 66.67,
@@ -23844,6 +24648,10 @@
       },
       "balazs_papai": {
         "matches": 2,
+        "streak": {
+          "type": "L",
+          "length": 2
+        },
         "wins": 0,
         "losses": 2,
         "winRate": 0.0,
@@ -23853,6 +24661,10 @@
       },
       "balint_bakos": {
         "matches": 3,
+        "streak": {
+          "type": "L",
+          "length": 2
+        },
         "wins": 1,
         "losses": 2,
         "winRate": 33.33,
@@ -23862,6 +24674,10 @@
       },
       "berci_pusztai": {
         "matches": 3,
+        "streak": {
+          "type": "L",
+          "length": 3
+        },
         "wins": 0,
         "losses": 3,
         "winRate": 0.0,
@@ -23871,6 +24687,10 @@
       },
       "dani_gyulai_nagy": {
         "matches": 3,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 2,
         "winRate": 33.33,
@@ -23880,6 +24700,10 @@
       },
       "dani_pusztai": {
         "matches": 3,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 1,
         "losses": 2,
         "winRate": 33.33,
@@ -23889,6 +24713,10 @@
       },
       "laci_ferenczi": {
         "matches": 3,
+        "streak": {
+          "type": "L",
+          "length": 3
+        },
         "wins": 0,
         "losses": 3,
         "winRate": 0.0,
@@ -23898,6 +24726,10 @@
       },
       "mark_sipos": {
         "matches": 3,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 2,
         "winRate": 33.33,
@@ -23907,6 +24739,10 @@
       },
       "mate_vass": {
         "matches": 3,
+        "streak": {
+          "type": "L",
+          "length": 3
+        },
         "wins": 0,
         "losses": 3,
         "winRate": 0.0,
@@ -23916,6 +24752,10 @@
       },
       "tomi_csank": {
         "matches": 3,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 2,
         "winRate": 33.33,
@@ -24355,7 +25195,34 @@
           "lost": 39,
           "winRate": 57.61
         }
+      },
+      "knockout": {
+        "matches": {
+          "played": 38,
+          "won": 27,
+          "lost": 11,
+          "winRate": 71.05
+        },
+        "legs": {
+          "played": 184,
+          "won": 108,
+          "lost": 76,
+          "winRate": 58.7
+        }
       }
+    },
+    "podium": {
+      "first": 11,
+      "second": 4,
+      "third": 3,
+      "nights": 28
+    },
+    "knockoutRounds": {
+      "nights": 28,
+      "reached": 22,
+      "lostInSemi": 7,
+      "runnerUp": 4,
+      "won": 11
     },
     "seasons": {
       "2024": {
@@ -25107,6 +25974,7 @@
         }
       ],
       "averageStanding": 2.86,
+      "averagePoints": 6.29,
       "best": {
         "season": 2025,
         "round": 10,
@@ -25256,6 +26124,10 @@
     "headToHead": {
       "akos_szvetnik": {
         "matches": 32,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 22,
         "losses": 10,
         "winRate": 68.75,
@@ -25265,6 +26137,10 @@
       },
       "armin_szucs": {
         "matches": 13,
+        "streak": {
+          "type": "W",
+          "length": 9
+        },
         "wins": 11,
         "losses": 2,
         "winRate": 84.62,
@@ -25274,6 +26150,10 @@
       },
       "balazs_papai": {
         "matches": 7,
+        "streak": {
+          "type": "W",
+          "length": 6
+        },
         "wins": 6,
         "losses": 1,
         "winRate": 85.71,
@@ -25283,6 +26163,10 @@
       },
       "balint_bakos": {
         "matches": 27,
+        "streak": {
+          "type": "W",
+          "length": 6
+        },
         "wins": 20,
         "losses": 7,
         "winRate": 74.07,
@@ -25292,6 +26176,10 @@
       },
       "berci_pusztai": {
         "matches": 38,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 21,
         "losses": 17,
         "winRate": 55.26,
@@ -25301,6 +26189,10 @@
       },
       "dani_boldizsar": {
         "matches": 7,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 4,
         "losses": 3,
         "winRate": 57.14,
@@ -25310,6 +26202,10 @@
       },
       "dani_gyulai_nagy": {
         "matches": 32,
+        "streak": {
+          "type": "W",
+          "length": 3
+        },
         "wins": 22,
         "losses": 10,
         "winRate": 68.75,
@@ -25319,6 +26215,10 @@
       },
       "dani_pusztai": {
         "matches": 23,
+        "streak": {
+          "type": "W",
+          "length": 4
+        },
         "wins": 17,
         "losses": 6,
         "winRate": 73.91,
@@ -25328,6 +26228,10 @@
       },
       "feri_gyulai_nagy": {
         "matches": 9,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 6,
         "losses": 3,
         "winRate": 66.67,
@@ -25337,6 +26241,10 @@
       },
       "geri_vass": {
         "matches": 3,
+        "streak": {
+          "type": "W",
+          "length": 3
+        },
         "wins": 3,
         "losses": 0,
         "winRate": 100.0,
@@ -25346,6 +26254,10 @@
       },
       "mark_sipos": {
         "matches": 13,
+        "streak": {
+          "type": "W",
+          "length": 13
+        },
         "wins": 13,
         "losses": 0,
         "winRate": 100.0,
@@ -25355,6 +26267,10 @@
       },
       "mate_vass": {
         "matches": 38,
+        "streak": {
+          "type": "L",
+          "length": 4
+        },
         "wins": 23,
         "losses": 15,
         "winRate": 60.53,
@@ -25364,6 +26280,10 @@
       },
       "tomi_csank": {
         "matches": 31,
+        "streak": {
+          "type": "L",
+          "length": 4
+        },
         "wins": 19,
         "losses": 12,
         "winRate": 61.29,
@@ -25373,6 +26293,10 @@
       },
       "tomi_szollosy": {
         "matches": 1,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 0,
         "winRate": 100.0,
@@ -25382,6 +26306,10 @@
       },
       "zsombor_gulacsi": {
         "matches": 2,
+        "streak": {
+          "type": "W",
+          "length": 2
+        },
         "wins": 2,
         "losses": 0,
         "winRate": 100.0,
@@ -28238,7 +29166,34 @@
           "lost": 216,
           "winRate": 24.74
         }
+      },
+      "knockout": {
+        "matches": {
+          "played": 0,
+          "won": 0,
+          "lost": 0,
+          "winRate": null
+        },
+        "legs": {
+          "played": 0,
+          "won": 0,
+          "lost": 0,
+          "winRate": null
+        }
       }
+    },
+    "podium": {
+      "first": 0,
+      "second": 0,
+      "third": 0,
+      "nights": 13
+    },
+    "knockoutRounds": {
+      "nights": 13,
+      "reached": 0,
+      "lostInSemi": 0,
+      "runnerUp": 0,
+      "won": 0
     },
     "seasons": {
       "2024": {
@@ -28720,6 +29675,7 @@
         }
       ],
       "averageStanding": 9.92,
+      "averagePoints": 0.0,
       "best": {
         "season": 2025,
         "round": 1,
@@ -28832,6 +29788,10 @@
     "headToHead": {
       "akos_szvetnik": {
         "matches": 13,
+        "streak": {
+          "type": "L",
+          "length": 12
+        },
         "wins": 1,
         "losses": 12,
         "winRate": 7.69,
@@ -28841,6 +29801,10 @@
       },
       "armin_szucs": {
         "matches": 7,
+        "streak": {
+          "type": "L",
+          "length": 2
+        },
         "wins": 3,
         "losses": 4,
         "winRate": 42.86,
@@ -28850,6 +29814,10 @@
       },
       "balazs_papai": {
         "matches": 5,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 2,
         "losses": 3,
         "winRate": 40.0,
@@ -28859,6 +29827,10 @@
       },
       "balint_bakos": {
         "matches": 11,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 2,
         "losses": 9,
         "winRate": 18.18,
@@ -28868,6 +29840,10 @@
       },
       "berci_pusztai": {
         "matches": 13,
+        "streak": {
+          "type": "L",
+          "length": 2
+        },
         "wins": 3,
         "losses": 10,
         "winRate": 23.08,
@@ -28877,6 +29853,10 @@
       },
       "dani_boldizsar": {
         "matches": 3,
+        "streak": {
+          "type": "L",
+          "length": 3
+        },
         "wins": 0,
         "losses": 3,
         "winRate": 0.0,
@@ -28886,6 +29866,10 @@
       },
       "dani_gyulai_nagy": {
         "matches": 13,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 2,
         "losses": 11,
         "winRate": 15.38,
@@ -28895,6 +29879,10 @@
       },
       "dani_pusztai": {
         "matches": 13,
+        "streak": {
+          "type": "W",
+          "length": 2
+        },
         "wins": 3,
         "losses": 10,
         "winRate": 23.08,
@@ -28904,6 +29892,10 @@
       },
       "feri_gyulai_nagy": {
         "matches": 3,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 1,
         "losses": 2,
         "winRate": 33.33,
@@ -28913,6 +29905,10 @@
       },
       "geri_vass": {
         "matches": 3,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 2,
         "losses": 1,
         "winRate": 66.67,
@@ -28922,6 +29918,10 @@
       },
       "laci_ferenczi": {
         "matches": 13,
+        "streak": {
+          "type": "L",
+          "length": 13
+        },
         "wins": 0,
         "losses": 13,
         "winRate": 0.0,
@@ -28931,6 +29931,10 @@
       },
       "mate_vass": {
         "matches": 13,
+        "streak": {
+          "type": "L",
+          "length": 8
+        },
         "wins": 1,
         "losses": 12,
         "winRate": 7.69,
@@ -28940,6 +29944,10 @@
       },
       "tomi_csank": {
         "matches": 13,
+        "streak": {
+          "type": "L",
+          "length": 5
+        },
         "wins": 3,
         "losses": 10,
         "winRate": 23.08,
@@ -28949,6 +29957,10 @@
       },
       "tomi_szollosy": {
         "matches": 1,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 0,
         "losses": 1,
         "winRate": 0.0,
@@ -28958,6 +29970,10 @@
       },
       "zsombor_gulacsi": {
         "matches": 1,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 0,
         "losses": 1,
         "winRate": 0.0,
@@ -30336,7 +31352,34 @@
           "lost": 46,
           "winRate": 51.58
         }
+      },
+      "knockout": {
+        "matches": {
+          "played": 36,
+          "won": 16,
+          "lost": 20,
+          "winRate": 44.44
+        },
+        "legs": {
+          "played": 164,
+          "won": 81,
+          "lost": 83,
+          "winRate": 49.39
+        }
       }
+    },
+    "podium": {
+      "first": 4,
+      "second": 7,
+      "third": 9,
+      "nights": 28
+    },
+    "knockoutRounds": {
+      "nights": 28,
+      "reached": 23,
+      "lostInSemi": 12,
+      "runnerUp": 7,
+      "won": 4
     },
     "seasons": {
       "2024": {
@@ -31088,6 +32131,7 @@
         }
       ],
       "averageStanding": 3.07,
+      "averagePoints": 5.25,
       "best": {
         "season": 2026,
         "round": 7,
@@ -31273,6 +32317,10 @@
     "headToHead": {
       "akos_szvetnik": {
         "matches": 32,
+        "streak": {
+          "type": "W",
+          "length": 3
+        },
         "wins": 21,
         "losses": 11,
         "winRate": 65.62,
@@ -31282,6 +32330,10 @@
       },
       "armin_szucs": {
         "matches": 13,
+        "streak": {
+          "type": "W",
+          "length": 5
+        },
         "wins": 11,
         "losses": 2,
         "winRate": 84.62,
@@ -31291,6 +32343,10 @@
       },
       "balazs_papai": {
         "matches": 7,
+        "streak": {
+          "type": "W",
+          "length": 7
+        },
         "wins": 7,
         "losses": 0,
         "winRate": 100.0,
@@ -31300,6 +32356,10 @@
       },
       "balint_bakos": {
         "matches": 27,
+        "streak": {
+          "type": "W",
+          "length": 8
+        },
         "wins": 18,
         "losses": 9,
         "winRate": 66.67,
@@ -31309,6 +32369,10 @@
       },
       "berci_pusztai": {
         "matches": 41,
+        "streak": {
+          "type": "W",
+          "length": 7
+        },
         "wins": 20,
         "losses": 21,
         "winRate": 48.78,
@@ -31318,6 +32382,10 @@
       },
       "dani_boldizsar": {
         "matches": 6,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 5,
         "losses": 1,
         "winRate": 83.33,
@@ -31327,6 +32395,10 @@
       },
       "dani_gyulai_nagy": {
         "matches": 31,
+        "streak": {
+          "type": "W",
+          "length": 2
+        },
         "wins": 24,
         "losses": 7,
         "winRate": 77.42,
@@ -31336,6 +32408,10 @@
       },
       "dani_pusztai": {
         "matches": 22,
+        "streak": {
+          "type": "W",
+          "length": 2
+        },
         "wins": 15,
         "losses": 7,
         "winRate": 68.18,
@@ -31345,6 +32421,10 @@
       },
       "feri_gyulai_nagy": {
         "matches": 10,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 6,
         "losses": 4,
         "winRate": 60.0,
@@ -31354,6 +32434,10 @@
       },
       "geri_vass": {
         "matches": 3,
+        "streak": {
+          "type": "W",
+          "length": 3
+        },
         "wins": 3,
         "losses": 0,
         "winRate": 100.0,
@@ -31363,6 +32447,10 @@
       },
       "laci_ferenczi": {
         "matches": 38,
+        "streak": {
+          "type": "W",
+          "length": 4
+        },
         "wins": 15,
         "losses": 23,
         "winRate": 39.47,
@@ -31372,6 +32460,10 @@
       },
       "mark_sipos": {
         "matches": 13,
+        "streak": {
+          "type": "W",
+          "length": 8
+        },
         "wins": 12,
         "losses": 1,
         "winRate": 92.31,
@@ -31381,6 +32473,10 @@
       },
       "tomi_csank": {
         "matches": 28,
+        "streak": {
+          "type": "W",
+          "length": 2
+        },
         "wins": 21,
         "losses": 7,
         "winRate": 75.0,
@@ -31390,6 +32486,10 @@
       },
       "tomi_szollosy": {
         "matches": 1,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 0,
         "winRate": 100.0,
@@ -31399,6 +32499,10 @@
       },
       "zsombor_gulacsi": {
         "matches": 2,
+        "streak": {
+          "type": "W",
+          "length": 2
+        },
         "wins": 2,
         "losses": 0,
         "winRate": 100.0,
@@ -34268,7 +35372,34 @@
           "lost": 20,
           "winRate": 37.5
         }
+      },
+      "knockout": {
+        "matches": {
+          "played": 11,
+          "won": 4,
+          "lost": 7,
+          "winRate": 36.36
+        },
+        "legs": {
+          "played": 52,
+          "won": 22,
+          "lost": 30,
+          "winRate": 42.31
+        }
       }
+    },
+    "podium": {
+      "first": 1,
+      "second": 2,
+      "third": 2,
+      "nights": 26
+    },
+    "knockoutRounds": {
+      "nights": 26,
+      "reached": 8,
+      "lostInSemi": 5,
+      "runnerUp": 2,
+      "won": 1
     },
     "seasons": {
       "2024": {
@@ -34984,6 +36115,7 @@
         }
       ],
       "averageStanding": 5.31,
+      "averagePoints": 2.62,
       "best": {
         "season": 2026,
         "round": 5,
@@ -35151,6 +36283,10 @@
     "headToHead": {
       "akos_szvetnik": {
         "matches": 26,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 16,
         "losses": 10,
         "winRate": 61.54,
@@ -35160,6 +36296,10 @@
       },
       "armin_szucs": {
         "matches": 12,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 9,
         "losses": 3,
         "winRate": 75.0,
@@ -35169,6 +36309,10 @@
       },
       "balazs_papai": {
         "matches": 7,
+        "streak": {
+          "type": "W",
+          "length": 7
+        },
         "wins": 7,
         "losses": 0,
         "winRate": 100.0,
@@ -35178,6 +36322,10 @@
       },
       "balint_bakos": {
         "matches": 25,
+        "streak": {
+          "type": "W",
+          "length": 4
+        },
         "wins": 12,
         "losses": 13,
         "winRate": 48.0,
@@ -35187,6 +36335,10 @@
       },
       "berci_pusztai": {
         "matches": 27,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 10,
         "losses": 17,
         "winRate": 37.04,
@@ -35196,6 +36348,10 @@
       },
       "dani_boldizsar": {
         "matches": 6,
+        "streak": {
+          "type": "W",
+          "length": 4
+        },
         "wins": 4,
         "losses": 2,
         "winRate": 66.67,
@@ -35205,6 +36361,10 @@
       },
       "dani_gyulai_nagy": {
         "matches": 26,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 8,
         "losses": 18,
         "winRate": 30.77,
@@ -35214,6 +36374,10 @@
       },
       "dani_pusztai": {
         "matches": 20,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 13,
         "losses": 7,
         "winRate": 65.0,
@@ -35223,6 +36387,10 @@
       },
       "feri_gyulai_nagy": {
         "matches": 9,
+        "streak": {
+          "type": "L",
+          "length": 4
+        },
         "wins": 5,
         "losses": 4,
         "winRate": 55.56,
@@ -35232,6 +36400,10 @@
       },
       "geri_vass": {
         "matches": 3,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 2,
         "losses": 1,
         "winRate": 66.67,
@@ -35241,6 +36413,10 @@
       },
       "laci_ferenczi": {
         "matches": 31,
+        "streak": {
+          "type": "W",
+          "length": 4
+        },
         "wins": 12,
         "losses": 19,
         "winRate": 38.71,
@@ -35250,6 +36426,10 @@
       },
       "mark_sipos": {
         "matches": 13,
+        "streak": {
+          "type": "W",
+          "length": 5
+        },
         "wins": 10,
         "losses": 3,
         "winRate": 76.92,
@@ -35259,6 +36439,10 @@
       },
       "mate_vass": {
         "matches": 28,
+        "streak": {
+          "type": "L",
+          "length": 2
+        },
         "wins": 7,
         "losses": 21,
         "winRate": 25.0,
@@ -35268,6 +36452,10 @@
       },
       "tomi_szollosy": {
         "matches": 1,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 0,
         "winRate": 100.0,
@@ -35277,6 +36465,10 @@
       },
       "zsombor_gulacsi": {
         "matches": 2,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 1,
         "winRate": 50.0,
@@ -37738,7 +38930,34 @@
           "lost": 18,
           "winRate": 18.18
         }
+      },
+      "knockout": {
+        "matches": {
+          "played": 0,
+          "won": 0,
+          "lost": 0,
+          "winRate": null
+        },
+        "legs": {
+          "played": 0,
+          "won": 0,
+          "lost": 0,
+          "winRate": null
+        }
       }
+    },
+    "podium": {
+      "first": 0,
+      "second": 0,
+      "third": 0,
+      "nights": 1
+    },
+    "knockoutRounds": {
+      "nights": 1,
+      "reached": 0,
+      "lostInSemi": 0,
+      "runnerUp": 0,
+      "won": 0
     },
     "seasons": {
       "2026": {
@@ -37804,6 +39023,7 @@
         }
       ],
       "averageStanding": 10.0,
+      "averagePoints": 0.0,
       "best": {
         "season": 2026,
         "round": 1,
@@ -37858,6 +39078,10 @@
     "headToHead": {
       "akos_szvetnik": {
         "matches": 1,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 0,
         "losses": 1,
         "winRate": 0.0,
@@ -37867,6 +39091,10 @@
       },
       "balint_bakos": {
         "matches": 1,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 0,
         "losses": 1,
         "winRate": 0.0,
@@ -37876,6 +39104,10 @@
       },
       "berci_pusztai": {
         "matches": 1,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 0,
         "losses": 1,
         "winRate": 0.0,
@@ -37885,6 +39117,10 @@
       },
       "dani_boldizsar": {
         "matches": 1,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 0,
         "losses": 1,
         "winRate": 0.0,
@@ -37894,6 +39130,10 @@
       },
       "dani_gyulai_nagy": {
         "matches": 1,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 0,
         "losses": 1,
         "winRate": 0.0,
@@ -37903,6 +39143,10 @@
       },
       "dani_pusztai": {
         "matches": 1,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 0,
         "losses": 1,
         "winRate": 0.0,
@@ -37912,6 +39156,10 @@
       },
       "laci_ferenczi": {
         "matches": 1,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 0,
         "losses": 1,
         "winRate": 0.0,
@@ -37921,6 +39169,10 @@
       },
       "mark_sipos": {
         "matches": 1,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 0,
         "winRate": 100.0,
@@ -37930,6 +39182,10 @@
       },
       "mate_vass": {
         "matches": 1,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 0,
         "losses": 1,
         "winRate": 0.0,
@@ -37939,6 +39195,10 @@
       },
       "tomi_csank": {
         "matches": 1,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 0,
         "losses": 1,
         "winRate": 0.0,
@@ -38130,7 +39390,34 @@
           "lost": 34,
           "winRate": 19.05
         }
+      },
+      "knockout": {
+        "matches": {
+          "played": 0,
+          "won": 0,
+          "lost": 0,
+          "winRate": null
+        },
+        "legs": {
+          "played": 0,
+          "won": 0,
+          "lost": 0,
+          "winRate": null
+        }
       }
+    },
+    "podium": {
+      "first": 0,
+      "second": 0,
+      "third": 0,
+      "nights": 2
+    },
+    "knockoutRounds": {
+      "nights": 2,
+      "reached": 0,
+      "lostInSemi": 0,
+      "runnerUp": 0,
+      "won": 0
     },
     "seasons": {
       "2024": {
@@ -38251,6 +39538,7 @@
         }
       ],
       "averageStanding": 9.5,
+      "averagePoints": 0.0,
       "best": {
         "season": 2024,
         "round": 6,
@@ -38311,6 +39599,10 @@
     "headToHead": {
       "akos_szvetnik": {
         "matches": 2,
+        "streak": {
+          "type": "L",
+          "length": 2
+        },
         "wins": 0,
         "losses": 2,
         "winRate": 0.0,
@@ -38320,6 +39612,10 @@
       },
       "balazs_papai": {
         "matches": 1,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 0,
         "losses": 1,
         "winRate": 0.0,
@@ -38329,6 +39625,10 @@
       },
       "balint_bakos": {
         "matches": 1,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 0,
         "losses": 1,
         "winRate": 0.0,
@@ -38338,6 +39638,10 @@
       },
       "berci_pusztai": {
         "matches": 2,
+        "streak": {
+          "type": "L",
+          "length": 2
+        },
         "wins": 0,
         "losses": 2,
         "winRate": 0.0,
@@ -38347,6 +39651,10 @@
       },
       "dani_boldizsar": {
         "matches": 1,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 0,
         "losses": 1,
         "winRate": 0.0,
@@ -38356,6 +39664,10 @@
       },
       "dani_gyulai_nagy": {
         "matches": 2,
+        "streak": {
+          "type": "L",
+          "length": 2
+        },
         "wins": 0,
         "losses": 2,
         "winRate": 0.0,
@@ -38365,6 +39677,10 @@
       },
       "dani_pusztai": {
         "matches": 1,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 0,
         "losses": 1,
         "winRate": 0.0,
@@ -38374,6 +39690,10 @@
       },
       "feri_gyulai_nagy": {
         "matches": 1,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 0,
         "losses": 1,
         "winRate": 0.0,
@@ -38383,6 +39703,10 @@
       },
       "laci_ferenczi": {
         "matches": 2,
+        "streak": {
+          "type": "L",
+          "length": 2
+        },
         "wins": 0,
         "losses": 2,
         "winRate": 0.0,
@@ -38392,6 +39716,10 @@
       },
       "mark_sipos": {
         "matches": 1,
+        "streak": {
+          "type": "W",
+          "length": 1
+        },
         "wins": 1,
         "losses": 0,
         "winRate": 100.0,
@@ -38401,6 +39729,10 @@
       },
       "mate_vass": {
         "matches": 2,
+        "streak": {
+          "type": "L",
+          "length": 2
+        },
         "wins": 0,
         "losses": 2,
         "winRate": 0.0,
@@ -38410,6 +39742,10 @@
       },
       "tomi_csank": {
         "matches": 2,
+        "streak": {
+          "type": "L",
+          "length": 1
+        },
         "wins": 1,
         "losses": 1,
         "winRate": 50.0,

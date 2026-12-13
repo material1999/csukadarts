@@ -1,0 +1,201 @@
+---
+/**
+ * Reusable Chart.js chart (drawn in the browser).
+ *
+ *   <Chart
+ *     type="line"
+ *     height={260}
+ *     labels={["1", "2", "3"]}
+ *     datasets={[{ label: "2026", data: [3, 2, 1], color: "#111" }]}
+ *     yReverse yPrefix="#" yMin={1}
+ *   />
+ *
+ * datasets: [{ label, data, color?, dashed?, pointStyle? }]
+ *   (null in data = gap in a line)
+ * type:     "line" | "bar"
+ * yReverse: 1 at the top (positions)
+ * yPrefix:  text before the y tick labels, e.g. "#"
+ * yMin/yMax, stacked (bars), legend (default true)
+ */
+interface Dataset {
+  label: string;
+  data: (number | null)[];
+  color?: string;
+  dashed?: boolean;
+  pointStyle?: string;
+}
+
+interface Props {
+  type?: "line" | "bar";
+  labels: string[];
+  datasets: Dataset[];
+  height?: number;
+  yReverse?: boolean;
+  yPrefix?: string;
+  yMin?: number;
+  yMax?: number;
+  stacked?: boolean;
+  legend?: boolean;
+  xTitle?: string;
+}
+
+const {
+  type = "line",
+  labels,
+  datasets,
+  height = 260,
+  yReverse = false,
+  yPrefix = "",
+  yMin,
+  yMax,
+  stacked = false,
+  legend = true,
+  xTitle,
+} = Astro.props;
+
+const config = JSON.stringify({
+  type,
+  labels,
+  datasets,
+  yReverse,
+  yPrefix,
+  yMin,
+  yMax,
+  stacked,
+  legend,
+  xTitle,
+});
+---
+
+<div class="chart-card" style={`height: ${height}px`}>
+  <canvas data-chart={config}></canvas>
+</div>
+
+<script>
+  import Chart from "chart.js/auto";
+
+  const MUTED = "#888888";
+  const GRID = "#ececec";
+  const FONT =
+    'Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
+
+  document
+    .querySelectorAll<HTMLCanvasElement>("canvas[data-chart]")
+    .forEach((canvas) => {
+      const c = JSON.parse(canvas.dataset.chart ?? "{}");
+      const isLine = c.type === "line";
+
+      new Chart(canvas, {
+        type: c.type,
+        data: {
+          labels: c.labels,
+          datasets: c.datasets.map((d: any) => {
+            const color = d.color ?? "#111111";
+
+            return isLine
+              ? {
+                  label: d.label,
+                  data: d.data,
+                  borderColor: color,
+                  backgroundColor: color,
+                  borderWidth: 2,
+                  borderDash: d.dashed ? [6, 4] : [],
+                  pointStyle: d.pointStyle ?? "circle",
+                  pointRadius: 4,
+                  pointHoverRadius: 6,
+                  tension: 0.25,
+                  spanGaps: false,
+                  // draw points on the axis edge in full
+                  clip: false,
+                }
+              : {
+                  label: d.label,
+                  data: d.data,
+                  backgroundColor: color,
+                  borderRadius: 3,
+                  maxBarThickness: 28,
+                };
+          }),
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          font: { family: FONT },
+          // room so points on the edges are not clipped
+          layout: { padding: { top: 8, right: 8, left: 4 } },
+          plugins: {
+            legend: {
+              display: c.legend,
+              align: "end",
+              labels: {
+                usePointStyle: true,
+                boxWidth: 8,
+                boxHeight: 8,
+                color: MUTED,
+                font: { family: FONT, size: 11, weight: 600 },
+              },
+            },
+            tooltip: {
+              backgroundColor: "#111111",
+              titleFont: { family: FONT, size: 11, weight: 700 },
+              bodyFont: { family: FONT, size: 12 },
+              padding: 10,
+              cornerRadius: 6,
+              callbacks: {
+                label: (item: any) =>
+                  `${item.dataset.label}: ${c.yPrefix}${item.formattedValue}`,
+              },
+            },
+          },
+          scales: {
+            x: {
+              stacked: c.stacked,
+              grid: { display: false },
+              ticks: {
+                color: MUTED,
+                font: { family: FONT, size: 11 },
+                maxRotation: 0,
+                autoSkip: true,
+              },
+              title: c.xTitle
+                ? {
+                    display: true,
+                    text: c.xTitle,
+                    color: MUTED,
+                    font: { family: FONT, size: 11 },
+                  }
+                : { display: false },
+            },
+            y: {
+              stacked: c.stacked,
+              reverse: c.yReverse,
+              min: c.yMin,
+              max: c.yMax,
+              beginAtZero: !c.yReverse,
+              grid: { color: GRID },
+              border: { display: false },
+              ticks: {
+                color: MUTED,
+                font: { family: FONT, size: 11 },
+                precision: 0,
+                callback: (value: any) => `${c.yPrefix}${value}`,
+              },
+            },
+          },
+        },
+      });
+    });
+</script>
+
+<style>
+  .chart-card {
+    position: relative;
+
+    padding: 16px 16px 12px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+</style>

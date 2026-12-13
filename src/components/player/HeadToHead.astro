@@ -26,7 +26,19 @@ const columns = [
   { id: "winRate", name: "Win Rate", type: "stack", sortable: true },
   { id: "legs", name: "Legs", type: "stack", sortable: true },
   { id: "legWinRate", name: "Leg Win Rate", type: "stack", sortable: true },
+  { id: "streak", name: "Streak", type: "badge", align: "right", sortable: true },
 ];
+
+// current streak against the opponent: W3 = last 3 meetings won
+const streakCell = (streak: { type: string; length: number } | null) =>
+  streak
+    ? {
+        text: `${streak.type}${streak.length}`,
+        tone: streak.type === "W" ? "win" : "loss",
+        // wins sort high, losses low
+        sort: streak.type === "W" ? streak.length : -streak.length,
+      }
+    : { text: "—", tone: "", sort: 0 };
 
 // most played opponents first
 const rows = await Promise.all(
@@ -48,6 +60,7 @@ const rows = await Promise.all(
       winRate: rate(h2h.winRate),
       legs: { value: `${h2h.legsWon}–${h2h.legsLost}`, sort: h2h.legsWon },
       legWinRate: rate(h2h.legWinRate),
+      streak: streakCell(h2h.streak),
     }))
 );
 ---

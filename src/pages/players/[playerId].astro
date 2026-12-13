@@ -10,6 +10,8 @@ import BonusStats from "../../components/player/BonusStats.astro";
 import RoundHistory from "../../components/player/RoundHistory.astro";
 import HeadToHead from "../../components/player/HeadToHead.astro";
 import MatchHistory from "../../components/player/MatchHistory.astro";
+import SeasonProgress from "../../components/player/SeasonProgress.astro";
+import KnockoutRecord from "../../components/player/KnockoutRecord.astro";
 import { loadPlayers, loadPlayerStats } from "../../lib/players";
 
 // One page per player in player_bio.csv
@@ -29,23 +31,28 @@ if (!stats) {
     `No statistics found for player: ${player.player_id}`
   );
 }
+
+// sections that only exist when there is something to show
+const hasProgress = stats.rounds.all.length >= 2;
+
+const links = [
+  { id: "career", label: "Career" },
+  { id: "form", label: "Form" },
+  { id: "seasons", label: "Seasons" },
+  hasProgress && { id: "progress", label: "Progress" },
+  { id: "nights", label: "Nights" },
+  { id: "rounds", label: "Rounds" },
+  { id: "bonuses", label: "Bonuses" },
+  { id: "rivals", label: "Rivals" },
+  { id: "head-to-head", label: "Head to Head" },
+  { id: "matches", label: "Matches" },
+].filter(Boolean) as { id: string; label: string }[];
 ---
 
 <Layout title={`${player.player} | Csuka Utca Invitational Masters`}>
   <ProfileHero player={player} />
 
-  <SectionNav
-    links={[
-      { id: "career", label: "Career" },
-      { id: "form", label: "Form" },
-      { id: "seasons", label: "Seasons" },
-      { id: "rounds", label: "Rounds" },
-      { id: "bonuses", label: "Bonuses" },
-      { id: "rivals", label: "Rivals" },
-      { id: "head-to-head", label: "Head to Head" },
-      { id: "matches", label: "Matches" },
-    ]}
-  />
+  <SectionNav links={links} />
 
   <section class="content container">
     <!-- at a glance -->
@@ -54,6 +61,8 @@ if (!stats) {
 
     <!-- tournaments: big picture -> details -->
     <SeasonList stats={stats} />
+    {hasProgress && <SeasonProgress stats={stats} />}
+    <KnockoutRecord stats={stats} />
     <RoundHistory stats={stats} />
     <BonusStats stats={stats} />
 

@@ -1,0 +1,96 @@
+---
+import PageSection from "../PageSection.astro";
+import DataTable from "../DataTable.astro";
+import StatGrid from "../StatGrid.astro";
+import StatCard from "../StatCard.astro";
+import { formatPercent, formatStanding, formatValue } from "../../lib/format";
+
+interface Props {
+  stats: any;
+}
+
+const { stats } = Astro.props;
+
+const rate = (value: number | null) => ({
+  value: formatPercent(value),
+  sort: value ?? -1,
+});
+
+const k = stats.knockoutRounds;
+
+const pct = (count: number) =>
+  k.nights ? formatPercent((count / k.nights) * 100) : "—";
+
+const { podium, rounds } = stats;
+
+const count = (n: number) => `${n} of ${k.nights} nights`;
+
+// best / worst night: "2026 · Round 7 · 12 pts"
+const night = (r: any) =>
+  r ? `${r.season} · Round ${r.round} · ${r.points} pts` : undefined;
+
+// "Won the night" = nights won and "Runner-up" = second places
+const cards = [
+  { label: "Reached knockout", value: pct(k.reached), detail: count(k.reached) },
+  { label: "Lost in semi-final", value: pct(k.lostInSemi), detail: count(k.lostInSemi) },
+  { label: "Runner-up", value: pct(k.runnerUp), detail: count(k.runnerUp) },
+  { label: "Won the night", value: pct(k.won), detail: count(k.won) },
+  { label: "Third places", value: podium.third, detail: pct(podium.third) + " of nights" },
+  { label: "Best night", value: formatStanding(rounds.best?.standing), detail: night(rounds.best) },
+  { label: "Worst night", value: formatStanding(rounds.worst?.standing), detail: night(rounds.worst) },
+  {
+    label: "Average position",
+    value: formatStanding(rounds.averageStanding),
+    detail: `${formatValue(rounds.averagePoints)} pts per night`,
+  },
+];
+
+const columns = [
+  { id: "phase", name: "Phase", bold: true },
+  { id: "matches", name: "Matches" },
+  { id: "record", name: "Record", type: "stack" },
+  { id: "winRate", name: "Win Rate", type: "stack" },
+  { id: "legs", name: "Legs", type: "stack" },
+  { id: "legWinRate", name: "Leg Win Rate", type: "stack" },
+];
+
+const PHASES: [string, string][] = [
+  ["group", "Group"],
+  ["knockout", "Knockout"],
+  ["semi", "· Semi-finals"],
+  ["bronze", "· Bronze match"],
+  ["final", "· Finals"],
+];
+
+// phases the player has not played are left out
+const rows = PHASES.filter(
+  ([key]) => stats.phases[key]?.matches.played > 0
+).map(([key, name]) => {
+  const { matches, legs } = stats.phases[key];
+
+  return {
+    phase: name,
+    matches: matches.played,
+    record: { value: `${matches.won}–${matches.lost}` },
+    winRate: rate(matches.winRate),
+    legs: { value: `${legs.won}–${legs.lost}` },
+    legWinRate: rate(legs.winRate),
+  };
+});
+---
+
+<PageSection id="nights" spaced eyebrow="TOURNAMENTS" title="Nights & Knockouts" />
+
+<StatGrid>
+  {cards.map((c) => <StatCard label={c.label} value={c.value} detail={c.detail} />)}
+</StatGrid>
+
+<div class="table-gap">
+  <DataTable columns={columns} rows={rows} />
+</div>
+
+<style>
+  .table-gap {
+    margin-top: 16px;
+  }
+</style>

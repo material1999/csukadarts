@@ -2,6 +2,7 @@
 import PageSection from "../PageSection.astro";
 import StatGrid from "../StatGrid.astro";
 import StatCard from "../StatCard.astro";
+import Chart from "../Chart.astro";
 
 interface Props {
   stats: any;
@@ -11,6 +12,17 @@ const { stats } = Astro.props;
 const bonuses = stats.bonuses;
 
 const total180s = bonuses?.["180s"] ?? 0;
+
+// bonus points per round, for every round the player took part in
+const rounds: any[] = stats.rounds.all;
+const history: any[] = bonuses?.history ?? [];
+
+const pointsIn = (r: any, field: string) =>
+  history.find((h) => h.season === r.season && h.round === r.round)?.[
+    field
+  ] ?? 0;
+
+const labels = rounds.map((r) => `${r.season % 100}/${r.round}`);
 ---
 
 <PageSection id="bonuses" spaced eyebrow="TOURNAMENTS" title="Bonus Points" />
@@ -19,21 +31,58 @@ const total180s = bonuses?.["180s"] ?? 0;
   <StatCard
     label="Bonus points"
     value={bonuses?.total ?? 0}
-    detail="from checkouts and 180s"
+    detail="from 180s and round-best checkouts"
   />
   <StatCard
     label="Tournament 180s"
-    value={total180s}
-    detail="180s in tournament rounds"
+    value={`${total180s}x`}
+    detail="180s thrown in tournament rounds"
   />
   <StatCard
-    label="Number of highest checkouts"
-    value={(bonuses?.events ?? 0) - total180s}
-    detail="highest checkout of a round"
+    label="Round-best checkouts"
+    value={`${(bonuses?.events ?? 0) - total180s}x`}
+    detail="times the highest checkout of a round"
   />
   <StatCard
     label="Highest checkout"
     value={bonuses?.highestCheckout ?? "—"}
-    detail="best finish in a tournament"
+    detail="biggest of those round-best checkouts"
   />
 </StatGrid>
+
+{
+  (bonuses?.total ?? 0) > 0 && (
+    <div class="timeline">
+      <p class="eyebrow">BONUS POINTS PER ROUND</p>
+
+      <Chart
+        type="bar"
+        stacked
+        height={220}
+        labels={labels}
+        datasets={[
+          {
+            label: "180s",
+            color: "#111111",
+            data: rounds.map((r) => pointsIn(r, "oneEightyPoints")),
+          },
+          {
+            label: "Checkouts",
+            color: "#a9a9a9",
+            data: rounds.map((r) => pointsIn(r, "checkoutPoints")),
+          },
+        ]}
+      />
+    </div>
+  )
+}
+
+<style>
+  .timeline {
+    margin-top: 16px;
+  }
+
+  .eyebrow {
+    margin-bottom: 8px;
+  }
+</style>

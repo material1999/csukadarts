@@ -129,6 +129,29 @@ def get_player_matches(player_id):
     )
 
 
+def current_streak(results):
+    """
+    Current run of identical results at the end of a list of
+    "W" / "L" results, e.g. ["L", "W", "W"] -> {"type": "W", "length": 2}.
+    """
+
+    if not results or results[-1] == "D":
+        return None
+
+    length = 0
+
+    for outcome in reversed(results):
+        if outcome != results[-1]:
+            break
+
+        length += 1
+
+    return {
+        "type": results[-1],
+        "length": length,
+    }
+
+
 def calculate_streaks(results):
     """
     Calculate current and longest winning/losing streaks.
@@ -191,9 +214,15 @@ def calculate_phase_stats(
     Calculate match and leg statistics for a phase.
     """
 
+    # `phase` can be one phase or a list of phases
+    phase_names = (
+        [phase] if isinstance(phase, str) else list(phase)
+    )
+
     phase_matches = player_matches[
-        player_matches["phase"].str.lower()
-        == phase.lower()
+        player_matches["phase"].str.lower().isin(
+            [name.lower() for name in phase_names]
+        )
     ]
 
     matches_played = len(phase_matches)
@@ -410,6 +439,12 @@ for player_id in sorted(player_ids):
             player_matches,
             phase
         )
+
+    # All knockout matches together (semi, bronze, final)
+    phases["knockout"] = calculate_phase_stats(
+        player_matches,
+        ["semi", "bronze", "final"]
+    )
 
     # --------------------------------------------------------
     # Season statistics
@@ -761,6 +796,14 @@ for player_id in sorted(player_ids):
                 opponent_matches
             ),
 
+            # Current win/loss streak against this opponent. The
+            # matches are in the order they were played, so a group
+            # match and a semi/final in the same round count in order.
+            "streak": current_streak([
+                result(row.player_score, row.opponent_score)
+                for row in opponent_matches.itertuples()
+            ]),
+
             "wins": opponent_wins,
 
             "losses": opponent_losses,
@@ -991,6 +1034,61 @@ for player_id in sorted(player_ids):
         }
 
     # --------------------------------------------------------
+    # Podium finishes (position in the round)
+    # --------------------------------------------------------
+
+    podium = {
+        "first": sum(r["standing"] == 1 for r in round_results),
+        "second": sum(r["standing"] == 2 for r in round_results),
+        "third": sum(r["standing"] == 3 for r in round_results),
+        "nights": len(round_results),
+    }
+
+    average_points = average(
+        [r["points"] for r in round_results]
+    )
+
+    # --------------------------------------------------------
+    # How far the player got in each round (from the matches)
+    # --------------------------------------------------------
+
+    knockout_reached = semi_exits = runner_up = won_final = 0
+
+    for _, night_matches in player_matches.groupby(
+        ["season", "round"]
+    ):
+        phases_played = set(night_matches["phase"].str.lower())
+
+        if not phases_played & {"semi", "bronze", "final"}:
+            continue
+
+        knockout_reached += 1
+
+        def lost(phase):
+            row = night_matches[
+                night_matches["phase"].str.lower() == phase
+            ]
+            return bool(
+                (row["player_score"] < row["opponent_score"]).any()
+            )
+
+        if "final" in phases_played:
+            if lost("final"):
+                runner_up += 1
+            else:
+                won_final += 1
+        elif lost("semi"):
+            semi_exits += 1
+
+    knockout_rounds = {
+        "nights": len(round_results),
+        "reached": knockout_reached,
+        "lostInSemi": semi_exits,
+        "runnerUp": runner_up,
+        "won": won_final,
+    }
+
+    # --------------------------------------------------------
     # Build final player object
     # --------------------------------------------------------
 
@@ -1046,6 +1144,12 @@ for player_id in sorted(player_ids):
 
         "phases": phases,
 
+        # 1st / 2nd / 3rd places and rounds played
+        "podium": podium,
+
+        # How far the player got in the rounds played
+        "knockoutRounds": knockout_rounds,
+
         # ====================================================
         # Seasons
         # ====================================================
@@ -1068,6 +1172,9 @@ for player_id in sorted(player_ids):
 
             # Average position over the rounds played
             "averageStanding": average(round_standings),
+
+            # Average points (incl. bonus) per round
+            "averagePoints": average_points,
 
             # Best / worst round (by position, then points)
             "best": round_ref(best_round),
