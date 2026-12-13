@@ -1,6 +1,4 @@
 ---
-import PageSection from "../PageSection.astro";
-import DataTable from "../DataTable.astro";
 import StatGrid from "../StatGrid.astro";
 import StatCard from "../StatCard.astro";
 import { formatPercent, formatStanding, formatValue } from "../../lib/format";
@@ -10,11 +8,6 @@ interface Props {
 }
 
 const { stats } = Astro.props;
-
-const rate = (value: number | null) => ({
-  value: formatPercent(value),
-  sort: value ?? -1,
-});
 
 const k = stats.knockoutRounds;
 
@@ -45,52 +38,8 @@ const cards = [
   },
 ];
 
-const columns = [
-  { id: "phase", name: "Phase", bold: true },
-  { id: "matches", name: "Matches" },
-  { id: "record", name: "Record", type: "stack" },
-  { id: "winRate", name: "Win Rate", type: "stack" },
-  { id: "legs", name: "Legs", type: "stack" },
-  { id: "legWinRate", name: "Leg Win Rate", type: "stack" },
-];
-
-const PHASES: [string, string][] = [
-  ["group", "Group"],
-  ["knockout", "Knockout"],
-  ["semi", "· Semi-finals"],
-  ["bronze", "· Bronze match"],
-  ["final", "· Finals"],
-];
-
-// phases the player has not played are left out
-const rows = PHASES.filter(
-  ([key]) => stats.phases[key]?.matches.played > 0
-).map(([key, name]) => {
-  const { matches, legs } = stats.phases[key];
-
-  return {
-    phase: name,
-    matches: matches.played,
-    record: { value: `${matches.won}–${matches.lost}` },
-    winRate: rate(matches.winRate),
-    legs: { value: `${legs.won}–${legs.lost}` },
-    legWinRate: rate(legs.winRate),
-  };
-});
 ---
-
-<PageSection id="nights" spaced eyebrow="TOURNAMENTS" title="Nights & Knockouts" />
 
 <StatGrid>
   {cards.map((c) => <StatCard label={c.label} value={c.value} detail={c.detail} />)}
 </StatGrid>
-
-<div class="table-gap">
-  <DataTable columns={columns} rows={rows} />
-</div>
-
-<style>
-  .table-gap {
-    margin-top: 16px;
-  }
-</style>

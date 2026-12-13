@@ -11,7 +11,9 @@ import RoundHistory from "../../components/player/RoundHistory.astro";
 import HeadToHead from "../../components/player/HeadToHead.astro";
 import MatchHistory from "../../components/player/MatchHistory.astro";
 import SeasonProgress from "../../components/player/SeasonProgress.astro";
-import KnockoutRecord from "../../components/player/KnockoutRecord.astro";
+import RoundSummary from "../../components/player/RoundSummary.astro";
+import PhaseRecord from "../../components/player/PhaseRecord.astro";
+import PageSection from "../../components/PageSection.astro";
 import { loadPlayers, loadPlayerStats } from "../../lib/players";
 
 // One page per player in player_bio.csv
@@ -39,14 +41,11 @@ const links = [
   { id: "career", label: "Career" },
   { id: "form", label: "Form" },
   { id: "seasons", label: "Seasons" },
-  hasProgress && { id: "progress", label: "Progress" },
-  { id: "nights", label: "Nights" },
   { id: "rounds", label: "Rounds" },
   { id: "bonuses", label: "Bonuses" },
-  { id: "rivals", label: "Rivals" },
-  { id: "head-to-head", label: "Head to Head" },
+  { id: "opponents", label: "Opponents" },
   { id: "matches", label: "Matches" },
-].filter(Boolean) as { id: string; label: string }[];
+];
 ---
 
 <Layout title={`${player.player} | Csuka Utca Invitational Masters`}>
@@ -55,23 +54,27 @@ const links = [
   <SectionNav links={links} />
 
   <section class="content container">
-    <!-- at a glance -->
     <CareerStats stats={stats} player={player} />
+
     <FormCard stats={stats} />
 
-    <!-- tournaments: big picture -> details -->
+    <PageSection id="seasons" spaced eyebrow="SEASONS" title="Seasons & Progress" />
     <SeasonList stats={stats} />
     {hasProgress && <SeasonProgress stats={stats} />}
-    <KnockoutRecord stats={stats} />
-    <RoundHistory stats={stats} />
+
+    <PageSection id="rounds" spaced eyebrow="ROUNDS" title="Rounds" />
+    <RoundSummary stats={stats} />
+    <div class="block"><RoundHistory stats={stats} /></div>
+
     <BonusStats stats={stats} />
 
-    <!-- opponents -->
+    <PageSection id="opponents" spaced eyebrow="OPPONENTS" title="Head to Head & Rivals" />
     <RivalsRecords stats={stats} />
-    <HeadToHead stats={stats} />
+    <div class="block"><HeadToHead stats={stats} /></div>
 
-    <!-- every match -->
-    <MatchHistory stats={stats} />
+    <PageSection id="matches" spaced eyebrow="MATCHES" title="Match History" />
+    <PhaseRecord stats={stats} />
+    <div class="block"><MatchHistory stats={stats} /></div>
   </section>
 </Layout>
 
@@ -79,5 +82,9 @@ const links = [
   /* padding-top comes from the global .content */
   .content {
     padding-bottom: 100px;
+  }
+
+  .block {
+    margin-top: 16px;
   }
 </style>

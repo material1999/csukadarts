@@ -1,5 +1,4 @@
 ---
-import PageSection from "../PageSection.astro";
 import DataTable from "../DataTable.astro";
 import { formatPercent } from "../../lib/format";
 
@@ -50,7 +49,5 @@ const rows = stats.rounds.all
     legWinRate: rate(round.legWinRate),
   }));
 ---
-
-<PageSection id="rounds" spaced eyebrow="TOURNAMENTS" title="Round History" />
 
 <DataTable columns={columns} rows={rows} pageSize={5} />

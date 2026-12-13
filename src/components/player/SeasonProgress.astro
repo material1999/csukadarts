@@ -1,5 +1,4 @@
 ---
-import PageSection from "../PageSection.astro";
 import Chart from "../Chart.astro";
 
 interface Props {
@@ -38,8 +37,6 @@ const series = (field: "seasonStanding" | "seasonPoints" | "standing") =>
     };
   });
 ---
-
-<PageSection id="progress" spaced eyebrow="TOURNAMENTS" title="Season Progress" />
 
 <div class="progress-grid">
   <div class="wide">
@@ -81,6 +78,7 @@ const series = (field: "seasonStanding" | "seasonPoints" | "standing") =>
 
 <style>
   .progress-grid {
+    margin-top: 16px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;

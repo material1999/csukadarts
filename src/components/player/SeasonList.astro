@@ -1,5 +1,4 @@
 ---
-import PageSection from "../PageSection.astro";
 import DataTable from "../DataTable.astro";
 import { formatPercent } from "../../lib/format";
 
@@ -45,7 +44,5 @@ const rows = Object.entries(stats.seasons)
     legWinRate: rate(data.legs.winRate),
   }));
 ---
-
-<PageSection id="seasons" spaced eyebrow="TOURNAMENTS" title="Seasons" />
 
 <DataTable columns={columns} rows={rows} />

@@ -1,0 +1,58 @@
+---
+import DataTable from "../DataTable.astro";
+import { formatPercent } from "../../lib/format";
+
+interface Props {
+  stats: any;
+}
+
+const { stats } = Astro.props;
+
+const rate = (value: number | null) => ({
+  value: formatPercent(value),
+  sort: value ?? -1,
+});
+
+const columns = [
+  { id: "phase", name: "Phase", bold: true },
+  { id: "matches", name: "Matches" },
+  { id: "record", name: "Record", type: "stack" },
+  { id: "winRate", name: "Win Rate", type: "stack" },
+  { id: "legs", name: "Legs", type: "stack" },
+  { id: "legWinRate", name: "Leg Win Rate", type: "stack" },
+];
+
+const PHASES: [string, string][] = [
+  ["group", "Group"],
+  ["knockout", "Knockout"],
+  ["semi", "· Semi-finals"],
+  ["bronze", "· Bronze match"],
+  ["final", "· Finals"],
+];
+
+// phases the player has not played are left out
+const rows = PHASES.filter(
+  ([key]) => stats.phases[key]?.matches.played > 0
+).map(([key, name]) => {
+  const { matches, legs } = stats.phases[key];
+
+  return {
+    phase: name,
+    matches: matches.played,
+    record: { value: `${matches.won}–${matches.lost}` },
+    winRate: rate(matches.winRate),
+    legs: { value: `${legs.won}–${legs.lost}` },
+    legWinRate: rate(legs.winRate),
+  };
+});
+---
+
+<p class="eyebrow">GROUP VS KNOCKOUT</p>
+
+<DataTable columns={columns} rows={rows} />
+
+<style>
+  .eyebrow {
+    margin-bottom: 8px;
+  }
+</style>

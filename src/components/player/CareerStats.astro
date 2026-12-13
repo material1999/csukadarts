@@ -24,7 +24,7 @@ const { overview, bonuses } = stats;
   <StatCard
     label="Win rate"
     value={formatPercent(overview.winRate)}
-    detail="win rate"
+    detail="of matches won"
   />
   <StatCard
     label="Legs"
@@ -34,26 +34,24 @@ const { overview, bonuses } = stats;
   <StatCard
     label="Leg win rate"
     value={formatPercent(overview.legWinRate)}
-    detail="leg win rate"
+    detail="of legs won"
   />
   <StatCard
     label="180s"
     value={player.career_180s || 0}
-    detail={`career total · ${bonuses["180s"] || 0} at tournament`}
+    detail={`${bonuses["180s"] || 0} in tournament rounds`}
   />
   <StatCard
     label="Highest checkout"
     value={formatValue(bonuses.highestCheckout)}
-    detail="highest checkout"
+    detail="best finish"
   />
   <StatCard
-    label="Seasons"
+    label="Seasons played"
     value={overview.seasonsPlayed}
-    detail="seasons played"
   />
   <StatCard
-    label="Rounds"
+    label="Rounds played"
     value={overview.roundsPlayed}
-    detail="rounds played"
   />
 </StatGrid>

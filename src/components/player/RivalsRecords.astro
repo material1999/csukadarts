@@ -1,5 +1,4 @@
 ---
-import PageSection from "../PageSection.astro";
 import StatGrid from "../StatGrid.astro";
 import StatCard from "../StatCard.astro";
 import { getPlayerName } from "../../lib/players";
@@ -17,8 +16,6 @@ const archenemy = stats.rivals?.archenemy;
 const plural = (count: number, one: string, many: string) =>
   `${count} ${count === 1 ? one : many}`;
 ---
-
-<PageSection id="rivals" spaced eyebrow="OPPONENTS" title="Rivals & Records" />
 
 <StatGrid>
   <StatCard

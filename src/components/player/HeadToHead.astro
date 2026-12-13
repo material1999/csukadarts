@@ -1,5 +1,4 @@
 ---
-import PageSection from "../PageSection.astro";
 import DataTable from "../DataTable.astro";
 import {
   getPlayerName,
@@ -64,7 +63,5 @@ const rows = await Promise.all(
     }))
 );
 ---
-
-<PageSection id="head-to-head" spaced eyebrow="OPPONENTS" title="Head to Head" />
 
 <DataTable columns={columns} rows={rows} pageSize={5} />
