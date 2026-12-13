@@ -32,6 +32,7 @@ const seasons = await Promise.all(
               date: info.date,
               name: getPlayerName(id),
               image: photo?.thumb ?? (await getAvatarUrl(id, 480)),
+              full: photo?.full,
               hasPhoto: Boolean(photo),
             };
           })
@@ -48,9 +49,22 @@ const seasons = await Promise.all(
       <div class="wall">
         {winners.map((w) => (
           <div class:list={["card", !w.hasPhoto && "no-photo"]}>
-            <a href={roundUrl(w.season, w.round)} class="photo" tabindex="-1" aria-hidden="true">
-              <img src={w.image} alt="" loading="lazy" />
-            </a>
+            {w.full ? (
+              <button
+                type="button"
+                class="photo item"
+                data-group="winners"
+                data-full={w.full}
+                data-caption={`${w.name} · Round ${w.round}, ${w.date}`}
+                aria-label={`${w.name}, round ${w.round}`}
+              >
+                <img src={w.image} alt="" loading="lazy" />
+              </button>
+            ) : (
+              <a href={roundUrl(w.season, w.round)} class="photo" tabindex="-1" aria-hidden="true">
+                <img src={w.image} alt="" loading="lazy" />
+              </a>
+            )}
 
             <div class="info">
               <a href={`/players/${w.id}`} class="name">{w.name}</a>
@@ -92,10 +106,17 @@ const seasons = await Promise.all(
 
   .photo {
     display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
     aspect-ratio: 1 / 1;
 
     background: var(--surface-2);
     overflow: hidden;
+  }
+
+  button.photo {
+    cursor: zoom-in;
   }
 
   .photo img {
