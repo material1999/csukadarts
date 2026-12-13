@@ -1,0 +1,119 @@
+---
+/** League history in charts (data: records.json -> charts). */
+import Chart from "../Chart.astro";
+import { getPlayerName } from "../../lib/players";
+
+interface Props {
+  charts: any;
+}
+
+const { charts } = Astro.props;
+
+const COLORS = ["#111111", "#d62828", "#1d6fdc", "#2a9d4a", "#f2a900"];
+const POINTS = ["circle", "rect", "triangle", "rectRot", "star"];
+
+const race = charts.race.map((series: any, index: number) => ({
+  label: getPlayerName(series.player_id),
+  data: series.data,
+  color: COLORS[index % COLORS.length],
+  pointStyle: POINTS[index % POINTS.length],
+}));
+
+const podiumLabels = charts.podium.map((row: any) => getPlayerName(row.player_id));
+
+const podium = [
+  { label: "1st", color: "#111111", data: charts.podium.map((r: any) => r.first) },
+  { label: "2nd", color: "#8a8a8a", data: charts.podium.map((r: any) => r.second) },
+  { label: "3rd", color: "#d4d4d4", data: charts.podium.map((r: any) => r.third) },
+];
+---
+
+<div class="charts">
+  <div class="wide">
+    <p class="eyebrow">TOTAL POINTS AFTER EACH ROUND · TOP 5 · ALL SEASONS</p>
+
+    <Chart
+      labels={charts.labels}
+      datasets={race}
+      height={300}
+      xTitle="Round (all seasons in order)"
+    />
+  </div>
+
+  <div>
+    <p class="eyebrow">PODIUM FINISHES</p>
+
+    <Chart
+      type="bar"
+      labels={podiumLabels}
+      datasets={podium}
+      stacked
+      allLabels
+      height={320}
+    />
+  </div>
+
+  <div>
+    <p class="eyebrow">PLAYERS IN EACH ROUND</p>
+
+    <Chart
+      type="bar"
+      labels={charts.labels}
+      datasets={[{ label: "Players", color: "#111111", data: charts.players }]}
+      legend={false}
+      height={320}
+      xTitle="Round (all seasons in order)"
+    />
+  </div>
+
+  <div>
+    <p class="eyebrow">HIGHEST CHECKOUT OF EACH ROUND</p>
+
+    <Chart
+      labels={charts.labels}
+      datasets={[{ label: "Highest checkout", color: "#111111", data: charts.highest_checkout }]}
+      legend={false}
+      height={280}
+      xTitle="Round (all seasons in order)"
+    />
+  </div>
+
+  <div>
+    <p class="eyebrow">180s IN EACH ROUND</p>
+
+    <Chart
+      type="bar"
+      labels={charts.labels}
+      datasets={[{ label: "180s", color: "#111111", data: charts.oneeighties }]}
+      legend={false}
+      height={280}
+      xTitle="Round (all seasons in order)"
+    />
+  </div>
+</div>
+
+<style>
+  .charts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .charts > div {
+    min-width: 0;
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  .eyebrow {
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 800px) {
+    .charts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

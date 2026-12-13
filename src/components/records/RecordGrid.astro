@@ -7,7 +7,7 @@ import {
   getPlayerName,
   getAvatarUrl,
 } from "../../lib/players";
-import { roundUrl, seasonUrl } from "../../lib/urls";
+import { roundUrl, seasonUrl, pairUrl } from "../../lib/urls";
 
 interface Props {
   records: any[];
@@ -28,6 +28,11 @@ const cards = await Promise.all(
             avatar: await getAvatarUrl(id, 56),
           }))
         ),
+        // a pair of players links to their head to head, one player to the profile
+        link: (id: string) =>
+          holder.versus && holder.player_ids.length === 2
+            ? pairUrl(holder.player_ids[0], holder.player_ids[1])
+            : `/players/${id}`,
         href: holder.round
           ? roundUrl(holder.season, holder.round)
           : holder.season
@@ -65,7 +70,7 @@ const cards = await Promise.all(
                 {card.holders[0].players.map((p: any, index: number) => (
                   <>
                     {index > 0 && (card.holders[0].versus ? " vs " : ", ")}
-                    <a href={`/players/${p.id}`} class="inline">{p.name}</a>
+                    <a href={card.holders[0].link(p.id)} class="inline">{p.name}</a>
                   </>
                 ))}
                 {", "}
@@ -83,7 +88,7 @@ const cards = await Promise.all(
             <li class="holder">
               <span class="avatars">
                 {holder.players.map((p: any) => (
-                  <a href={`/players/${p.id}`} class="avatar" tabindex="-1" aria-hidden="true">
+                  <a href={holder.link(p.id)} class="avatar" tabindex="-1" aria-hidden="true">
                     <img src={p.avatar} alt="" width="28" height="28" />
                   </a>
                 ))}
@@ -96,7 +101,7 @@ const cards = await Promise.all(
                       {index > 0 && (
                         <span class="sep">{holder.versus ? " vs " : ", "}</span>
                       )}
-                      <a href={`/players/${p.id}`} class="name">{p.name}</a>
+                      <a href={holder.link(p.id)} class="name">{p.name}</a>
                     </>
                   ))}
                 </span>

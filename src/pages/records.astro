@@ -6,6 +6,7 @@ import StatGrid from "../components/StatGrid.astro";
 import StatCard from "../components/StatCard.astro";
 import SectionNav from "../components/SectionNav.astro";
 import RecordGrid from "../components/records/RecordGrid.astro";
+import RecordCharts from "../components/records/RecordCharts.astro";
 import Leaderboards from "../components/records/Leaderboards.astro";
 import { loadRecords, loadAllTime, loadStandings, getPlayerName } from "../lib/players";
 
@@ -38,6 +39,7 @@ const nightWinners = total.standings.filter((p: any) => p.nights_won > 0).length
 const links = [
   { id: "totals", label: "Totals" },
   { id: "career", label: "Career" },
+  { id: "charts", label: "Charts" },
   { id: "night", label: "Single Night" },
   { id: "streaks", label: "Streaks" },
   { id: "seasons", label: "Seasons" },
@@ -55,9 +57,7 @@ const links = [
   <SectionNav links={links} />
 
   <section class="content container">
-    <div class="gap">
-      <PageSection id="totals" eyebrow="ALL TIME" title="League Totals" />
-    </div>
+    <PageSection id="totals" eyebrow="ALL TIME" title="League Totals" />
     <StatGrid>
       <StatCard label="Seasons" value={info.seasons} detail={`${years[0]} – ${newestYear}`} />
       <StatCard
@@ -96,6 +96,9 @@ const links = [
     <PageSection id="career" spaced eyebrow="ALL TIME" title="Career Top Lists" />
     <Leaderboards boards={records.leaderboards} />
 
+    <PageSection id="charts" spaced eyebrow="HISTORY" title="League in Charts" />
+    <RecordCharts charts={records.charts} />
+
     <PageSection id="night" spaced eyebrow="ONE ROUND" title="Single Night" />
     <RecordGrid records={records.night} />
 
@@ -115,13 +118,3 @@ const links = [
     <RecordGrid records={records.rivalries} />
   </section>
 </Layout>
-
-<style>
-  .content {
-    padding-bottom: 100px;
-  }
-
-  .gap {
-    margin-top: 32px;
-  }
-</style>

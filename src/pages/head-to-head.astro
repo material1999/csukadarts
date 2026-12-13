@@ -21,7 +21,9 @@ const keys = Object.keys(data.pairs);
   <section class="content container">
     <PairPicker players={data.players} keys={keys} />
 
-    <PageSection spaced eyebrow="RIVALRIES" title="Highlights" />
+    <div class="gap">
+      <PageSection eyebrow="RIVALRIES" title="Highlights" />
+    </div>
     <Highlights highlights={data.highlights} />
 
     <PageSection spaced eyebrow="EVERYONE AGAINST EVERYONE" title="Results Grid" />
@@ -30,7 +32,7 @@ const keys = Object.keys(data.pairs);
 </Layout>
 
 <style>
-  .content {
-    padding-bottom: 100px;
+  .gap {
+    margin-top: 32px;
   }
 </style>

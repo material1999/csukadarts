@@ -71,6 +71,29 @@
       "note": "Group and knockout matches together."
     },
     {
+      "label": "Most bonus points in a night",
+      "value": 3,
+      "holders": [
+        {
+          "player_ids": [
+            "laci_ferenczi"
+          ],
+          "season": "2025",
+          "round": 10
+        },
+        {
+          "player_ids": [
+            "balint_bakos"
+          ],
+          "season": "2024",
+          "round": 4
+        }
+      ],
+      "total": 2,
+      "unit": "pts",
+      "note": "From 180s and highest checkouts."
+    },
+    {
       "label": "Biggest round",
       "value": 12,
       "holders": [
@@ -239,6 +262,22 @@
       "note": "Legs won minus legs lost in one season."
     },
     {
+      "label": "Most matches won in a season",
+      "value": 89,
+      "holders": [
+        {
+          "player_ids": [
+            "laci_ferenczi"
+          ],
+          "season": 2025,
+          "detail": null
+        }
+      ],
+      "total": 1,
+      "unit": "wins",
+      "note": "Group and knockout matches together."
+    },
+    {
       "label": "Biggest title margin",
       "value": 36,
       "holders": [
@@ -394,6 +433,39 @@
       ],
       "total": 1,
       "note": "Wins level or one apart, most meetings."
+    },
+    {
+      "label": "Most semi-final meetings",
+      "value": 10,
+      "holders": [
+        {
+          "player_ids": [
+            "berci_pusztai",
+            "mate_vass"
+          ],
+          "versus": true,
+          "detail": null
+        }
+      ],
+      "total": 1,
+      "unit": "matches",
+      "note": "Semi-finals played against each other."
+    },
+    {
+      "label": "Biggest knockout gap",
+      "value": "+5",
+      "holders": [
+        {
+          "player_ids": [
+            "berci_pusztai",
+            "mate_vass"
+          ],
+          "versus": true,
+          "detail": "9–4"
+        }
+      ],
+      "total": 1,
+      "note": "Difference in wins in semi-finals, bronze matches and finals."
     }
   ],
   "leaderboards": [
@@ -693,5 +765,386 @@
         }
       ]
     }
-  ]
+  ],
+  "charts": {
+    "labels": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28"
+    ],
+    "round_dates": [
+      "2024 · Round 1",
+      "2024 · Round 2",
+      "2024 · Round 3",
+      "2024 · Round 4",
+      "2024 · Round 5",
+      "2024 · Round 6",
+      "2024 · Round 7",
+      "2024 · Round 8",
+      "2024 · Round 9",
+      "2024 · Round 10",
+      "2024 · Round 11",
+      "2025 · Round 1",
+      "2025 · Round 2",
+      "2025 · Round 3",
+      "2025 · Round 4",
+      "2025 · Round 5",
+      "2025 · Round 6",
+      "2025 · Round 7",
+      "2025 · Round 8",
+      "2025 · Round 9",
+      "2025 · Round 10",
+      "2026 · Round 1",
+      "2026 · Round 2",
+      "2026 · Round 3",
+      "2026 · Round 4",
+      "2026 · Round 5",
+      "2026 · Round 6",
+      "2026 · Round 7"
+    ],
+    "race": [
+      {
+        "player_id": "laci_ferenczi",
+        "data": [
+          4,
+          4,
+          10,
+          14,
+          14,
+          16,
+          20,
+          20,
+          22,
+          28,
+          34,
+          38,
+          48,
+          60,
+          70,
+          80,
+          86,
+          90,
+          100,
+          110,
+          123,
+          133,
+          143,
+          153,
+          164,
+          170,
+          172,
+          176
+        ]
+      },
+      {
+        "player_id": "berci_pusztai",
+        "data": [
+          6,
+          17,
+          27,
+          33,
+          40,
+          50,
+          54,
+          58,
+          62,
+          72,
+          82,
+          92,
+          98,
+          104,
+          111,
+          117,
+          121,
+          121,
+          127,
+          131,
+          135,
+          139,
+          139,
+          143,
+          143,
+          143,
+          144,
+          148
+        ]
+      },
+      {
+        "player_id": "mate_vass",
+        "data": [
+          4,
+          10,
+          14,
+          24,
+          28,
+          32,
+          33,
+          43,
+          50,
+          52,
+          54,
+          60,
+          64,
+          65,
+          69,
+          73,
+          84,
+          85,
+          89,
+          94,
+          100,
+          106,
+          114,
+          118,
+          122,
+          127,
+          135,
+          147
+        ]
+      },
+      {
+        "player_id": "dani_gyulai_nagy",
+        "data": [
+          11,
+          15,
+          17,
+          21,
+          31,
+          37,
+          43,
+          47,
+          57,
+          58,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          64,
+          66,
+          70,
+          76,
+          78,
+          79,
+          82,
+          82,
+          83,
+          87,
+          87,
+          88
+        ]
+      },
+      {
+        "player_id": "akos_szvetnik",
+        "data": [
+          2,
+          4,
+          9,
+          9,
+          10,
+          14,
+          24,
+          31,
+          31,
+          35,
+          39,
+          43,
+          47,
+          49,
+          49,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          55,
+          56,
+          56,
+          58,
+          58,
+          62,
+          69
+        ]
+      }
+    ],
+    "podium": [
+      {
+        "player_id": "mate_vass",
+        "first": 4,
+        "second": 7,
+        "third": 9
+      },
+      {
+        "player_id": "laci_ferenczi",
+        "first": 11,
+        "second": 4,
+        "third": 3
+      },
+      {
+        "player_id": "berci_pusztai",
+        "first": 6,
+        "second": 8,
+        "third": 4
+      },
+      {
+        "player_id": "dani_gyulai_nagy",
+        "first": 3,
+        "second": 3,
+        "third": 0
+      },
+      {
+        "player_id": "akos_szvetnik",
+        "first": 1,
+        "second": 2,
+        "third": 3
+      },
+      {
+        "player_id": "tomi_csank",
+        "first": 1,
+        "second": 2,
+        "third": 2
+      },
+      {
+        "player_id": "balint_bakos",
+        "first": 1,
+        "second": 0,
+        "third": 3
+      },
+      {
+        "player_id": "feri_gyulai_nagy",
+        "first": 1,
+        "second": 1,
+        "third": 1
+      },
+      {
+        "player_id": "dani_boldizsar",
+        "first": 0,
+        "second": 1,
+        "third": 2
+      },
+      {
+        "player_id": "dani_pusztai",
+        "first": 0,
+        "second": 0,
+        "third": 1
+      }
+    ],
+    "players": [
+      8,
+      9,
+      7,
+      8,
+      8,
+      8,
+      7,
+      7,
+      8,
+      10,
+      9,
+      12,
+      11,
+      9,
+      11,
+      10,
+      12,
+      9,
+      12,
+      9,
+      10,
+      11,
+      9,
+      11,
+      9,
+      12,
+      11,
+      9
+    ],
+    "highest_checkout": [
+      76,
+      80,
+      97,
+      74,
+      69,
+      101,
+      93,
+      71,
+      105,
+      116,
+      90,
+      87,
+      96,
+      114,
+      111,
+      109,
+      100,
+      125,
+      109,
+      143,
+      82,
+      100,
+      131,
+      82,
+      130,
+      119,
+      88,
+      108
+    ],
+    "oneeighties": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      0,
+      0,
+      1,
+      1
+    ]
+  }
 }

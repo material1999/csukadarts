@@ -16,6 +16,7 @@
  * yReverse: 1 at the top (positions)
  * yPrefix:  text before the y tick labels, e.g. "#"
  * yMin/yMax, stacked (bars), legend (default true)
+ * allLabels: print every x label (turned 45° so long names fit)
  */
 interface Dataset {
   label: string;
@@ -39,6 +40,7 @@ interface Props {
   stacked?: boolean;
   legend?: boolean;
   xTitle?: string;
+  allLabels?: boolean;
 }
 
 const {
@@ -53,6 +55,7 @@ const {
   stacked = false,
   legend = true,
   xTitle,
+  allLabels = false,
 } = Astro.props;
 
 const config = JSON.stringify({
@@ -66,6 +69,7 @@ const config = JSON.stringify({
   stacked,
   legend,
   xTitle,
+  allLabels,
 });
 ---
 
@@ -160,8 +164,9 @@ const config = JSON.stringify({
               ticks: {
                 color: MUTED,
                 font: { family: FONT, size: 11 },
-                maxRotation: 0,
-                autoSkip: true,
+                maxRotation: c.allLabels ? 45 : 0,
+                minRotation: c.allLabels ? 45 : 0,
+                autoSkip: !c.allLabels,
               },
               title: c.xTitle
                 ? {

@@ -123,6 +123,7 @@ night = [
     night_record("Best leg difference in a night", lambda r: r["leg_difference"]),
     night_record("Most legs won in a night", lambda r: r["legs_won"], "legs"),
     night_record("Most matches won in a night", lambda r: r["matches_won"], "wins"),
+    night_record("Most bonus points in a night", lambda r: r["bonus_points"], "pts"),
 ]
 
 
@@ -325,6 +326,8 @@ seasons = [
                   lambda r: r["count"]),
     season_record("Best leg difference in a season", player_seasons,
                   lambda r: r["leg_difference"]),
+    season_record("Most matches won in a season", player_seasons,
+                  lambda r: r["matches_won"], "wins"),
 ]
 
 if margins:
@@ -418,6 +421,41 @@ rivalries.append(
     )
 )
 
+semis = max(pair["semi"]["matches"] for pair in head_to_head["pairs"].values())
+rivalries.append(
+    record(
+        "Most semi-final meetings",
+        semis,
+        [
+            pair_holder(pair["a"], pair["b"])
+            for pair in head_to_head["pairs"].values()
+            if pair["semi"]["matches"] == semis
+        ],
+        "matches",
+    )
+)
+
+ko_gap = max(
+    abs(pair["knockout"]["a_wins"] - pair["knockout"]["b_wins"])
+    for pair in head_to_head["pairs"].values()
+)
+rivalries.append(
+    record(
+        "Biggest knockout gap",
+        f"+{ko_gap}",
+        [
+            pair_holder(
+                pair["a"] if pair["knockout"]["a_wins"] > pair["knockout"]["b_wins"] else pair["b"],
+                pair["b"] if pair["knockout"]["a_wins"] > pair["knockout"]["b_wins"] else pair["a"],
+                f"{max(pair['knockout']['a_wins'], pair['knockout']['b_wins'])}–"
+                f"{min(pair['knockout']['a_wins'], pair['knockout']['b_wins'])}",
+            )
+            for pair in head_to_head["pairs"].values()
+            if abs(pair["knockout"]["a_wins"] - pair["knockout"]["b_wins"]) == ko_gap
+        ],
+    )
+)
+
 # -------------------------
 # Career leaderboards (top 5, ties share a place)
 # -------------------------
@@ -495,6 +533,10 @@ NOTES = {
     "Podiums in a row": "Top-three finishes, counted across seasons; a missed round ends the run.",
     "Knockout rounds in a row": "Semi-final or later, counted across seasons; a missed round ends the run.",
     "Most nights won in a season": "Rounds won within one season.",
+    "Most bonus points in a night": "From 180s and highest checkouts.",
+    "Most matches won in a season": "Group and knockout matches together.",
+    "Most semi-final meetings": "Semi-finals played against each other.",
+    "Biggest knockout gap": "Difference in wins in semi-finals, bronze matches and finals.",
     "Best leg difference in a season": "Legs won minus legs lost in one season.",
     "Most played rivalry": "Matches against each other, all phases.",
     "Most knockout meetings": "Semi-finals, bronze matches and finals.",
@@ -507,12 +549,75 @@ for section in (night, streaks, seasons, rivalries):
     for item in section:
         item.setdefault("note", NOTES.get(item["label"]))
 
+# -------------------------
+# Chart data
+# -------------------------
+
+round_labels = [str(i + 1) for i in range(len(rounds))]  # 1 .. all rounds
+
+# all-time points after every round (placement + bonus points)
+totals = {}
+cumulative = {}
+
+for season, round_no, data in rounds:
+    for row in data["results"]:
+        pid = row["player_id"]
+        totals[pid] = totals.get(pid, 0) + row["total_points"]
+
+    for pid, value in totals.items():
+        cumulative.setdefault(pid, {})[(season, round_no)] = value
+
+top_players = [row["player_id"] for row in all_time["standings"][:5]]
+
+race = [
+    {"player_id": pid, "data": [0] * len(rounds)} for pid in top_players
+]
+
+# fill the rounds a player missed with the points they had before
+for series in race:
+    last = 0
+
+    for index, (season, round_no, _) in enumerate(rounds):
+        value = cumulative.get(series["player_id"], {}).get((season, round_no))
+
+        if value is not None:
+            last = value
+
+        series["data"][index] = last
+
+podium_chart = sorted(
+    (
+        {
+            "player_id": pid,
+            "first": p["podium"]["first"],
+            "second": p["podium"]["second"],
+            "third": p["podium"]["third"],
+        }
+        for pid, p in players.items()
+    ),
+    key=lambda r: (-(r["first"] + r["second"] + r["third"]), -r["first"], -r["second"]),
+)
+podium_chart = [r for r in podium_chart if r["first"] + r["second"] + r["third"] > 0]
+
+charts = {
+    "labels": round_labels,
+    "round_dates": [
+        f"{season} · Round {round_no}" for season, round_no, _ in rounds
+    ],
+    "race": race,
+    "podium": podium_chart,
+    "players": [d["info"]["number_of_players"] for _, _, d in rounds],
+    "highest_checkout": [d["info"]["highest_checkout"] for _, _, d in rounds],
+    "oneeighties": [d["info"]["180s"] for _, _, d in rounds],
+}
+
 records = {
     "night": night,
     "streaks": streaks,
     "seasons": seasons,
     "rivalries": rivalries,
     "leaderboards": leaderboards,
+    "charts": charts,
 }
 
 with open(OUTPUT_FILES["records"], "w", encoding="utf-8") as f:
