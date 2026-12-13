@@ -1,0 +1,697 @@
+{
+  "night": [
+    {
+      "label": "Most points in a night",
+      "value": 13,
+      "holders": [
+        {
+          "player_ids": [
+            "laci_ferenczi"
+          ],
+          "season": "2025",
+          "round": 10
+        }
+      ],
+      "total": 1,
+      "unit": "pts",
+      "note": "Placement points plus bonus points."
+    },
+    {
+      "label": "Best leg difference in a night",
+      "value": 19,
+      "holders": [
+        {
+          "player_ids": [
+            "laci_ferenczi"
+          ],
+          "season": "2025",
+          "round": 4
+        }
+      ],
+      "total": 1,
+      "note": "Legs won minus legs lost in one night."
+    },
+    {
+      "label": "Most legs won in a night",
+      "value": 27,
+      "holders": [
+        {
+          "player_ids": [
+            "laci_ferenczi"
+          ],
+          "season": "2025",
+          "round": 8
+        },
+        {
+          "player_ids": [
+            "laci_ferenczi"
+          ],
+          "season": "2025",
+          "round": 4
+        }
+      ],
+      "total": 2,
+      "unit": "legs",
+      "note": "Across all matches of the night."
+    },
+    {
+      "label": "Most matches won in a night",
+      "value": 12,
+      "holders": [
+        {
+          "player_ids": [
+            "laci_ferenczi"
+          ],
+          "season": "2025",
+          "round": 4
+        }
+      ],
+      "total": 1,
+      "unit": "wins",
+      "note": "Group and knockout matches together."
+    },
+    {
+      "label": "Biggest round",
+      "value": 12,
+      "holders": [
+        {
+          "player_ids": [],
+          "season": "2026",
+          "round": 5
+        },
+        {
+          "player_ids": [],
+          "season": "2025",
+          "round": 8
+        }
+      ],
+      "total": 4,
+      "unit": "players",
+      "note": "Players taking part in one round."
+    },
+    {
+      "label": "Most legs in a round",
+      "value": 177,
+      "holders": [
+        {
+          "player_ids": [],
+          "season": "2025",
+          "round": 8
+        }
+      ],
+      "total": 1,
+      "unit": "legs",
+      "note": "All matches of the round together."
+    },
+    {
+      "label": "Most 180s in a round",
+      "value": 2,
+      "holders": [
+        {
+          "player_ids": [],
+          "season": "2026",
+          "round": 2
+        }
+      ],
+      "total": 1,
+      "note": "Thrown by all players of the round."
+    },
+    {
+      "label": "Highest checkout",
+      "value": 143,
+      "holders": [
+        {
+          "player_ids": [
+            "mate_vass"
+          ],
+          "season": "2025",
+          "round": 9
+        }
+      ],
+      "total": 1,
+      "note": "The highest checkout noted in any round."
+    }
+  ],
+  "streaks": [
+    {
+      "label": "Nights won in a row",
+      "value": 7,
+      "holders": [
+        {
+          "player_ids": [
+            "laci_ferenczi"
+          ],
+          "detail": "2025 R8 – 2026 R4"
+        }
+      ],
+      "total": 1,
+      "unit": "rounds",
+      "note": "Counted across seasons; a round the player missed ends the run."
+    },
+    {
+      "label": "Podiums in a row",
+      "value": 8,
+      "holders": [
+        {
+          "player_ids": [
+            "laci_ferenczi"
+          ],
+          "detail": "2025 R8 – 2026 R5"
+        },
+        {
+          "player_ids": [
+            "berci_pusztai"
+          ],
+          "detail": "2024 R1 – 2024 R8"
+        }
+      ],
+      "total": 2,
+      "unit": "rounds",
+      "note": "Counted across seasons; a round the player missed ends the run."
+    },
+    {
+      "label": "Knockout rounds in a row",
+      "value": 17,
+      "holders": [
+        {
+          "player_ids": [
+            "laci_ferenczi"
+          ],
+          "detail": "2024 R10 – 2026 R5"
+        },
+        {
+          "player_ids": [
+            "berci_pusztai"
+          ],
+          "detail": "2024 R1 – 2025 R6"
+        }
+      ],
+      "total": 2,
+      "unit": "rounds",
+      "note": "Counted across seasons; a round the player missed ends the run."
+    }
+  ],
+  "seasons": [
+    {
+      "label": "Most points in a season",
+      "value": 89,
+      "holders": [
+        {
+          "player_ids": [
+            "laci_ferenczi"
+          ],
+          "season": 2025,
+          "detail": null
+        }
+      ],
+      "total": 1,
+      "unit": "pts",
+      "note": "Seasons have a different number of rounds."
+    },
+    {
+      "label": "Most nights won in a season",
+      "value": 7,
+      "holders": [
+        {
+          "player_ids": [
+            "laci_ferenczi"
+          ],
+          "season": 2025,
+          "detail": null
+        }
+      ],
+      "total": 1,
+      "note": "Rounds won within one season."
+    },
+    {
+      "label": "Best leg difference in a season",
+      "value": 112,
+      "holders": [
+        {
+          "player_ids": [
+            "laci_ferenczi"
+          ],
+          "season": 2025,
+          "detail": null
+        }
+      ],
+      "total": 1,
+      "note": "Legs won minus legs lost in one season."
+    },
+    {
+      "label": "Biggest title margin",
+      "value": 36,
+      "holders": [
+        {
+          "player_ids": [
+            "laci_ferenczi"
+          ],
+          "season": 2025
+        }
+      ],
+      "total": 1,
+      "unit": "pts",
+      "note": "Points between the champion and the runner-up."
+    },
+    {
+      "label": "Closest title race",
+      "value": 19,
+      "holders": [
+        {
+          "player_ids": [
+            "berci_pusztai"
+          ],
+          "season": 2024
+        }
+      ],
+      "total": 1,
+      "unit": "pts",
+      "note": "Points between the champion and the runner-up."
+    }
+  ],
+  "rivalries": [
+    {
+      "label": "Most played rivalry",
+      "value": 41,
+      "holders": [
+        {
+          "player_ids": [
+            "berci_pusztai",
+            "mate_vass"
+          ],
+          "versus": true,
+          "detail": null
+        }
+      ],
+      "total": 1,
+      "unit": "matches",
+      "note": "Matches against each other, all phases."
+    },
+    {
+      "label": "Most knockout meetings",
+      "value": 13,
+      "holders": [
+        {
+          "player_ids": [
+            "berci_pusztai",
+            "mate_vass"
+          ],
+          "versus": true,
+          "detail": null
+        }
+      ],
+      "total": 1,
+      "unit": "matches",
+      "note": "Semi-finals, bronze matches and finals."
+    },
+    {
+      "label": "Most finals against each other",
+      "value": 8,
+      "holders": [
+        {
+          "player_ids": [
+            "berci_pusztai",
+            "laci_ferenczi"
+          ],
+          "versus": true,
+          "detail": null
+        }
+      ],
+      "total": 1,
+      "unit": "finals",
+      "note": "Meetings in a final."
+    },
+    {
+      "label": "Most legs played against each other",
+      "value": 131,
+      "holders": [
+        {
+          "player_ids": [
+            "berci_pusztai",
+            "laci_ferenczi"
+          ],
+          "versus": true,
+          "detail": null
+        }
+      ],
+      "total": 1,
+      "unit": "legs",
+      "note": "Legs in all their matches together."
+    },
+    {
+      "label": "Most one-sided rivalry",
+      "value": "+17",
+      "holders": [
+        {
+          "player_ids": [
+            "dani_gyulai_nagy",
+            "balint_bakos"
+          ],
+          "versus": true,
+          "detail": "23–6"
+        },
+        {
+          "player_ids": [
+            "mate_vass",
+            "dani_gyulai_nagy"
+          ],
+          "versus": true,
+          "detail": "24–7"
+        }
+      ],
+      "total": 2,
+      "note": "Biggest difference in wins."
+    },
+    {
+      "label": "Longest winning run against one player",
+      "value": 13,
+      "holders": [
+        {
+          "player_ids": [
+            "laci_ferenczi",
+            "mark_sipos"
+          ],
+          "versus": true,
+          "detail": null
+        }
+      ],
+      "total": 1,
+      "unit": "wins",
+      "note": "Matches won in a row against the same player."
+    },
+    {
+      "label": "Closest rivalry",
+      "value": "21–20",
+      "holders": [
+        {
+          "player_ids": [
+            "berci_pusztai",
+            "mate_vass"
+          ],
+          "versus": true,
+          "detail": null
+        }
+      ],
+      "total": 1,
+      "note": "Wins level or one apart, most meetings."
+    }
+  ],
+  "leaderboards": [
+    {
+      "label": "Total points",
+      "rows": [
+        {
+          "player_id": "laci_ferenczi",
+          "value": 176,
+          "place": 1
+        },
+        {
+          "player_id": "berci_pusztai",
+          "value": 148,
+          "place": 2
+        },
+        {
+          "player_id": "mate_vass",
+          "value": 147,
+          "place": 3
+        },
+        {
+          "player_id": "dani_gyulai_nagy",
+          "value": 88,
+          "place": 4
+        },
+        {
+          "player_id": "akos_szvetnik",
+          "value": 69,
+          "place": 5
+        }
+      ],
+      "unit": "pts"
+    },
+    {
+      "label": "Nights won",
+      "rows": [
+        {
+          "player_id": "laci_ferenczi",
+          "value": 11,
+          "place": 1
+        },
+        {
+          "player_id": "berci_pusztai",
+          "value": 6,
+          "place": 2
+        },
+        {
+          "player_id": "mate_vass",
+          "value": 4,
+          "place": 3
+        },
+        {
+          "player_id": "dani_gyulai_nagy",
+          "value": 3,
+          "place": 4
+        },
+        {
+          "player_id": "akos_szvetnik",
+          "value": 1,
+          "place": 5
+        },
+        {
+          "player_id": "balint_bakos",
+          "value": 1,
+          "place": 5
+        },
+        {
+          "player_id": "feri_gyulai_nagy",
+          "value": 1,
+          "place": 5
+        },
+        {
+          "player_id": "tomi_csank",
+          "value": 1,
+          "place": 5
+        }
+      ]
+    },
+    {
+      "label": "Podium finishes",
+      "rows": [
+        {
+          "player_id": "mate_vass",
+          "value": 20,
+          "place": 1
+        },
+        {
+          "player_id": "berci_pusztai",
+          "value": 18,
+          "place": 2
+        },
+        {
+          "player_id": "laci_ferenczi",
+          "value": 18,
+          "place": 2
+        },
+        {
+          "player_id": "akos_szvetnik",
+          "value": 6,
+          "place": 4
+        },
+        {
+          "player_id": "dani_gyulai_nagy",
+          "value": 6,
+          "place": 4
+        }
+      ]
+    },
+    {
+      "label": "Finals played",
+      "rows": [
+        {
+          "player_id": "laci_ferenczi",
+          "value": 15,
+          "place": 1
+        },
+        {
+          "player_id": "berci_pusztai",
+          "value": 14,
+          "place": 2
+        },
+        {
+          "player_id": "mate_vass",
+          "value": 11,
+          "place": 3
+        },
+        {
+          "player_id": "dani_gyulai_nagy",
+          "value": 6,
+          "place": 4
+        },
+        {
+          "player_id": "akos_szvetnik",
+          "value": 3,
+          "place": 5
+        },
+        {
+          "player_id": "tomi_csank",
+          "value": 3,
+          "place": 5
+        }
+      ]
+    },
+    {
+      "label": "Matches won",
+      "rows": [
+        {
+          "player_id": "laci_ferenczi",
+          "value": 190,
+          "place": 1
+        },
+        {
+          "player_id": "mate_vass",
+          "value": 181,
+          "place": 2
+        },
+        {
+          "player_id": "berci_pusztai",
+          "value": 180,
+          "place": 3
+        },
+        {
+          "player_id": "dani_gyulai_nagy",
+          "value": 131,
+          "place": 4
+        },
+        {
+          "player_id": "akos_szvetnik",
+          "value": 124,
+          "place": 5
+        }
+      ]
+    },
+    {
+      "label": "Leg difference",
+      "rows": [
+        {
+          "player_id": "laci_ferenczi",
+          "value": 178,
+          "place": 1
+        },
+        {
+          "player_id": "berci_pusztai",
+          "value": 166,
+          "place": 2
+        },
+        {
+          "player_id": "mate_vass",
+          "value": 160,
+          "place": 3
+        },
+        {
+          "player_id": "dani_boldizsar",
+          "value": 21,
+          "place": 4
+        },
+        {
+          "player_id": "feri_gyulai_nagy",
+          "value": 9,
+          "place": 5
+        }
+      ]
+    },
+    {
+      "label": "180s",
+      "rows": [
+        {
+          "player_id": "laci_ferenczi",
+          "value": 3,
+          "place": 1
+        },
+        {
+          "player_id": "mate_vass",
+          "value": 3,
+          "place": 1
+        },
+        {
+          "player_id": "balint_bakos",
+          "value": 2,
+          "place": 3
+        },
+        {
+          "player_id": "armin_szucs",
+          "value": 1,
+          "place": 4
+        },
+        {
+          "player_id": "tomi_csank",
+          "value": 1,
+          "place": 4
+        }
+      ]
+    },
+    {
+      "label": "Highest checkouts of a round",
+      "rows": [
+        {
+          "player_id": "mate_vass",
+          "value": 5,
+          "place": 1
+        },
+        {
+          "player_id": "tomi_csank",
+          "value": 5,
+          "place": 1
+        },
+        {
+          "player_id": "balint_bakos",
+          "value": 4,
+          "place": 3
+        },
+        {
+          "player_id": "akos_szvetnik",
+          "value": 3,
+          "place": 4
+        },
+        {
+          "player_id": "berci_pusztai",
+          "value": 3,
+          "place": 4
+        },
+        {
+          "player_id": "dani_gyulai_nagy",
+          "value": 3,
+          "place": 4
+        }
+      ]
+    },
+    {
+      "label": "Whitewashes",
+      "rows": [
+        {
+          "player_id": "mate_vass",
+          "value": 106,
+          "place": 1
+        },
+        {
+          "player_id": "berci_pusztai",
+          "value": 105,
+          "place": 2
+        },
+        {
+          "player_id": "laci_ferenczi",
+          "value": 104,
+          "place": 3
+        },
+        {
+          "player_id": "dani_gyulai_nagy",
+          "value": 64,
+          "place": 4
+        },
+        {
+          "player_id": "tomi_csank",
+          "value": 63,
+          "place": 5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+---
+/** Career top lists: one card per statistic, ties share a place. */
+import { getPlayerName, getAvatarUrl } from "../../lib/players";
+
+interface Props {
+  boards: any[];
+}
+
+const { boards } = Astro.props;
+
+const cards = await Promise.all(
+  boards.map(async (board) => ({
+    ...board,
+    rows: await Promise.all(
+      board.rows.map(async (row: any) => ({
+        ...row,
+        name: getPlayerName(row.player_id),
+        avatar: await getAvatarUrl(row.player_id, 56),
+      }))
+    ),
+  }))
+);
+---
+
+<div class="grid">
+  {
+    cards.map((board) => (
+      <div class="card">
+        <span class="label">{board.label}</span>
+
+        <ol>
+          {board.rows.map((row: any) => (
+            <li class:list={[row.place === 1 && "first"]}>
+              <span class="place">{row.place}</span>
+
+              <a href={`/players/${row.player_id}`} class="avatar" tabindex="-1" aria-hidden="true">
+                <img src={row.avatar} alt="" width="28" height="28" />
+              </a>
+
+              <a href={`/players/${row.player_id}`} class="name">{row.name}</a>
+
+              <span class="value">
+                {row.value}
+                {board.unit && <small>{board.unit}</small>}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    min-width: 0;
+    padding: 20px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .label {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  ol {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    /* the highlight spans the whole card, like a table row */
+    margin: 0 -20px;
+    padding: 7px 20px;
+  }
+
+  li:hover {
+    background: var(--surface-2);
+    box-shadow: inset 3px 0 0 var(--dark);
+  }
+
+  .place {
+    width: 14px;
+
+    color: var(--muted-2);
+    font-size: 12px;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .first .place {
+    color: var(--text);
+  }
+
+  .avatar {
+    display: flex;
+  }
+
+  img {
+    width: 28px;
+    height: 28px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    transition: transform 0.2s ease;
+  }
+
+  .name {
+    flex: 0 1 auto; /* only as wide as the name */
+    min-width: 0;
+
+    overflow: hidden;
+
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .first .name {
+    font-weight: 800;
+  }
+
+  /* hovering the picture or the name triggers both effects */
+  li:has(.avatar:hover, .name:hover) img {
+    transform: scale(1.1);
+  }
+
+  li:has(.avatar:hover, .name:hover) .name {
+    text-decoration: underline;
+  }
+
+  .value {
+    margin-left: auto;
+
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .value small {
+    margin-left: 3px;
+
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 1000px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

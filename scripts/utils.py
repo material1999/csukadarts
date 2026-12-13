@@ -19,6 +19,7 @@ OUTPUT_FILES = {
     "head_to_head": GENERATED_DIR / "head_to_head.json",
     "results": GENERATED_DIR / "results.json",
     "players": GENERATED_DIR / "players.json",
+    "records": GENERATED_DIR / "records.json",
 }
 
 

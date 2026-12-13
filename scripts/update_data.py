@@ -24,6 +24,7 @@ STEPS = [
     "generate_standings.py",  # standings.json
     "generate_players.py",    # players.json
     "generate_head_to_head.py",  # head_to_head.json
+    "generate_records.py",    # records.json
     "generate_home.py",       # home.json
 ]
 

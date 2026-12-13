@@ -60,6 +60,7 @@ export const loadStandings = (): Record<string, any> =>
 
 /** Every pair of players that has met: matrix, details, meetings. */
 export const loadHeadToHead = () => readGenerated("head_to_head.json");
+export const loadRecords = () => readGenerated("records.json");
 
 /** Every round of every season: matches, tables, podium, season table. */
 export const loadResults = (): Record<string, Record<string, any>> =>

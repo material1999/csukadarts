@@ -1,0 +1,127 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import PageSection from "../components/PageSection.astro";
+import StatGrid from "../components/StatGrid.astro";
+import StatCard from "../components/StatCard.astro";
+import SectionNav from "../components/SectionNav.astro";
+import RecordGrid from "../components/records/RecordGrid.astro";
+import Leaderboards from "../components/records/Leaderboards.astro";
+import { loadRecords, loadAllTime, loadStandings, getPlayerName } from "../lib/players";
+
+const records = loadRecords();
+const total = loadAllTime();
+const info = total.info;
+
+// names of the holders on ONE line: at most two, then "+N more"
+const holders = (ids: string[]) =>
+  ids.length <= 2
+    ? ids.map(getPlayerName).join(" · ")
+    : `${ids.slice(0, 2).map(getPlayerName).join(" · ")} +${ids.length - 2} more`;
+
+// the most 180s: leaders only, so the line stays short however many there are
+const counts = Object.entries(info["180s_by"] as Record<string, number>);
+const most180 = Math.max(0, ...counts.map(([, n]) => n));
+const leaders180 = counts.filter(([, n]) => n === most180).map(([id]) => id);
+
+const by180 = leaders180.length
+  ? `${holders(leaders180)} · ${most180}x${leaders180.length > 1 ? " each" : ""}`
+  : undefined;
+
+
+const seasons = loadStandings();
+const years = Object.keys(seasons).sort();
+const newestYear = years[years.length - 1];
+
+const nightWinners = total.standings.filter((p: any) => p.nights_won > 0).length;
+
+const links = [
+  { id: "totals", label: "Totals" },
+  { id: "career", label: "Career" },
+  { id: "night", label: "Single Night" },
+  { id: "streaks", label: "Streaks" },
+  { id: "seasons", label: "Seasons" },
+  { id: "rivalries", label: "Rivalries" },
+];
+---
+
+<Layout title="Records | Csuka Utca Invitational Masters">
+  <PageHero
+    compact
+    title="Records"
+    subtitle="The best, biggest and longest in the history of the league."
+  />
+
+  <SectionNav links={links} />
+
+  <section class="content container">
+    <div class="gap">
+      <PageSection id="totals" eyebrow="ALL TIME" title="League Totals" />
+    </div>
+    <StatGrid>
+      <StatCard label="Seasons" value={info.seasons} detail={`${years[0]} – ${newestYear}`} />
+      <StatCard
+        label="Rounds"
+        value={info.rounds}
+        detail={`${(info.rounds / info.seasons).toFixed(1)} per season`}
+      />
+      <StatCard
+        label="Players"
+        value={info.players}
+        detail={`${seasons[newestYear].info.players} in ${newestYear}`}
+      />
+      <StatCard
+        label="Different night winners"
+        value={nightWinners}
+        detail={`out of ${info.players} players`}
+      />
+      <StatCard
+        label="Matches"
+        value={info.matches_played}
+        detail={`${Math.round(info.matches_played / info.rounds)} per round`}
+      />
+      <StatCard
+        label="Legs"
+        value={info.legs_played}
+        detail={`${(info.legs_played / info.matches_played).toFixed(1)} per match`}
+      />
+      <StatCard label="180s" value={`${info["180s"]}x`} detail={by180 || undefined} />
+      <StatCard
+        label="Highest checkout"
+        value={info.highest_checkout ?? "—"}
+        detail={holders(info.highest_checkout_by ?? []) || undefined}
+      />
+    </StatGrid>
+
+    <PageSection id="career" spaced eyebrow="ALL TIME" title="Career Top Lists" />
+    <Leaderboards boards={records.leaderboards} />
+
+    <PageSection id="night" spaced eyebrow="ONE ROUND" title="Single Night" />
+    <RecordGrid records={records.night} />
+
+    {
+      records.streaks.length > 0 && (
+        <>
+          <PageSection id="streaks" spaced eyebrow="IN A ROW" title="Streaks" />
+          <RecordGrid records={records.streaks} />
+        </>
+      )
+    }
+
+    <PageSection id="seasons" spaced eyebrow="ONE SEASON" title="Seasons" />
+    <RecordGrid records={records.seasons} />
+
+    <PageSection id="rivalries" spaced eyebrow="TWO PLAYERS" title="Rivalries" />
+    <RecordGrid records={records.rivalries} />
+  </section>
+</Layout>
+
+<style>
+  .content {
+    padding-bottom: 100px;
+  }
+
+  .gap {
+    margin-top: 32px;
+  }
+</style>
