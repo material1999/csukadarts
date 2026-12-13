@@ -1,0 +1,42 @@
+---
+import DataTable from "../DataTable.astro";
+import { getPlayerName } from "../../lib/players";
+import { roundUrl } from "../../lib/urls";
+
+interface Props {
+  pair: any;
+}
+
+const { pair } = Astro.props;
+
+const columns = [
+  { id: "date", name: "Date", type: "stack", sortable: true },
+  { id: "phase", name: "Phase", sortable: true },
+  { id: "score", name: "Score", type: "stack", align: "center", bold: true, sortable: true },
+  { id: "winner", name: "Winner", sortable: true },
+  { id: "result", name: getPlayerName(pair.me), type: "badge", align: "right", sortable: true },
+];
+
+const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+// newest first (the data is in play order)
+const rows = [...pair.meetings].reverse().map((m: any, index: number) => ({
+  date: {
+    value: m.date,
+    detail: `${m.season} · Round ${m.round}`,
+    href: roundUrl(m.season, m.round),
+    sort: pair.meetings.length - index,
+  },
+  phase: capital(m.phase),
+  score: { value: `${m.score}–${m.opponentScore}` },
+  winner: m.winner ? getPlayerName(m.winner) : "—",
+  result:
+    m.winner === pair.me
+      ? { text: "W", tone: "win" }
+      : m.winner === pair.opponent
+        ? { text: "L", tone: "loss" }
+        : { text: "D", tone: "" },
+}));
+---
+
+<DataTable columns={columns} rows={rows} pageSize={10} />

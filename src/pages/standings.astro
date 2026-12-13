@@ -1,0 +1,10 @@
+---
+// Newest season. Older seasons: /standings/<year>
+import StandingsView from "../components/standings/StandingsView.astro";
+import { loadStandings } from "../lib/players";
+
+const seasons = Object.keys(loadStandings()).sort();
+const newest = seasons[seasons.length - 1];
+---
+
+<StandingsView year={newest} />

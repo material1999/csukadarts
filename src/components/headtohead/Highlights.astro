@@ -1,0 +1,76 @@
+---
+import StatGrid from "../StatGrid.astro";
+import StatCard from "../StatCard.astro";
+import { getPlayerName } from "../../lib/players";
+
+interface Props {
+  highlights: any;
+}
+
+const { highlights: h } = Astro.props;
+
+const pairName = ([a, b]: string[]) =>
+  `${getPlayerName(a)} – ${getPlayerName(b)}`;
+
+const names = (record: any) => record.pairs.map(pairName).join(" · ");
+
+// "a / b" can be a tie: link the card to the first of them
+
+const streak = h.longest_active_streak;
+const gap = h.biggest_gap;
+const ever = h.longest_streak_ever;
+const close = h.closest;
+---
+
+<StatGrid>
+  <StatCard
+    label="Most played"
+    value={h.most_played.value}
+    detail={names(h.most_played)}
+  />
+  <StatCard
+    label="Most knockout meetings"
+    value={h.most_knockout.value}
+    detail={names(h.most_knockout)}
+  />
+  <StatCard
+    label="Most legs played"
+    value={h.most_legs.value}
+    detail={names(h.most_legs)}
+  />
+  <StatCard
+    label="Longest active streak"
+    value={`W${streak.length}`}
+    detail={streak.entries
+      .map((e: any) => `${getPlayerName(e.player_id)} vs ${getPlayerName(e.opponent_id)}`)
+      .join(" · ")}
+  />
+  <StatCard
+    label="Biggest gap"
+    value={`+${gap.margin}`}
+    detail={gap.entries
+      .map((e: any) => `${getPlayerName(e.player_id)} ${e.wins}–${e.losses} ${getPlayerName(e.opponent_id)}`)
+      .join(" · ")}
+  />
+  <StatCard
+    label="Longest streak ever"
+    value={`W${ever.length}`}
+    detail={ever.entries
+      .map((e: any) => `${getPlayerName(e.player_id)} vs ${getPlayerName(e.opponent_id)}`)
+      .join(" · ")}
+  />
+  <StatCard
+    label="Most finals"
+    value={h.most_finals.value}
+    detail={names(h.most_finals)}
+  />
+  <StatCard
+    label="Closest rivalry"
+    value={close.entries.length ? `${close.entries[0].a_wins}–${close.entries[0].b_wins}` : "—"}
+    detail={close.entries.length
+      ? close.entries
+          .map((e: any) => `${getPlayerName(e.player_id)} vs ${getPlayerName(e.opponent_id)}`)
+          .join(" · ")
+      : "no close pairing"}
+  />
+</StatGrid>

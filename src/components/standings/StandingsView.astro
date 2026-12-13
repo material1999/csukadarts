@@ -1,0 +1,89 @@
+---
+/**
+ * Full standings page for one season (everything comes from
+ * public/results/generated/standings.json).
+ */
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../PageHero.astro";
+import PageSection from "../PageSection.astro";
+import SectionNav from "../SectionNav.astro";
+import SeasonSwitcher from "./SeasonSwitcher.astro";
+import StandingsTable from "./StandingsTable.astro";
+import SeasonOverview from "./SeasonOverview.astro";
+import TitleRace from "./TitleRace.astro";
+import RoundByRound from "./RoundByRound.astro";
+import SeasonRecords from "./SeasonRecords.astro";
+import { loadStandings } from "../../lib/players";
+
+interface Props {
+  year: string;
+}
+
+const { year } = Astro.props;
+
+const all = loadStandings();
+const seasons = Object.keys(all).sort();
+const newest = seasons[seasons.length - 1];
+const season = all[year];
+
+const roundsPlayed = season.info.rounds;
+
+const links = [
+  { id: "table", label: "Standings" },
+  { id: "overview", label: "Overview" },
+  ...(roundsPlayed >= 2 ? [{ id: "race", label: "Title Race" }] : []),
+  { id: "rounds", label: "Rounds" },
+  { id: "records", label: "Records" },
+];
+---
+
+<Layout title={`${year} Standings | Csuka Utca Invitational Masters`}>
+  <PageHero
+    compact
+    title={`${year} Standings`}
+    subtitle={
+      year === newest
+        ? `After ${roundsPlayed} round${roundsPlayed === 1 ? "" : "s"} · current season`
+        : `Final table after ${roundsPlayed} rounds`
+    }
+  />
+
+  <SectionNav links={links} />
+
+  <section class="content container">
+    <SeasonSwitcher seasons={seasons} current={year} newest={newest} />
+
+    <div class="gap">
+      <PageSection id="table" eyebrow="LEAGUE TABLE" title="Standings" />
+    </div>
+    <StandingsTable rows={season.standings} />
+
+    <PageSection id="overview" spaced eyebrow="SEASON" title="Season at a Glance" />
+    <SeasonOverview season={season} />
+
+    {
+      roundsPlayed >= 2 && (
+        <>
+          <PageSection id="race" spaced eyebrow="SEASON" title="Title Race" />
+          <TitleRace season={season} />
+        </>
+      )
+    }
+
+    <PageSection id="rounds" spaced eyebrow="ROUNDS" title="Round by Round" />
+    <RoundByRound season={season} year={year} />
+
+    <PageSection id="records" spaced eyebrow="SEASON" title="Season Records" />
+    <SeasonRecords season={season} />
+  </section>
+</Layout>
+
+<style>
+  .content {
+    padding-bottom: 100px;
+  }
+
+  .gap {
+    margin-top: 32px;
+  }
+</style>

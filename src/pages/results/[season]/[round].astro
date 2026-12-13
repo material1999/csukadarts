@@ -1,0 +1,24 @@
+---
+// Every round except the newest (that one is /results)
+import RoundView from "../../../components/results/RoundView.astro";
+import { loadResults } from "../../../lib/players";
+
+export function getStaticPaths() {
+  const all = loadResults();
+
+  const rounds = Object.keys(all)
+    .sort()
+    .flatMap((season) =>
+      Object.keys(all[season])
+        .map(Number)
+        .sort((a, b) => a - b)
+        .map((round) => ({ season, round: String(round) }))
+    );
+
+  return rounds.slice(0, -1).map((params) => ({ params }));
+}
+
+const { season, round } = Astro.params;
+---
+
+<RoundView season={season as string} round={round as string} />

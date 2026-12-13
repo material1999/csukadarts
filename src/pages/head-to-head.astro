@@ -1,0 +1,36 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import PageSection from "../components/PageSection.astro";
+import PairPicker from "../components/headtohead/PairPicker.astro";
+import Highlights from "../components/headtohead/Highlights.astro";
+import Matrix from "../components/headtohead/Matrix.astro";
+import { loadHeadToHead } from "../lib/players";
+
+const data = loadHeadToHead();
+const keys = Object.keys(data.pairs);
+---
+
+<Layout title="Head to Head | Csuka Utca Invitational Masters">
+  <PageHero
+    compact
+    title="Head to Head"
+    subtitle={`${data.highlights.pairs} rivalries across ${data.players.length} players. Pick any two for their full history.`}
+  />
+
+  <section class="content container">
+    <PairPicker players={data.players} keys={keys} />
+
+    <PageSection spaced eyebrow="RIVALRIES" title="Highlights" />
+    <Highlights highlights={data.highlights} />
+
+    <PageSection spaced eyebrow="EVERYONE AGAINST EVERYONE" title="Results Grid" />
+    <Matrix players={data.players} matrix={data.matrix} />
+  </section>
+</Layout>
+
+<style>
+  .content {
+    padding-bottom: 100px;
+  }
+</style>

@@ -344,6 +344,62 @@
           "leg_difference": -10
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 11,
+          "move": null
+        },
+        {
+          "#": 2,
+          "player_id": "berci_pusztai",
+          "total_points": 6,
+          "move": null
+        },
+        {
+          "#": 3,
+          "player_id": "laci_ferenczi",
+          "total_points": 4,
+          "move": null
+        },
+        {
+          "#": 4,
+          "player_id": "mate_vass",
+          "total_points": 4,
+          "move": null
+        },
+        {
+          "#": 5,
+          "player_id": "akos_szvetnik",
+          "total_points": 2,
+          "move": null
+        },
+        {
+          "#": 6,
+          "player_id": "balint_bakos",
+          "total_points": 1,
+          "move": null
+        },
+        {
+          "#": 7,
+          "player_id": "armin_szucs",
+          "total_points": 0,
+          "move": null
+        },
+        {
+          "#": 8,
+          "player_id": "dani_pusztai",
+          "total_points": 0,
+          "move": null
+        }
+      ],
+      "season_summary": {
+        "leader": "dani_gyulai_nagy",
+        "leader_points": 11,
+        "gap_to_second": 5,
+        "biggest_climb": null
+      },
       "results": [
         {
           "#": 1,
@@ -871,6 +927,79 @@
           "leg_difference": -10
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "berci_pusztai",
+          "total_points": 17,
+          "move": 1
+        },
+        {
+          "#": 2,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 15,
+          "move": -1
+        },
+        {
+          "#": 3,
+          "player_id": "mate_vass",
+          "total_points": 10,
+          "move": 1
+        },
+        {
+          "#": 4,
+          "player_id": "balint_bakos",
+          "total_points": 5,
+          "move": 2
+        },
+        {
+          "#": 5,
+          "player_id": "laci_ferenczi",
+          "total_points": 4,
+          "move": -2
+        },
+        {
+          "#": 6,
+          "player_id": "akos_szvetnik",
+          "total_points": 4,
+          "move": -1
+        },
+        {
+          "#": 7,
+          "player_id": "tomi_csank",
+          "total_points": 1,
+          "move": null
+        },
+        {
+          "#": 8,
+          "player_id": "armin_szucs",
+          "total_points": 0,
+          "move": -1
+        },
+        {
+          "#": 9,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": null
+        },
+        {
+          "#": 10,
+          "player_id": "dani_pusztai",
+          "total_points": 0,
+          "move": -2
+        }
+      ],
+      "season_summary": {
+        "leader": "berci_pusztai",
+        "leader_points": 17,
+        "gap_to_second": 2,
+        "biggest_climb": {
+          "#": 4,
+          "player_id": "balint_bakos",
+          "total_points": 5,
+          "move": 2
+        }
+      },
       "results": [
         {
           "#": 1,
@@ -1276,6 +1405,79 @@
           "leg_difference": -9
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "berci_pusztai",
+          "total_points": 27,
+          "move": 0
+        },
+        {
+          "#": 2,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 17,
+          "move": 0
+        },
+        {
+          "#": 3,
+          "player_id": "mate_vass",
+          "total_points": 14,
+          "move": 0
+        },
+        {
+          "#": 4,
+          "player_id": "laci_ferenczi",
+          "total_points": 10,
+          "move": 1
+        },
+        {
+          "#": 5,
+          "player_id": "akos_szvetnik",
+          "total_points": 9,
+          "move": 1
+        },
+        {
+          "#": 6,
+          "player_id": "balint_bakos",
+          "total_points": 6,
+          "move": -2
+        },
+        {
+          "#": 7,
+          "player_id": "tomi_csank",
+          "total_points": 1,
+          "move": 0
+        },
+        {
+          "#": 8,
+          "player_id": "armin_szucs",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 9,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 10,
+          "player_id": "dani_pusztai",
+          "total_points": 0,
+          "move": 0
+        }
+      ],
+      "season_summary": {
+        "leader": "berci_pusztai",
+        "leader_points": 27,
+        "gap_to_second": 10,
+        "biggest_climb": {
+          "#": 4,
+          "player_id": "laci_ferenczi",
+          "total_points": 10,
+          "move": 1
+        }
+      },
       "results": [
         {
           "#": 1,
@@ -1716,6 +1918,79 @@
           "leg_difference": -5
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "berci_pusztai",
+          "total_points": 33,
+          "move": 0
+        },
+        {
+          "#": 2,
+          "player_id": "mate_vass",
+          "total_points": 24,
+          "move": 1
+        },
+        {
+          "#": 3,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 21,
+          "move": -1
+        },
+        {
+          "#": 4,
+          "player_id": "laci_ferenczi",
+          "total_points": 14,
+          "move": 0
+        },
+        {
+          "#": 5,
+          "player_id": "akos_szvetnik",
+          "total_points": 9,
+          "move": 0
+        },
+        {
+          "#": 6,
+          "player_id": "balint_bakos",
+          "total_points": 9,
+          "move": 0
+        },
+        {
+          "#": 7,
+          "player_id": "tomi_csank",
+          "total_points": 2,
+          "move": 0
+        },
+        {
+          "#": 8,
+          "player_id": "dani_pusztai",
+          "total_points": 2,
+          "move": 2
+        },
+        {
+          "#": 9,
+          "player_id": "armin_szucs",
+          "total_points": 0,
+          "move": -1
+        },
+        {
+          "#": 10,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": -1
+        }
+      ],
+      "season_summary": {
+        "leader": "berci_pusztai",
+        "leader_points": 33,
+        "gap_to_second": 9,
+        "biggest_climb": {
+          "#": 8,
+          "player_id": "dani_pusztai",
+          "total_points": 2,
+          "move": 2
+        }
+      },
       "results": [
         {
           "#": 1,
@@ -2168,6 +2443,79 @@
           "leg_difference": -10
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "berci_pusztai",
+          "total_points": 40,
+          "move": 0
+        },
+        {
+          "#": 2,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 31,
+          "move": 1
+        },
+        {
+          "#": 3,
+          "player_id": "mate_vass",
+          "total_points": 28,
+          "move": -1
+        },
+        {
+          "#": 4,
+          "player_id": "laci_ferenczi",
+          "total_points": 14,
+          "move": 0
+        },
+        {
+          "#": 5,
+          "player_id": "balint_bakos",
+          "total_points": 13,
+          "move": 1
+        },
+        {
+          "#": 6,
+          "player_id": "akos_szvetnik",
+          "total_points": 10,
+          "move": -1
+        },
+        {
+          "#": 7,
+          "player_id": "tomi_csank",
+          "total_points": 4,
+          "move": 0
+        },
+        {
+          "#": 8,
+          "player_id": "dani_pusztai",
+          "total_points": 2,
+          "move": 0
+        },
+        {
+          "#": 9,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": 1
+        },
+        {
+          "#": 10,
+          "player_id": "armin_szucs",
+          "total_points": 0,
+          "move": -1
+        }
+      ],
+      "season_summary": {
+        "leader": "berci_pusztai",
+        "leader_points": 40,
+        "gap_to_second": 9,
+        "biggest_climb": {
+          "#": 2,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 31,
+          "move": 1
+        }
+      },
       "results": [
         {
           "#": 1,
@@ -2627,6 +2975,80 @@
           "leg_difference": -9
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "berci_pusztai",
+          "total_points": 50,
+          "move": 0
+        },
+        {
+          "#": 2,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 37,
+          "move": 0
+        },
+        {
+          "#": 3,
+          "player_id": "mate_vass",
+          "total_points": 32,
+          "move": 0
+        },
+        {
+          "#": 4,
+          "player_id": "laci_ferenczi",
+          "total_points": 16,
+          "move": 0
+        },
+        {
+          "#": 5,
+          "player_id": "balint_bakos",
+          "total_points": 15,
+          "move": 0
+        },
+        {
+          "#": 6,
+          "player_id": "akos_szvetnik",
+          "total_points": 14,
+          "move": 0
+        },
+        {
+          "#": 7,
+          "player_id": "tomi_csank",
+          "total_points": 4,
+          "move": 0
+        },
+        {
+          "#": 8,
+          "player_id": "dani_pusztai",
+          "total_points": 2,
+          "move": 0
+        },
+        {
+          "#": 9,
+          "player_id": "zsombor_gulacsi",
+          "total_points": 0,
+          "move": null
+        },
+        {
+          "#": 10,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": -1
+        },
+        {
+          "#": 11,
+          "player_id": "armin_szucs",
+          "total_points": 0,
+          "move": -1
+        }
+      ],
+      "season_summary": {
+        "leader": "berci_pusztai",
+        "leader_points": 50,
+        "gap_to_second": 13,
+        "biggest_climb": null
+      },
       "results": [
         {
           "#": 1,
@@ -3018,6 +3440,85 @@
           "leg_difference": -4
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "berci_pusztai",
+          "total_points": 54,
+          "move": 0
+        },
+        {
+          "#": 2,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 43,
+          "move": 0
+        },
+        {
+          "#": 3,
+          "player_id": "mate_vass",
+          "total_points": 33,
+          "move": 0
+        },
+        {
+          "#": 4,
+          "player_id": "akos_szvetnik",
+          "total_points": 24,
+          "move": 2
+        },
+        {
+          "#": 5,
+          "player_id": "laci_ferenczi",
+          "total_points": 20,
+          "move": -1
+        },
+        {
+          "#": 6,
+          "player_id": "balint_bakos",
+          "total_points": 17,
+          "move": -1
+        },
+        {
+          "#": 7,
+          "player_id": "tomi_csank",
+          "total_points": 5,
+          "move": 0
+        },
+        {
+          "#": 8,
+          "player_id": "dani_pusztai",
+          "total_points": 2,
+          "move": 0
+        },
+        {
+          "#": 9,
+          "player_id": "zsombor_gulacsi",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 10,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 11,
+          "player_id": "armin_szucs",
+          "total_points": 0,
+          "move": 0
+        }
+      ],
+      "season_summary": {
+        "leader": "berci_pusztai",
+        "leader_points": 54,
+        "gap_to_second": 11,
+        "biggest_climb": {
+          "#": 4,
+          "player_id": "akos_szvetnik",
+          "total_points": 24,
+          "move": 2
+        }
+      },
       "results": [
         {
           "#": 1,
@@ -3395,6 +3896,80 @@
           "leg_difference": -4
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "berci_pusztai",
+          "total_points": 58,
+          "move": 0
+        },
+        {
+          "#": 2,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 47,
+          "move": 0
+        },
+        {
+          "#": 3,
+          "player_id": "mate_vass",
+          "total_points": 43,
+          "move": 0
+        },
+        {
+          "#": 4,
+          "player_id": "akos_szvetnik",
+          "total_points": 31,
+          "move": 0
+        },
+        {
+          "#": 5,
+          "player_id": "laci_ferenczi",
+          "total_points": 20,
+          "move": 0
+        },
+        {
+          "#": 6,
+          "player_id": "balint_bakos",
+          "total_points": 18,
+          "move": 0
+        },
+        {
+          "#": 7,
+          "player_id": "tomi_csank",
+          "total_points": 7,
+          "move": 0
+        },
+        {
+          "#": 8,
+          "player_id": "dani_pusztai",
+          "total_points": 2,
+          "move": 0
+        },
+        {
+          "#": 9,
+          "player_id": "zsombor_gulacsi",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 10,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 11,
+          "player_id": "armin_szucs",
+          "total_points": 0,
+          "move": 0
+        }
+      ],
+      "season_summary": {
+        "leader": "berci_pusztai",
+        "leader_points": 58,
+        "gap_to_second": 11,
+        "biggest_climb": null
+      },
       "results": [
         {
           "#": 1,
@@ -3833,6 +4408,80 @@
           "leg_difference": -13
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "berci_pusztai",
+          "total_points": 62,
+          "move": 0
+        },
+        {
+          "#": 2,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 57,
+          "move": 0
+        },
+        {
+          "#": 3,
+          "player_id": "mate_vass",
+          "total_points": 50,
+          "move": 0
+        },
+        {
+          "#": 4,
+          "player_id": "akos_szvetnik",
+          "total_points": 31,
+          "move": 0
+        },
+        {
+          "#": 5,
+          "player_id": "laci_ferenczi",
+          "total_points": 22,
+          "move": 0
+        },
+        {
+          "#": 6,
+          "player_id": "balint_bakos",
+          "total_points": 22,
+          "move": 0
+        },
+        {
+          "#": 7,
+          "player_id": "tomi_csank",
+          "total_points": 8,
+          "move": 0
+        },
+        {
+          "#": 8,
+          "player_id": "dani_pusztai",
+          "total_points": 2,
+          "move": 0
+        },
+        {
+          "#": 9,
+          "player_id": "zsombor_gulacsi",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 10,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 11,
+          "player_id": "armin_szucs",
+          "total_points": 0,
+          "move": 0
+        }
+      ],
+      "season_summary": {
+        "leader": "berci_pusztai",
+        "leader_points": 62,
+        "gap_to_second": 5,
+        "biggest_climb": null
+      },
       "results": [
         {
           "#": 1,
@@ -4428,6 +5077,80 @@
           "leg_difference": -13
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "berci_pusztai",
+          "total_points": 72,
+          "move": 0
+        },
+        {
+          "#": 2,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 58,
+          "move": 0
+        },
+        {
+          "#": 3,
+          "player_id": "mate_vass",
+          "total_points": 52,
+          "move": 0
+        },
+        {
+          "#": 4,
+          "player_id": "akos_szvetnik",
+          "total_points": 35,
+          "move": 0
+        },
+        {
+          "#": 5,
+          "player_id": "laci_ferenczi",
+          "total_points": 28,
+          "move": 0
+        },
+        {
+          "#": 6,
+          "player_id": "balint_bakos",
+          "total_points": 23,
+          "move": 0
+        },
+        {
+          "#": 7,
+          "player_id": "tomi_csank",
+          "total_points": 8,
+          "move": 0
+        },
+        {
+          "#": 8,
+          "player_id": "dani_pusztai",
+          "total_points": 6,
+          "move": 0
+        },
+        {
+          "#": 9,
+          "player_id": "zsombor_gulacsi",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 10,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 11,
+          "player_id": "armin_szucs",
+          "total_points": 0,
+          "move": 0
+        }
+      ],
+      "season_summary": {
+        "leader": "berci_pusztai",
+        "leader_points": 72,
+        "gap_to_second": 14,
+        "biggest_climb": null
+      },
       "results": [
         {
           "#": 1,
@@ -4976,6 +5699,85 @@
           "leg_difference": -11
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "berci_pusztai",
+          "total_points": 82,
+          "move": 0
+        },
+        {
+          "#": 2,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 63,
+          "move": 0
+        },
+        {
+          "#": 3,
+          "player_id": "mate_vass",
+          "total_points": 54,
+          "move": 0
+        },
+        {
+          "#": 4,
+          "player_id": "akos_szvetnik",
+          "total_points": 39,
+          "move": 0
+        },
+        {
+          "#": 5,
+          "player_id": "laci_ferenczi",
+          "total_points": 34,
+          "move": 0
+        },
+        {
+          "#": 6,
+          "player_id": "balint_bakos",
+          "total_points": 24,
+          "move": 0
+        },
+        {
+          "#": 7,
+          "player_id": "tomi_csank",
+          "total_points": 8,
+          "move": 0
+        },
+        {
+          "#": 8,
+          "player_id": "dani_pusztai",
+          "total_points": 6,
+          "move": 0
+        },
+        {
+          "#": 9,
+          "player_id": "zsombor_gulacsi",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 10,
+          "player_id": "armin_szucs",
+          "total_points": 0,
+          "move": 1
+        },
+        {
+          "#": 11,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": -1
+        }
+      ],
+      "season_summary": {
+        "leader": "berci_pusztai",
+        "leader_points": 82,
+        "gap_to_second": 19,
+        "biggest_climb": {
+          "#": 10,
+          "player_id": "armin_szucs",
+          "total_points": 0,
+          "move": 1
+        }
+      },
       "results": [
         {
           "#": 1,
@@ -5760,6 +6562,86 @@
           "leg_difference": -17
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "berci_pusztai",
+          "total_points": 10,
+          "move": null
+        },
+        {
+          "#": 2,
+          "player_id": "mate_vass",
+          "total_points": 6,
+          "move": null
+        },
+        {
+          "#": 3,
+          "player_id": "akos_szvetnik",
+          "total_points": 4,
+          "move": null
+        },
+        {
+          "#": 4,
+          "player_id": "laci_ferenczi",
+          "total_points": 4,
+          "move": null
+        },
+        {
+          "#": 5,
+          "player_id": "balint_bakos",
+          "total_points": 3,
+          "move": null
+        },
+        {
+          "#": 6,
+          "player_id": "dani_pusztai",
+          "total_points": 2,
+          "move": null
+        },
+        {
+          "#": 7,
+          "player_id": "geri_vass",
+          "total_points": 1,
+          "move": null
+        },
+        {
+          "#": 8,
+          "player_id": "armin_szucs",
+          "total_points": 0,
+          "move": null
+        },
+        {
+          "#": 9,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": null
+        },
+        {
+          "#": 10,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 0,
+          "move": null
+        },
+        {
+          "#": 11,
+          "player_id": "balazs_papai",
+          "total_points": 0,
+          "move": null
+        },
+        {
+          "#": 12,
+          "player_id": "tomi_csank",
+          "total_points": 0,
+          "move": null
+        }
+      ],
+      "season_summary": {
+        "leader": "berci_pusztai",
+        "leader_points": 10,
+        "gap_to_second": 4,
+        "biggest_climb": null
+      },
       "results": [
         {
           "#": 1,
@@ -6493,6 +7375,91 @@
           "leg_difference": -13
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "berci_pusztai",
+          "total_points": 16,
+          "move": 0
+        },
+        {
+          "#": 2,
+          "player_id": "laci_ferenczi",
+          "total_points": 14,
+          "move": 2
+        },
+        {
+          "#": 3,
+          "player_id": "mate_vass",
+          "total_points": 10,
+          "move": -1
+        },
+        {
+          "#": 4,
+          "player_id": "akos_szvetnik",
+          "total_points": 8,
+          "move": -1
+        },
+        {
+          "#": 5,
+          "player_id": "dani_pusztai",
+          "total_points": 3,
+          "move": 1
+        },
+        {
+          "#": 6,
+          "player_id": "balint_bakos",
+          "total_points": 3,
+          "move": -1
+        },
+        {
+          "#": 7,
+          "player_id": "tomi_csank",
+          "total_points": 2,
+          "move": 5
+        },
+        {
+          "#": 8,
+          "player_id": "balazs_papai",
+          "total_points": 1,
+          "move": 3
+        },
+        {
+          "#": 9,
+          "player_id": "geri_vass",
+          "total_points": 1,
+          "move": -2
+        },
+        {
+          "#": 10,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 11,
+          "player_id": "armin_szucs",
+          "total_points": 0,
+          "move": -3
+        },
+        {
+          "#": 12,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": -3
+        }
+      ],
+      "season_summary": {
+        "leader": "berci_pusztai",
+        "leader_points": 16,
+        "gap_to_second": 2,
+        "biggest_climb": {
+          "#": 7,
+          "player_id": "tomi_csank",
+          "total_points": 2,
+          "move": 5
+        }
+      },
       "results": [
         {
           "#": 1,
@@ -7057,6 +8024,91 @@
           "leg_difference": -10
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "laci_ferenczi",
+          "total_points": 26,
+          "move": 1
+        },
+        {
+          "#": 2,
+          "player_id": "berci_pusztai",
+          "total_points": 22,
+          "move": -1
+        },
+        {
+          "#": 3,
+          "player_id": "mate_vass",
+          "total_points": 11,
+          "move": 0
+        },
+        {
+          "#": 4,
+          "player_id": "akos_szvetnik",
+          "total_points": 10,
+          "move": 0
+        },
+        {
+          "#": 5,
+          "player_id": "tomi_csank",
+          "total_points": 7,
+          "move": 2
+        },
+        {
+          "#": 6,
+          "player_id": "balint_bakos",
+          "total_points": 7,
+          "move": 0
+        },
+        {
+          "#": 7,
+          "player_id": "dani_pusztai",
+          "total_points": 3,
+          "move": -2
+        },
+        {
+          "#": 8,
+          "player_id": "balazs_papai",
+          "total_points": 1,
+          "move": 0
+        },
+        {
+          "#": 9,
+          "player_id": "geri_vass",
+          "total_points": 1,
+          "move": 0
+        },
+        {
+          "#": 10,
+          "player_id": "armin_szucs",
+          "total_points": 0,
+          "move": 1
+        },
+        {
+          "#": 11,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 0,
+          "move": -1
+        },
+        {
+          "#": 12,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": 0
+        }
+      ],
+      "season_summary": {
+        "leader": "laci_ferenczi",
+        "leader_points": 26,
+        "gap_to_second": 4,
+        "biggest_climb": {
+          "#": 5,
+          "player_id": "tomi_csank",
+          "total_points": 7,
+          "move": 2
+        }
+      },
       "results": [
         {
           "#": 1,
@@ -7748,6 +8800,91 @@
           "leg_difference": -16
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "laci_ferenczi",
+          "total_points": 36,
+          "move": 0
+        },
+        {
+          "#": 2,
+          "player_id": "berci_pusztai",
+          "total_points": 29,
+          "move": 0
+        },
+        {
+          "#": 3,
+          "player_id": "mate_vass",
+          "total_points": 15,
+          "move": 0
+        },
+        {
+          "#": 4,
+          "player_id": "tomi_csank",
+          "total_points": 11,
+          "move": 1
+        },
+        {
+          "#": 5,
+          "player_id": "akos_szvetnik",
+          "total_points": 10,
+          "move": -1
+        },
+        {
+          "#": 6,
+          "player_id": "balint_bakos",
+          "total_points": 8,
+          "move": 0
+        },
+        {
+          "#": 7,
+          "player_id": "dani_pusztai",
+          "total_points": 5,
+          "move": 0
+        },
+        {
+          "#": 8,
+          "player_id": "balazs_papai",
+          "total_points": 1,
+          "move": 0
+        },
+        {
+          "#": 9,
+          "player_id": "geri_vass",
+          "total_points": 1,
+          "move": 0
+        },
+        {
+          "#": 10,
+          "player_id": "armin_szucs",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 11,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 12,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": 0
+        }
+      ],
+      "season_summary": {
+        "leader": "laci_ferenczi",
+        "leader_points": 36,
+        "gap_to_second": 7,
+        "biggest_climb": {
+          "#": 4,
+          "player_id": "tomi_csank",
+          "total_points": 11,
+          "move": 1
+        }
+      },
       "results": [
         {
           "#": 1,
@@ -8385,6 +9522,97 @@
           "leg_difference": -8
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "laci_ferenczi",
+          "total_points": 46,
+          "move": 0
+        },
+        {
+          "#": 2,
+          "player_id": "berci_pusztai",
+          "total_points": 35,
+          "move": 0
+        },
+        {
+          "#": 3,
+          "player_id": "mate_vass",
+          "total_points": 19,
+          "move": 0
+        },
+        {
+          "#": 4,
+          "player_id": "akos_szvetnik",
+          "total_points": 14,
+          "move": 1
+        },
+        {
+          "#": 5,
+          "player_id": "tomi_csank",
+          "total_points": 13,
+          "move": -1
+        },
+        {
+          "#": 6,
+          "player_id": "balint_bakos",
+          "total_points": 9,
+          "move": 0
+        },
+        {
+          "#": 7,
+          "player_id": "dani_pusztai",
+          "total_points": 6,
+          "move": 0
+        },
+        {
+          "#": 8,
+          "player_id": "balazs_papai",
+          "total_points": 1,
+          "move": 0
+        },
+        {
+          "#": 9,
+          "player_id": "geri_vass",
+          "total_points": 1,
+          "move": 0
+        },
+        {
+          "#": 10,
+          "player_id": "feri_gyulai_nagy",
+          "total_points": 0,
+          "move": null
+        },
+        {
+          "#": 11,
+          "player_id": "armin_szucs",
+          "total_points": 0,
+          "move": -1
+        },
+        {
+          "#": 12,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 0,
+          "move": -1
+        },
+        {
+          "#": 13,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": -1
+        }
+      ],
+      "season_summary": {
+        "leader": "laci_ferenczi",
+        "leader_points": 46,
+        "gap_to_second": 11,
+        "biggest_climb": {
+          "#": 4,
+          "player_id": "akos_szvetnik",
+          "total_points": 14,
+          "move": 1
+        }
+      },
       "results": [
         {
           "#": 1,
@@ -9181,6 +10409,103 @@
           "leg_difference": -12
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "laci_ferenczi",
+          "total_points": 52,
+          "move": 0
+        },
+        {
+          "#": 2,
+          "player_id": "berci_pusztai",
+          "total_points": 39,
+          "move": 0
+        },
+        {
+          "#": 3,
+          "player_id": "mate_vass",
+          "total_points": 30,
+          "move": 0
+        },
+        {
+          "#": 4,
+          "player_id": "akos_szvetnik",
+          "total_points": 14,
+          "move": 0
+        },
+        {
+          "#": 5,
+          "player_id": "tomi_csank",
+          "total_points": 13,
+          "move": 0
+        },
+        {
+          "#": 6,
+          "player_id": "balint_bakos",
+          "total_points": 9,
+          "move": 0
+        },
+        {
+          "#": 7,
+          "player_id": "dani_boldizsar",
+          "total_points": 6,
+          "move": null
+        },
+        {
+          "#": 8,
+          "player_id": "dani_pusztai",
+          "total_points": 6,
+          "move": -1
+        },
+        {
+          "#": 9,
+          "player_id": "feri_gyulai_nagy",
+          "total_points": 2,
+          "move": 1
+        },
+        {
+          "#": 10,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 1,
+          "move": 2
+        },
+        {
+          "#": 11,
+          "player_id": "balazs_papai",
+          "total_points": 1,
+          "move": -3
+        },
+        {
+          "#": 12,
+          "player_id": "geri_vass",
+          "total_points": 1,
+          "move": -3
+        },
+        {
+          "#": 13,
+          "player_id": "armin_szucs",
+          "total_points": 0,
+          "move": -2
+        },
+        {
+          "#": 14,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": -1
+        }
+      ],
+      "season_summary": {
+        "leader": "laci_ferenczi",
+        "leader_points": 52,
+        "gap_to_second": 13,
+        "biggest_climb": {
+          "#": 10,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 1,
+          "move": 2
+        }
+      },
       "results": [
         {
           "#": 1,
@@ -9757,6 +11082,103 @@
           "leg_difference": -8
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "laci_ferenczi",
+          "total_points": 56,
+          "move": 0
+        },
+        {
+          "#": 2,
+          "player_id": "berci_pusztai",
+          "total_points": 39,
+          "move": 0
+        },
+        {
+          "#": 3,
+          "player_id": "mate_vass",
+          "total_points": 31,
+          "move": 0
+        },
+        {
+          "#": 4,
+          "player_id": "tomi_csank",
+          "total_points": 20,
+          "move": 1
+        },
+        {
+          "#": 5,
+          "player_id": "balint_bakos",
+          "total_points": 19,
+          "move": 1
+        },
+        {
+          "#": 6,
+          "player_id": "akos_szvetnik",
+          "total_points": 14,
+          "move": -2
+        },
+        {
+          "#": 7,
+          "player_id": "dani_boldizsar",
+          "total_points": 10,
+          "move": 0
+        },
+        {
+          "#": 8,
+          "player_id": "dani_pusztai",
+          "total_points": 6,
+          "move": 0
+        },
+        {
+          "#": 9,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 3,
+          "move": 1
+        },
+        {
+          "#": 10,
+          "player_id": "feri_gyulai_nagy",
+          "total_points": 2,
+          "move": -1
+        },
+        {
+          "#": 11,
+          "player_id": "balazs_papai",
+          "total_points": 1,
+          "move": 0
+        },
+        {
+          "#": 12,
+          "player_id": "geri_vass",
+          "total_points": 1,
+          "move": 0
+        },
+        {
+          "#": 13,
+          "player_id": "armin_szucs",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 14,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": 0
+        }
+      ],
+      "season_summary": {
+        "leader": "laci_ferenczi",
+        "leader_points": 56,
+        "gap_to_second": 17,
+        "biggest_climb": {
+          "#": 4,
+          "player_id": "tomi_csank",
+          "total_points": 20,
+          "move": 1
+        }
+      },
       "results": [
         {
           "#": 1,
@@ -10539,6 +11961,103 @@
           "leg_difference": -14
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "laci_ferenczi",
+          "total_points": 66,
+          "move": 0
+        },
+        {
+          "#": 2,
+          "player_id": "berci_pusztai",
+          "total_points": 45,
+          "move": 0
+        },
+        {
+          "#": 3,
+          "player_id": "mate_vass",
+          "total_points": 35,
+          "move": 0
+        },
+        {
+          "#": 4,
+          "player_id": "tomi_csank",
+          "total_points": 21,
+          "move": 0
+        },
+        {
+          "#": 5,
+          "player_id": "balint_bakos",
+          "total_points": 19,
+          "move": 0
+        },
+        {
+          "#": 6,
+          "player_id": "akos_szvetnik",
+          "total_points": 14,
+          "move": 0
+        },
+        {
+          "#": 7,
+          "player_id": "dani_boldizsar",
+          "total_points": 10,
+          "move": 0
+        },
+        {
+          "#": 8,
+          "player_id": "dani_pusztai",
+          "total_points": 9,
+          "move": 0
+        },
+        {
+          "#": 9,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 7,
+          "move": 0
+        },
+        {
+          "#": 10,
+          "player_id": "feri_gyulai_nagy",
+          "total_points": 2,
+          "move": 0
+        },
+        {
+          "#": 11,
+          "player_id": "armin_szucs",
+          "total_points": 2,
+          "move": 2
+        },
+        {
+          "#": 12,
+          "player_id": "balazs_papai",
+          "total_points": 1,
+          "move": -1
+        },
+        {
+          "#": 13,
+          "player_id": "geri_vass",
+          "total_points": 1,
+          "move": -1
+        },
+        {
+          "#": 14,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": 0
+        }
+      ],
+      "season_summary": {
+        "leader": "laci_ferenczi",
+        "leader_points": 66,
+        "gap_to_second": 21,
+        "biggest_climb": {
+          "#": 11,
+          "player_id": "armin_szucs",
+          "total_points": 2,
+          "move": 2
+        }
+      },
       "results": [
         {
           "#": 1,
@@ -11115,6 +12634,103 @@
           "leg_difference": -13
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "laci_ferenczi",
+          "total_points": 76,
+          "move": 0
+        },
+        {
+          "#": 2,
+          "player_id": "berci_pusztai",
+          "total_points": 49,
+          "move": 0
+        },
+        {
+          "#": 3,
+          "player_id": "mate_vass",
+          "total_points": 40,
+          "move": 0
+        },
+        {
+          "#": 4,
+          "player_id": "tomi_csank",
+          "total_points": 23,
+          "move": 0
+        },
+        {
+          "#": 5,
+          "player_id": "balint_bakos",
+          "total_points": 20,
+          "move": 0
+        },
+        {
+          "#": 6,
+          "player_id": "akos_szvetnik",
+          "total_points": 14,
+          "move": 0
+        },
+        {
+          "#": 7,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 13,
+          "move": 2
+        },
+        {
+          "#": 8,
+          "player_id": "dani_boldizsar",
+          "total_points": 10,
+          "move": -1
+        },
+        {
+          "#": 9,
+          "player_id": "dani_pusztai",
+          "total_points": 9,
+          "move": -1
+        },
+        {
+          "#": 10,
+          "player_id": "feri_gyulai_nagy",
+          "total_points": 2,
+          "move": 0
+        },
+        {
+          "#": 11,
+          "player_id": "armin_szucs",
+          "total_points": 2,
+          "move": 0
+        },
+        {
+          "#": 12,
+          "player_id": "geri_vass",
+          "total_points": 1,
+          "move": 1
+        },
+        {
+          "#": 13,
+          "player_id": "balazs_papai",
+          "total_points": 1,
+          "move": -1
+        },
+        {
+          "#": 14,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": 0
+        }
+      ],
+      "season_summary": {
+        "leader": "laci_ferenczi",
+        "leader_points": 76,
+        "gap_to_second": 27,
+        "biggest_climb": {
+          "#": 7,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 13,
+          "move": 2
+        }
+      },
       "results": [
         {
           "#": 1,
@@ -11726,6 +13342,103 @@
           "leg_difference": -9
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "laci_ferenczi",
+          "total_points": 89,
+          "move": 0
+        },
+        {
+          "#": 2,
+          "player_id": "berci_pusztai",
+          "total_points": 53,
+          "move": 0
+        },
+        {
+          "#": 3,
+          "player_id": "mate_vass",
+          "total_points": 46,
+          "move": 0
+        },
+        {
+          "#": 4,
+          "player_id": "tomi_csank",
+          "total_points": 27,
+          "move": 0
+        },
+        {
+          "#": 5,
+          "player_id": "balint_bakos",
+          "total_points": 20,
+          "move": 0
+        },
+        {
+          "#": 6,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 15,
+          "move": 1
+        },
+        {
+          "#": 7,
+          "player_id": "akos_szvetnik",
+          "total_points": 14,
+          "move": -1
+        },
+        {
+          "#": 8,
+          "player_id": "dani_boldizsar",
+          "total_points": 10,
+          "move": 0
+        },
+        {
+          "#": 9,
+          "player_id": "dani_pusztai",
+          "total_points": 9,
+          "move": 0
+        },
+        {
+          "#": 10,
+          "player_id": "feri_gyulai_nagy",
+          "total_points": 3,
+          "move": 0
+        },
+        {
+          "#": 11,
+          "player_id": "armin_szucs",
+          "total_points": 2,
+          "move": 0
+        },
+        {
+          "#": 12,
+          "player_id": "geri_vass",
+          "total_points": 1,
+          "move": 0
+        },
+        {
+          "#": 13,
+          "player_id": "balazs_papai",
+          "total_points": 1,
+          "move": 0
+        },
+        {
+          "#": 14,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": 0
+        }
+      ],
+      "season_summary": {
+        "leader": "laci_ferenczi",
+        "leader_points": 89,
+        "gap_to_second": 36,
+        "biggest_climb": {
+          "#": 6,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 15,
+          "move": 1
+        }
+      },
       "results": [
         {
           "#": 1,
@@ -12433,6 +14146,80 @@
           "leg_difference": -18
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "laci_ferenczi",
+          "total_points": 10,
+          "move": null
+        },
+        {
+          "#": 2,
+          "player_id": "mate_vass",
+          "total_points": 6,
+          "move": null
+        },
+        {
+          "#": 3,
+          "player_id": "berci_pusztai",
+          "total_points": 4,
+          "move": null
+        },
+        {
+          "#": 4,
+          "player_id": "dani_boldizsar",
+          "total_points": 4,
+          "move": null
+        },
+        {
+          "#": 5,
+          "player_id": "akos_szvetnik",
+          "total_points": 2,
+          "move": null
+        },
+        {
+          "#": 6,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 1,
+          "move": null
+        },
+        {
+          "#": 7,
+          "player_id": "tomi_csank",
+          "total_points": 1,
+          "move": null
+        },
+        {
+          "#": 8,
+          "player_id": "balint_bakos",
+          "total_points": 0,
+          "move": null
+        },
+        {
+          "#": 9,
+          "player_id": "dani_pusztai",
+          "total_points": 0,
+          "move": null
+        },
+        {
+          "#": 10,
+          "player_id": "tomi_szollosy",
+          "total_points": 0,
+          "move": null
+        },
+        {
+          "#": 11,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": null
+        }
+      ],
+      "season_summary": {
+        "leader": "laci_ferenczi",
+        "leader_points": 10,
+        "gap_to_second": 4,
+        "biggest_climb": null
+      },
       "results": [
         {
           "#": 1,
@@ -12998,6 +14785,97 @@
           "leg_difference": -6
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "laci_ferenczi",
+          "total_points": 20,
+          "move": 0
+        },
+        {
+          "#": 2,
+          "player_id": "mate_vass",
+          "total_points": 14,
+          "move": 0
+        },
+        {
+          "#": 3,
+          "player_id": "tomi_csank",
+          "total_points": 7,
+          "move": 4
+        },
+        {
+          "#": 4,
+          "player_id": "feri_gyulai_nagy",
+          "total_points": 4,
+          "move": null
+        },
+        {
+          "#": 5,
+          "player_id": "berci_pusztai",
+          "total_points": 4,
+          "move": -2
+        },
+        {
+          "#": 6,
+          "player_id": "dani_boldizsar",
+          "total_points": 4,
+          "move": -2
+        },
+        {
+          "#": 7,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 4,
+          "move": -1
+        },
+        {
+          "#": 8,
+          "player_id": "akos_szvetnik",
+          "total_points": 3,
+          "move": -3
+        },
+        {
+          "#": 9,
+          "player_id": "dani_pusztai",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 10,
+          "player_id": "armin_szucs",
+          "total_points": 0,
+          "move": null
+        },
+        {
+          "#": 11,
+          "player_id": "balint_bakos",
+          "total_points": 0,
+          "move": -3
+        },
+        {
+          "#": 12,
+          "player_id": "tomi_szollosy",
+          "total_points": 0,
+          "move": -2
+        },
+        {
+          "#": 13,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": -2
+        }
+      ],
+      "season_summary": {
+        "leader": "laci_ferenczi",
+        "leader_points": 20,
+        "gap_to_second": 6,
+        "biggest_climb": {
+          "#": 3,
+          "player_id": "tomi_csank",
+          "total_points": 7,
+          "move": 4
+        }
+      },
       "results": [
         {
           "#": 1,
@@ -13689,6 +15567,103 @@
           "leg_difference": -14
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "laci_ferenczi",
+          "total_points": 30,
+          "move": 0
+        },
+        {
+          "#": 2,
+          "player_id": "mate_vass",
+          "total_points": 18,
+          "move": 0
+        },
+        {
+          "#": 3,
+          "player_id": "feri_gyulai_nagy",
+          "total_points": 10,
+          "move": 1
+        },
+        {
+          "#": 4,
+          "player_id": "tomi_csank",
+          "total_points": 10,
+          "move": -1
+        },
+        {
+          "#": 5,
+          "player_id": "berci_pusztai",
+          "total_points": 8,
+          "move": 0
+        },
+        {
+          "#": 6,
+          "player_id": "dani_boldizsar",
+          "total_points": 4,
+          "move": 0
+        },
+        {
+          "#": 7,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 4,
+          "move": 0
+        },
+        {
+          "#": 8,
+          "player_id": "akos_szvetnik",
+          "total_points": 3,
+          "move": 0
+        },
+        {
+          "#": 9,
+          "player_id": "armin_szucs",
+          "total_points": 1,
+          "move": 1
+        },
+        {
+          "#": 10,
+          "player_id": "dani_pusztai",
+          "total_points": 0,
+          "move": -1
+        },
+        {
+          "#": 11,
+          "player_id": "balazs_papai",
+          "total_points": 0,
+          "move": null
+        },
+        {
+          "#": 12,
+          "player_id": "tomi_szollosy",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 13,
+          "player_id": "balint_bakos",
+          "total_points": 0,
+          "move": -2
+        },
+        {
+          "#": 14,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": -1
+        }
+      ],
+      "season_summary": {
+        "leader": "laci_ferenczi",
+        "leader_points": 30,
+        "gap_to_second": 12,
+        "biggest_climb": {
+          "#": 3,
+          "player_id": "feri_gyulai_nagy",
+          "total_points": 10,
+          "move": 1
+        }
+      },
       "results": [
         {
           "#": 1,
@@ -14251,6 +16226,103 @@
           "leg_difference": -10
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "laci_ferenczi",
+          "total_points": 41,
+          "move": 0
+        },
+        {
+          "#": 2,
+          "player_id": "mate_vass",
+          "total_points": 22,
+          "move": 0
+        },
+        {
+          "#": 3,
+          "player_id": "tomi_csank",
+          "total_points": 16,
+          "move": 1
+        },
+        {
+          "#": 4,
+          "player_id": "feri_gyulai_nagy",
+          "total_points": 10,
+          "move": -1
+        },
+        {
+          "#": 5,
+          "player_id": "berci_pusztai",
+          "total_points": 8,
+          "move": 0
+        },
+        {
+          "#": 6,
+          "player_id": "dani_boldizsar",
+          "total_points": 8,
+          "move": 0
+        },
+        {
+          "#": 7,
+          "player_id": "akos_szvetnik",
+          "total_points": 5,
+          "move": 1
+        },
+        {
+          "#": 8,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 5,
+          "move": -1
+        },
+        {
+          "#": 9,
+          "player_id": "armin_szucs",
+          "total_points": 1,
+          "move": 0
+        },
+        {
+          "#": 10,
+          "player_id": "dani_pusztai",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 11,
+          "player_id": "balazs_papai",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 12,
+          "player_id": "tomi_szollosy",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 13,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": 1
+        },
+        {
+          "#": 14,
+          "player_id": "balint_bakos",
+          "total_points": 0,
+          "move": -1
+        }
+      ],
+      "season_summary": {
+        "leader": "laci_ferenczi",
+        "leader_points": 41,
+        "gap_to_second": 19,
+        "biggest_climb": {
+          "#": 3,
+          "player_id": "tomi_csank",
+          "total_points": 16,
+          "move": 1
+        }
+      },
       "results": [
         {
           "#": 1,
@@ -15031,6 +17103,109 @@
           "leg_difference": -17
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "laci_ferenczi",
+          "total_points": 47,
+          "move": 0
+        },
+        {
+          "#": 2,
+          "player_id": "mate_vass",
+          "total_points": 27,
+          "move": 0
+        },
+        {
+          "#": 3,
+          "player_id": "tomi_csank",
+          "total_points": 26,
+          "move": 0
+        },
+        {
+          "#": 4,
+          "player_id": "feri_gyulai_nagy",
+          "total_points": 12,
+          "move": 0
+        },
+        {
+          "#": 5,
+          "player_id": "dani_boldizsar",
+          "total_points": 9,
+          "move": 1
+        },
+        {
+          "#": 6,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 9,
+          "move": 2
+        },
+        {
+          "#": 7,
+          "player_id": "berci_pusztai",
+          "total_points": 8,
+          "move": -2
+        },
+        {
+          "#": 8,
+          "player_id": "akos_szvetnik",
+          "total_points": 5,
+          "move": -1
+        },
+        {
+          "#": 9,
+          "player_id": "armin_szucs",
+          "total_points": 1,
+          "move": 0
+        },
+        {
+          "#": 10,
+          "player_id": "dani_pusztai",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 11,
+          "player_id": "tomi_szollosy",
+          "total_points": 0,
+          "move": 1
+        },
+        {
+          "#": 12,
+          "player_id": "zsombor_gulacsi",
+          "total_points": 0,
+          "move": null
+        },
+        {
+          "#": 13,
+          "player_id": "balint_bakos",
+          "total_points": 0,
+          "move": 1
+        },
+        {
+          "#": 14,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": -1
+        },
+        {
+          "#": 15,
+          "player_id": "balazs_papai",
+          "total_points": 0,
+          "move": -4
+        }
+      ],
+      "season_summary": {
+        "leader": "laci_ferenczi",
+        "leader_points": 47,
+        "gap_to_second": 20,
+        "biggest_climb": {
+          "#": 6,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 9,
+          "move": 2
+        }
+      },
       "results": [
         {
           "#": 1,
@@ -15766,6 +17941,109 @@
           "leg_difference": -12
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "laci_ferenczi",
+          "total_points": 49,
+          "move": 0
+        },
+        {
+          "#": 2,
+          "player_id": "mate_vass",
+          "total_points": 35,
+          "move": 0
+        },
+        {
+          "#": 3,
+          "player_id": "tomi_csank",
+          "total_points": 31,
+          "move": 0
+        },
+        {
+          "#": 4,
+          "player_id": "feri_gyulai_nagy",
+          "total_points": 22,
+          "move": 0
+        },
+        {
+          "#": 5,
+          "player_id": "dani_boldizsar",
+          "total_points": 9,
+          "move": 0
+        },
+        {
+          "#": 6,
+          "player_id": "akos_szvetnik",
+          "total_points": 9,
+          "move": 2
+        },
+        {
+          "#": 7,
+          "player_id": "berci_pusztai",
+          "total_points": 9,
+          "move": 0
+        },
+        {
+          "#": 8,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 9,
+          "move": -2
+        },
+        {
+          "#": 9,
+          "player_id": "armin_szucs",
+          "total_points": 1,
+          "move": 0
+        },
+        {
+          "#": 10,
+          "player_id": "tomi_szollosy",
+          "total_points": 0,
+          "move": 1
+        },
+        {
+          "#": 11,
+          "player_id": "zsombor_gulacsi",
+          "total_points": 0,
+          "move": 1
+        },
+        {
+          "#": 12,
+          "player_id": "dani_pusztai",
+          "total_points": 0,
+          "move": -2
+        },
+        {
+          "#": 13,
+          "player_id": "balint_bakos",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 14,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 15,
+          "player_id": "balazs_papai",
+          "total_points": 0,
+          "move": 0
+        }
+      ],
+      "season_summary": {
+        "leader": "laci_ferenczi",
+        "leader_points": 49,
+        "gap_to_second": 14,
+        "biggest_climb": {
+          "#": 6,
+          "player_id": "akos_szvetnik",
+          "total_points": 9,
+          "move": 2
+        }
+      },
       "results": [
         {
           "#": 1,
@@ -16331,6 +18609,109 @@
           "leg_difference": -8
         }
       ],
+      "season_after": [
+        {
+          "#": 1,
+          "player_id": "laci_ferenczi",
+          "total_points": 53,
+          "move": 0
+        },
+        {
+          "#": 2,
+          "player_id": "mate_vass",
+          "total_points": 47,
+          "move": 0
+        },
+        {
+          "#": 3,
+          "player_id": "tomi_csank",
+          "total_points": 33,
+          "move": 0
+        },
+        {
+          "#": 4,
+          "player_id": "feri_gyulai_nagy",
+          "total_points": 22,
+          "move": 0
+        },
+        {
+          "#": 5,
+          "player_id": "akos_szvetnik",
+          "total_points": 16,
+          "move": 1
+        },
+        {
+          "#": 6,
+          "player_id": "berci_pusztai",
+          "total_points": 13,
+          "move": 1
+        },
+        {
+          "#": 7,
+          "player_id": "dani_gyulai_nagy",
+          "total_points": 10,
+          "move": 1
+        },
+        {
+          "#": 8,
+          "player_id": "dani_boldizsar",
+          "total_points": 9,
+          "move": -3
+        },
+        {
+          "#": 9,
+          "player_id": "armin_szucs",
+          "total_points": 2,
+          "move": 0
+        },
+        {
+          "#": 10,
+          "player_id": "tomi_szollosy",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 11,
+          "player_id": "zsombor_gulacsi",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 12,
+          "player_id": "dani_pusztai",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 13,
+          "player_id": "balint_bakos",
+          "total_points": 0,
+          "move": 0
+        },
+        {
+          "#": 14,
+          "player_id": "balazs_papai",
+          "total_points": 0,
+          "move": 1
+        },
+        {
+          "#": 15,
+          "player_id": "mark_sipos",
+          "total_points": 0,
+          "move": -1
+        }
+      ],
+      "season_summary": {
+        "leader": "laci_ferenczi",
+        "leader_points": 53,
+        "gap_to_second": 6,
+        "biggest_climb": {
+          "#": 5,
+          "player_id": "akos_szvetnik",
+          "total_points": 16,
+          "move": 1
+        }
+      },
       "results": [
         {
           "#": 1,

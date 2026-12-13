@@ -15,6 +15,8 @@ BONUS_FILE = RESULTS_DIR / "bonus_points.csv"
 OUTPUT_FILES = {
     "home": GENERATED_DIR / "home.json",
     "standings": GENERATED_DIR / "standings.json",
+    "all_time": GENERATED_DIR / "all_time.json",
+    "head_to_head": GENERATED_DIR / "head_to_head.json",
     "results": GENERATED_DIR / "results.json",
     "players": GENERATED_DIR / "players.json",
 }

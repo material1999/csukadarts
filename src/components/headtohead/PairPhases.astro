@@ -1,0 +1,43 @@
+---
+import DataTable from "../DataTable.astro";
+import { formatPercent } from "../../lib/format";
+
+interface Props {
+  pair: any;
+}
+
+const { pair } = Astro.props;
+
+const columns = [
+  { id: "phase", name: "Phase", bold: true },
+  { id: "matches", name: "Meetings", align: "center" },
+  { id: "record", name: "Record", type: "stack", align: "center" },
+  { id: "winRate", name: "Win Rate", align: "center" },
+  { id: "legs", name: "Legs", type: "stack", align: "center" },
+];
+
+const PHASES: [string, string][] = [
+  ["group", "Group"],
+  ["knockout", "Knockout"],
+  ["semi", "· Semi-finals"],
+  ["bronze", "· Bronze match"],
+  ["final", "· Final"],
+];
+
+// phases they never met in are left out
+const rows = PHASES.filter(([key]) => pair[key].matches > 0).map(
+  ([key, name]) => {
+    const r = pair[key];
+
+    return {
+      phase: name,
+      matches: r.matches,
+      record: { value: `${r.wins}–${r.losses}` },
+      winRate: formatPercent((r.wins / r.matches) * 100),
+      legs: { value: `${r.legsWon}–${r.legsLost}` },
+    };
+  }
+);
+---
+
+<DataTable columns={columns} rows={rows} />

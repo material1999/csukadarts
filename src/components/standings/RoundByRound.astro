@@ -1,0 +1,61 @@
+---
+import DataTable from "../DataTable.astro";
+import { getPlayerName, getAvatarUrl } from "../../lib/players";
+import { roundUrl } from "../../lib/urls";
+
+interface Props {
+  season: any;
+  year: string;
+}
+
+const { season, year } = Astro.props;
+
+const player = async (id: string) => ({
+  id,
+  name: getPlayerName(id),
+  avatar: await getAvatarUrl(id),
+  href: `/players/${id}`,
+});
+
+const columns = [
+  { id: "round", name: "Round", type: "stack", bold: true, sortable: true },
+  { id: "winner", name: "Winner", type: "player", sortable: true },
+  { id: "second", name: "Runner-up", type: "player", sortable: true },
+  { id: "third", name: "Third", type: "player", sortable: true },
+  { id: "oneEighties", name: "180s", type: "stack", align: "center", sortable: true },
+  { id: "checkout", name: "Highest Checkout", type: "stack", sortable: true },
+];
+
+// newest round first
+const rows = await Promise.all(
+  [...season.rounds].reverse().map(async (round: any) => {
+    const by180 = Object.entries(round["180s_by"] ?? {});
+
+    return {
+      round: {
+        value: `Round ${round.round}`,
+        detail: `${round.date} · ${round.players} players`,
+        sort: round.round,
+        href: roundUrl(year, round.round),
+      },
+      winner: await player(round.winner),
+      second: await player(round.second),
+      third: await player(round.third),
+      oneEighties: {
+        value: round["180s"] || "–",
+        detail: by180.map(([id]) => getPlayerName(id)).join(" · ") || undefined,
+        sort: round["180s"],
+      },
+      checkout: {
+        value: round.highest_checkout ?? "–",
+        detail:
+          (round.highest_checkout_by ?? []).map(getPlayerName).join(" · ") ||
+          undefined,
+        sort: round.highest_checkout ?? 0,
+      },
+    };
+  })
+);
+---
+
+<DataTable columns={columns} rows={rows} pageSize={5} />

@@ -1,0 +1,75 @@
+---
+/**
+ * Links between the standings of the different seasons.
+ * The newest season lives at /standings, the others at /standings/<year>.
+ */
+interface Props {
+  seasons: string[];
+  /** a year, or "all-time" */
+  current: string;
+  newest: string;
+}
+
+const { seasons, current, newest } = Astro.props;
+
+const href = (season: string) =>
+  season === newest ? "/standings" : `/standings/${season}`;
+---
+
+<nav class="switcher" aria-label="Season">
+  {
+    [...seasons].reverse().map((season) => (
+      <a
+        href={href(season)}
+        class:list={[season === current && "active"]}
+        aria-current={season === current ? "page" : undefined}
+      >
+        {season}
+      </a>
+    ))
+  }
+
+  <a
+    href="/standings/all-time"
+    class:list={["all-time", current === "all-time" && "active"]}
+    aria-current={current === "all-time" ? "page" : undefined}
+  >
+    All-time
+  </a>
+</nav>
+
+<style>
+  .switcher {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  a {
+    padding: 8px 16px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  a:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  a.active {
+    background: var(--dark);
+    border-color: var(--dark);
+    color: white;
+  }
+</style>

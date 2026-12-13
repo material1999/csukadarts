@@ -1,0 +1,138 @@
+---
+/**
+ * Players whose average round position is clearly better ("up") or
+ * worse ("down") in their last rounds than before (same trend as on the
+ * player page).
+ */
+import { getPlayerName, getAvatarUrl } from "../../lib/players";
+import { formatValue } from "../../lib/format";
+
+interface Props {
+  rising: any[];
+  direction?: "up" | "down";
+}
+
+const { rising, direction = "up" } = Astro.props;
+const up = direction === "up";
+
+const rows = await Promise.all(
+  rising.map(async (row) => ({
+    id: row.player_id,
+    name: getPlayerName(row.player_id),
+    avatar: await getAvatarUrl(row.player_id),
+    average: formatValue(row.average),
+    earlier: formatValue(row.earlier),
+  }))
+);
+---
+
+{
+  rows.length > 0 && (
+    <ul class="rising">
+      {rows.map((row) => (
+        <li>
+          <a class="avatar" href={`/players/${row.id}`} tabindex="-1" aria-hidden="true">
+            <img src={row.avatar} alt="" width="40" height="40" />
+          </a>
+
+          <div class="who">
+            <a href={`/players/${row.id}`}>{row.name}</a>
+            <span>
+              avg position #{row.average} lately, was #{row.earlier}
+            </span>
+          </div>
+
+          <span class:list={["arrow", !up && "down"]}>
+            {up ? "▲ Rising" : "▼ Slipping"}
+          </span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .rising {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 16px 20px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  img {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .avatar {
+    display: flex;
+  }
+
+  .avatar img {
+    transition: transform 0.2s ease;
+  }
+
+  /* hovering the picture or the name triggers both effects */
+  li:has(.avatar:hover, .who a:hover) .avatar img {
+    transform: scale(1.1);
+  }
+
+  .who {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .who a {
+    align-self: flex-start; /* only as wide as the name */
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  li:has(.avatar:hover, .who a:hover) .who a {
+    text-decoration: underline;
+  }
+
+  .who span {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .arrow.down {
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+
+  .arrow {
+    padding: 4px 10px;
+
+    background: var(--dark);
+    border-radius: 6px;
+
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+</style>

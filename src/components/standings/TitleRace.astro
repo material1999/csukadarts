@@ -1,0 +1,79 @@
+---
+import Chart from "../Chart.astro";
+import { getPlayerName } from "../../lib/players";
+
+interface Props {
+  season: any;
+  top?: number;
+}
+
+const { season, top = 5 } = Astro.props;
+
+const history: any[] = season.info.history;
+const roundNumbers = [...new Set<number>(history.map((r) => r.round))].sort(
+  (a, b) => a - b
+);
+const labels = roundNumbers.map(String);
+
+// the best `top` players of the season table
+const players: string[] = season.standings
+  .slice(0, top)
+  .map((row: any) => row.player_id);
+
+const COLORS = ["#111111", "#d62828", "#1d6fdc", "#2a9d4a", "#f2a900"];
+const POINTS = ["circle", "rect", "triangle", "rectRot", "star"];
+
+// season table position / points of each player after every round
+const series = (field: "total_points" | "position") =>
+  players.map((id, index) => ({
+    label: getPlayerName(id),
+    color: COLORS[index % COLORS.length],
+    pointStyle: POINTS[index % POINTS.length],
+    data: roundNumbers.map(
+      (round) => season.race[round]?.[id]?.[field] ?? null
+    ),
+  }));
+---
+
+<div class="race">
+  <div>
+    <p class="eyebrow">POINTS AFTER EACH ROUND · TOP {players.length}</p>
+
+    <Chart labels={labels} datasets={series("total_points")} xTitle="Round" />
+  </div>
+
+  <div>
+    <p class="eyebrow">POSITION AFTER EACH ROUND · TOP {players.length}</p>
+
+    <Chart
+      labels={labels}
+      datasets={series("position")}
+      yReverse
+      yPrefix="#"
+      yMin={1}
+      xTitle="Round"
+    />
+  </div>
+</div>
+
+<style>
+  .race {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .race > div {
+    min-width: 0;
+  }
+
+  .eyebrow {
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 800px) {
+    .race {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

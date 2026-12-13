@@ -1,0 +1,106 @@
+---
+// One page per pair of players that has met, in both directions
+import Layout from "../../../layouts/Layout.astro";
+import PageHero from "../../../components/PageHero.astro";
+import PageSection from "../../../components/PageSection.astro";
+import PairPicker from "../../../components/headtohead/PairPicker.astro";
+import FaceOff from "../../../components/headtohead/FaceOff.astro";
+import PairOverview from "../../../components/headtohead/PairOverview.astro";
+import PairPhases from "../../../components/headtohead/PairPhases.astro";
+import PairSeasons from "../../../components/headtohead/PairSeasons.astro";
+import PairCharts from "../../../components/headtohead/PairCharts.astro";
+import PairMeetings from "../../../components/headtohead/PairMeetings.astro";
+import { loadHeadToHead, getPlayerName } from "../../../lib/players";
+import { allOrderedPairs, perspective } from "../../../lib/headtohead";
+
+export function getStaticPaths() {
+  return allOrderedPairs().map(({ a, b }) => ({ params: { a, b } }));
+}
+
+const { a, b } = Astro.params as { a: string; b: string };
+
+const data = loadHeadToHead();
+const pair = perspective(a, b);
+const first = pair.meetings[0];
+
+const nameA = getPlayerName(a);
+const nameB = getPlayerName(b);
+---
+
+<Layout title={`${nameA} vs ${nameB} | Csuka Utca Invitational Masters`}>
+  <PageHero
+    compact
+    title={`${nameA} vs ${nameB}`}
+    subtitle={`${pair.matches} meetings since ${first.date}`}
+  />
+
+  <section class="content container">
+    <div class="top">
+      <a href="/head-to-head" class="back">← All rivalries</a>
+
+      <a href={`/head-to-head/${b}/${a}`} class="btn swap">⇄ Swap players</a>
+    </div>
+
+    <div class="picker-row">
+      <PairPicker
+        players={data.players}
+        keys={Object.keys(data.pairs)}
+        first={a}
+        second={b}
+      />
+    </div>
+
+    <FaceOff pair={pair} />
+
+    <PageSection spaced eyebrow="THE RIVALRY" title="Overview" />
+    <PairOverview pair={pair} />
+
+    <PageSection spaced eyebrow="THE RIVALRY" title="Group vs Knockout" />
+    <PairPhases pair={pair} />
+
+    <PageSection spaced eyebrow="OVER TIME" title="Season by Season" />
+    <PairSeasons pair={pair} />
+
+    <div class="gap">
+      <PairCharts pair={pair} />
+    </div>
+
+    <PageSection spaced eyebrow="EVERY MEETING" title="Match History" />
+    <PairMeetings pair={pair} />
+
+  </section>
+</Layout>
+
+<style>
+  .content {
+    padding-bottom: 100px;
+  }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 16px;
+  }
+
+  .back {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .back:hover {
+    color: var(--text);
+  }
+
+  .picker-row {
+    margin-bottom: 16px;
+  }
+
+  .gap {
+    margin-top: 16px;
+  }
+</style>

@@ -1,0 +1,67 @@
+---
+import StatGrid from "../StatGrid.astro";
+import StatCard from "../StatCard.astro";
+import { getPlayerName } from "../../lib/players";
+
+interface Props {
+  season: any;
+}
+
+const { season } = Astro.props;
+const h = season.highlights;
+
+const names = (record: any) =>
+  record ? record.player_ids.map(getPlayerName).join(" · ") : "—";
+
+const climb = h.biggest_climb;
+---
+
+<StatGrid>
+  <StatCard
+    label="Most rounds won"
+    value={names(h.rounds_won)}
+    detail={h.rounds_won && `${h.rounds_won.count} round wins`}
+  />
+  <StatCard
+    label="Longest at the top"
+    value={names(h.longest_at_top)}
+    detail={h.longest_at_top && `${h.longest_at_top.count} rounds as leader`}
+  />
+  <StatCard
+    label="Best single round"
+    value={getPlayerName(h.best_round.player_id)}
+    detail={`${h.best_round.points} pts · Round ${h.best_round.round}`}
+  />
+  <StatCard
+    label="Biggest climb"
+    value={climb ? getPlayerName(climb.player_id) : "—"}
+    detail={
+      climb
+        ? `+${climb.places} places to #${climb.position} · Round ${climb.round}`
+        : undefined
+    }
+  />
+  <StatCard
+    label="Most matches won"
+    value={names(h.most_matches_won)}
+    detail={h.most_matches_won && `${h.most_matches_won.count} wins`}
+  />
+  <StatCard
+    label="Most finals"
+    value={names(h.most_finals)}
+    detail={h.most_finals && `${h.most_finals.count} finals reached`}
+  />
+  <StatCard
+    label="Most 180s"
+    value={names(h.most_180s)}
+    detail={h.most_180s ? `${h.most_180s.count}x in tournament rounds` : "none this season"}
+  />
+  <StatCard
+    label="Best leg difference"
+    value={names(h.best_leg_difference)}
+    detail={
+      h.best_leg_difference &&
+      `${h.best_leg_difference.count > 0 ? "+" : ""}${h.best_leg_difference.count} legs`
+    }
+  />
+</StatGrid>

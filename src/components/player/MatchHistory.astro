@@ -1,6 +1,7 @@
 ---
 import DataTable from "../DataTable.astro";
 import { getPlayerName, getAvatarUrl } from "../../lib/players";
+import { roundUrl } from "../../lib/urls";
 
 interface Props {
   stats: any;
@@ -38,6 +39,7 @@ const rows = stats.matches
     date: {
       value: match.date,
       detail: `${match.season} · Round ${match.round}`,
+      href: roundUrl(match.season, match.round),
     },
     opponent: {
       id: match.opponentId,

@@ -1,0 +1,167 @@
+---
+import { getPlayerName, getAvatarUrl } from "../../lib/players";
+
+interface Props {
+  matches: any[];
+}
+
+const { matches } = Astro.props;
+
+const PHASES: [string, string][] = [
+  ["semi", "Semi-finals"],
+  ["bronze", "Bronze match"],
+  ["final", "Final"],
+];
+
+const columns = await Promise.all(
+  PHASES.map(async ([phase, title]) => ({
+    title,
+    final: phase === "final",
+    matches: await Promise.all(
+      matches
+        .filter((m) => m.phase === phase)
+        .map(async (m) => ({
+          players: await Promise.all(
+            [
+              [m.player1_id, m.player1_score, m.player2_score],
+              [m.player2_id, m.player2_score, m.player1_score],
+            ].map(async ([id, score, other]: any) => ({
+              id,
+              name: getPlayerName(id),
+              avatar: await getAvatarUrl(id, 48),
+              score,
+              won: score > other,
+            }))
+          ),
+        }))
+    ),
+  }))
+);
+
+const visible = columns.filter((c) => c.matches.length > 0);
+---
+
+<div class="knockout">
+  {
+    visible.map((column) => (
+      <div class="column">
+        <p class="eyebrow">{column.title.toUpperCase()}</p>
+
+        <div class="matches">
+          {column.matches.map((match) => (
+            <div class:list={["match", column.final && "final"]}>
+              {match.players.map((p: any) => (
+                <div class:list={["player", p.won && "won"]}>
+                  <img src={p.avatar} alt="" width="24" height="24" />
+                  <a class="name" href={`/players/${p.id}`}>{p.name}</a>
+                  <span class="score">{p.score}</span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .knockout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .eyebrow {
+    margin-bottom: 8px;
+  }
+
+  .matches {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .match {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .match.final {
+    border-color: var(--dark);
+  }
+
+  .player {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 16px;
+
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .player:hover {
+    background: var(--surface-2);
+    box-shadow: inset 3px 0 0 var(--dark);
+    color: var(--text);
+  }
+
+  .player + .player {
+    border-top: 1px solid var(--border);
+  }
+
+  .player img {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: transform 0.2s ease;
+  }
+
+  .player:has(img:hover, .name:hover) img {
+    transform: scale(1.1);
+  }
+
+  /* winner: bold dark name (no row highlight, that is the hover look) */
+  .player.won {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .name {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .player:has(img:hover, .name:hover) .name {
+    text-decoration: underline;
+  }
+
+  .player .name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .score {
+    margin-left: auto;
+    min-width: 28px;
+    padding: 2px 8px;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .player.won .score {
+    background: var(--dark);
+    color: white;
+  }
+</style>

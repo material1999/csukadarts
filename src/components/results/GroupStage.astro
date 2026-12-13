@@ -1,0 +1,278 @@
+---
+/**
+ * Group stage: the group table and a results grid
+ * (row player's legs - column player's legs).
+ */
+import DataTable from "../DataTable.astro";
+import { getPlayerName, getAvatarUrl } from "../../lib/players";
+import { formatPercent } from "../../lib/format";
+import { pairUrl } from "../../lib/urls";
+
+interface Props {
+  round: any;
+}
+
+const { round } = Astro.props;
+
+const signed = (value: number) => (value > 0 ? `+${value}` : String(value));
+
+const columns = [
+  { id: "position", name: "#", width: "60px", muted: true, prefix: "#", sortable: true },
+  { id: "player", name: "Player", type: "player", sortable: true },
+  { id: "matches", name: "Matches", type: "stack", align: "center", sortable: true },
+  { id: "winRate", name: "Win Rate", align: "center", sortable: true },
+  { id: "legs", name: "Legs", type: "stack", align: "center", sortable: true },
+  { id: "legDiff", name: "Leg Diff", type: "stack", align: "center", bold: true, sortable: true },
+];
+
+const rows = await Promise.all(
+  round.group.map(async (row: any) => ({
+    position: row["#"],
+    player: {
+      id: row.player_id,
+      name: getPlayerName(row.player_id),
+      avatar: await getAvatarUrl(row.player_id),
+      href: `/players/${row.player_id}`,
+    },
+    matches: {
+      value: row.matches_played,
+      detail: `${row.matches_won}W · ${row.matches_lost}L`,
+    },
+    winRate: formatPercent(
+      row.matches_played ? (row.matches_won / row.matches_played) * 100 : null
+    ),
+    legs: {
+      value: row.legs_played,
+      detail: `${row.legs_won}W · ${row.legs_lost}L`,
+    },
+    legDiff: { value: signed(row.leg_difference), sort: row.leg_difference },
+  }))
+);
+
+// ---- results grid (same player order on both axes) -------------
+
+const order: string[] = round.group.map((row: any) => row.player_id);
+
+const initials = (id: string) =>
+  getPlayerName(id)
+    .split(/[\s-]+/)
+    .map((part: string) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+const avatars = Object.fromEntries(
+  await Promise.all(
+    order.map(async (id) => [id, await getAvatarUrl(id, 48)] as const)
+  )
+);
+
+const groupMatches = round.matches.filter((m: any) => m.phase === "group");
+
+// score of `a` against `b`, e.g. "2–1" (all their group meetings)
+const cell = (a: string, b: string) => {
+  const meetings = groupMatches.filter(
+    (m: any) =>
+      (m.player1_id === a && m.player2_id === b) ||
+      (m.player1_id === b && m.player2_id === a)
+  );
+
+  if (meetings.length === 0) return null;
+
+  return meetings.map((m: any) => {
+    const mine = m.player1_id === a ? m.player1_score : m.player2_score;
+    const theirs = m.player1_id === a ? m.player2_score : m.player1_score;
+
+    return { text: `${mine}–${theirs}`, won: mine > theirs };
+  });
+};
+---
+
+<DataTable columns={columns} rows={rows} />
+
+<p class="eyebrow grid-title">GROUP RESULTS GRID</p>
+
+<div class="grid-scroll">
+  <table class="grid">
+    <thead>
+      <tr>
+        <th></th>
+        {
+          order.map((id) => (
+            <th scope="col">
+              <img src={avatars[id]} alt="" width="24" height="24" />
+              <span>{initials(id)}</span>
+            </th>
+          ))
+        }
+      </tr>
+    </thead>
+
+    <tbody>
+      {
+        order.map((rowId) => (
+          <tr>
+            <th scope="row">
+              <img src={avatars[rowId]} alt="" width="24" height="24" />
+              <a href={`/players/${rowId}`}>{getPlayerName(rowId)}</a>
+            </th>
+
+            {order.map((colId) => {
+              const result = rowId === colId ? null : cell(rowId, colId);
+
+              return rowId === colId ? (
+                <td class="self" />
+              ) : result ? (
+                <td>
+                  <a class="pair-link" href={pairUrl(rowId, colId)} title="Head to head">
+                    {result.map((r: any) => (
+                      <span class:list={["score", r.won ? "won" : "lost"]}>{r.text}</span>
+                    ))}
+                  </a>
+                </td>
+              ) : (
+                <td class="none">·</td>
+              );
+            })}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .grid-title {
+    margin: 24px 0 8px;
+  }
+
+  .grid-scroll {
+    overflow-x: auto;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .grid {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 8px;
+
+    border-bottom: 1px solid var(--border);
+
+    font-size: 13px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  thead th {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  thead th img,
+  tbody th img {
+    display: block;
+    width: 24px;
+    height: 24px;
+    margin: 0 auto 4px;
+
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  tbody th {
+    padding: 8px 16px;
+
+    text-align: left;
+    font-weight: 600;
+  }
+
+  tbody th img {
+    display: inline-block;
+    margin: 0 10px 0 0;
+    vertical-align: middle;
+  }
+
+  /* row highlight, same as in the other tables */
+  tbody tr td,
+  tbody tr th {
+    transition: background 0.15s ease;
+  }
+
+  tbody tr:hover td,
+  tbody tr:hover th {
+    background: var(--surface-2);
+  }
+
+  tbody tr:hover th:first-child {
+    box-shadow: inset 3px 0 0 var(--dark);
+  }
+
+  tbody th img {
+    transition: transform 0.15s ease;
+  }
+
+  tbody th:has(img:hover, a:hover) img {
+    transform: scale(1.1);
+  }
+
+  tbody th a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  tbody th:has(img:hover, a:hover) a {
+    text-decoration: underline;
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .pair-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .pair-link:hover .score {
+    outline: 2px solid var(--border-strong);
+    outline-offset: 1px;
+  }
+
+  .score {
+    display: inline-block;
+    min-width: 40px;
+    padding: 3px 6px;
+
+    border-radius: 6px;
+
+    font-weight: 700;
+  }
+
+  .score.won {
+    background: var(--dark);
+    color: white;
+  }
+
+  .score.lost {
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+
+  .self {
+    background: var(--surface-2);
+  }
+
+  .none {
+    color: var(--muted-2);
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+/**
+ * All-time standings: every season added up
+ * (public/results/generated/all_time.json).
+ */
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../PageHero.astro";
+import PageSection from "../PageSection.astro";
+import SectionNav from "../SectionNav.astro";
+import SeasonSwitcher from "./SeasonSwitcher.astro";
+import StandingsTable from "./StandingsTable.astro";
+import AllTimeOverview from "./AllTimeOverview.astro";
+import SeasonChampions from "./SeasonChampions.astro";
+import { loadAllTime, loadStandings } from "../../lib/players";
+
+const allTime = loadAllTime();
+const seasons = Object.keys(loadStandings()).sort();
+const newest = seasons[seasons.length - 1];
+
+const links = [
+  { id: "table", label: "Standings" },
+  { id: "seasons", label: "Seasons" },
+  { id: "records", label: "Records" },
+];
+---
+
+<Layout title="All-time Standings | Csuka Utca Invitational Masters">
+  <PageHero
+    compact
+    title="All-time Standings"
+    subtitle={`${allTime.info.seasons} seasons · ${allTime.info.rounds} rounds · every season added up`}
+  />
+
+  <SectionNav links={links} />
+
+  <section class="content container">
+    <SeasonSwitcher seasons={seasons} current="all-time" newest={newest} />
+
+    <div class="gap">
+      <PageSection id="table" eyebrow="ALL SEASONS" title="Standings" />
+    </div>
+    <StandingsTable rows={allTime.standings} allTime />
+
+    <PageSection id="seasons" spaced eyebrow="SEASONS" title="Season Champions" />
+    <SeasonChampions champions={allTime.champions} />
+
+    <PageSection id="records" spaced eyebrow="ALL SEASONS" title="All-time Records" />
+    <AllTimeOverview allTime={allTime} />
+  </section>
+</Layout>
+
+<style>
+  .content {
+    padding-bottom: 100px;
+  }
+
+  .gap {
+    margin-top: 32px;
+  }
+</style>

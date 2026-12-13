@@ -1,0 +1,158 @@
+---
+/**
+ * Browse the rounds: season buttons, round buttons of the chosen
+ * season and previous / next round (across seasons).
+ * The newest round lives at /results, every other at /results/<year>/<round>.
+ */
+import { loadResults } from "../../lib/players";
+
+interface Props {
+  season: string;
+  round: string;
+}
+
+const { season, round } = Astro.props;
+
+const all = loadResults();
+const seasons = Object.keys(all).sort();
+
+const roundsOf = (s: string) =>
+  Object.keys(all[s]).map(Number).sort((a, b) => a - b);
+
+// all rounds in play order
+const order = seasons.flatMap((s) =>
+  roundsOf(s).map((r) => ({ season: s, round: String(r) }))
+);
+const newest = order[order.length - 1];
+
+const href = (s: string, r: string) =>
+  s === newest.season && r === newest.round
+    ? "/results"
+    : `/results/${s}/${r}`;
+
+const index = order.findIndex((o) => o.season === season && o.round === round);
+const previous = order[index - 1];
+const next = order[index + 1];
+
+// the first round of a season when switching seasons
+const firstOf = (s: string) => String(roundsOf(s)[0]);
+---
+
+<div class="picker">
+  <div class="row">
+    <div class="pills" aria-label="Season">
+      {
+        [...seasons].reverse().map((s) => (
+          <a
+            href={href(s, s === season ? round : firstOf(s))}
+            class:list={["pill", s === season && "active"]}
+            aria-current={s === season ? "page" : undefined}
+          >
+            {s}
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="arrows">
+      {
+        previous ? (
+          <a class="arrow" href={href(previous.season, previous.round)}>
+            ← Round {previous.round}
+            {previous.season !== season && ` · ${previous.season}`}
+          </a>
+        ) : (
+          <span class="arrow disabled">← Previous</span>
+        )
+      }
+
+      {
+        next ? (
+          <a class="arrow" href={href(next.season, next.round)}>
+            Round {next.round}
+            {next.season !== season && ` · ${next.season}`} →
+          </a>
+        ) : (
+          <span class="arrow disabled">Next →</span>
+        )
+      }
+    </div>
+  </div>
+
+  <div class="pills rounds" aria-label="Round">
+    {
+      roundsOf(season).map((r) => (
+        <a
+          href={href(season, String(r))}
+          class:list={["pill", "small", String(r) === round && "active"]}
+          aria-current={String(r) === round ? "page" : undefined}
+        >
+          {r}
+        </a>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .picker {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .pills,
+  .arrows {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pill,
+  .arrow {
+    padding: 8px 16px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .pill.small {
+    min-width: 38px;
+    padding: 7px 0;
+    text-align: center;
+  }
+
+  .pill:hover,
+  .arrow:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  .pill.active {
+    background: var(--dark);
+    border-color: var(--dark);
+    color: white;
+  }
+
+  .arrow.disabled {
+    opacity: 0.4;
+  }
+</style>

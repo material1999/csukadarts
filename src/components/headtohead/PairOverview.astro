@@ -1,0 +1,66 @@
+---
+import StatGrid from "../StatGrid.astro";
+import StatCard from "../StatCard.astro";
+import { getPlayerName } from "../../lib/players";
+import { formatPercent } from "../../lib/format";
+
+interface Props {
+  pair: any;
+}
+
+const { pair } = Astro.props;
+
+const name = getPlayerName;
+const last = pair.meetings[pair.meetings.length - 1];
+const first = pair.meetings[0];
+
+const result = (m: any) =>
+  m.winner === null ? "draw" : `${name(m.winner)} won`;
+
+const record = (r: any) => `${r.wins}–${r.losses}`;
+
+const streak = pair.currentStreak;
+---
+
+<StatGrid>
+  <StatCard
+    label="Legs"
+    value={`${pair.legsWon}–${pair.legsLost}`}
+    detail={`${formatPercent((pair.legsWon / (pair.legsWon + pair.legsLost)) * 100)} won by ${name(pair.me)}`}
+  />
+  <StatCard
+    label={`${name(pair.me)} win rate`}
+    value={formatPercent(pair.matches ? (pair.wins / pair.matches) * 100 : null)}
+    detail={`${pair.wins} of ${pair.matches} meetings`}
+  />
+  <StatCard
+    label={`${name(pair.opponent)} win rate`}
+    value={formatPercent(pair.matches ? (pair.losses / pair.matches) * 100 : null)}
+    detail={`${pair.losses} of ${pair.matches} meetings`}
+  />
+  <StatCard
+    label="Current streak"
+    value={streak ? `W${streak.length}` : "—"}
+    detail={streak ? `${name(streak.player_id)} won the last ${streak.length}` : undefined}
+  />
+  <StatCard
+    label={`${name(pair.me)}'s best streak`}
+    value={`W${pair.longestStreak.me}`}
+    detail="longest winning run in this pairing"
+  />
+  <StatCard
+    label={`${name(pair.opponent)}'s best streak`}
+    value={`W${pair.longestStreak.opponent}`}
+    detail="longest winning run in this pairing"
+  />
+  <StatCard
+    label="First meeting"
+    value={first.date}
+    detail={`${first.season} · Round ${first.round} · ${result(first)}`}
+  />
+  <StatCard
+    label="Last meeting"
+    value={last.date}
+    detail={`${last.season} · Round ${last.round} · ${result(last)}`}
+  />
+</StatGrid>

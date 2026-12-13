@@ -70,7 +70,7 @@ const links = [
 
     <PageSection id="opponents" spaced eyebrow="OPPONENTS" title="Head to Head & Rivals" />
     <RivalsRecords stats={stats} />
-    <div class="block"><HeadToHead stats={stats} /></div>
+    <div class="block"><HeadToHead stats={stats} playerId={player.player_id} /></div>
 
     <PageSection id="matches" spaced eyebrow="MATCHES" title="Match History" />
     <PhaseRecord stats={stats} />

@@ -1,0 +1,15 @@
+---
+// Older seasons (the newest one is /standings)
+import StandingsView from "../../components/standings/StandingsView.astro";
+import { loadStandings } from "../../lib/players";
+
+export function getStaticPaths() {
+  const seasons = Object.keys(loadStandings()).sort();
+
+  return seasons.slice(0, -1).map((season) => ({ params: { season } }));
+}
+
+const { season } = Astro.params;
+---
+
+<StandingsView year={season as string} />

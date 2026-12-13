@@ -1037,7 +1037,11 @@
         "leg_difference": 95,
         "points": 80,
         "bonus_points": 2,
-        "total_points": 82
+        "total_points": 82,
+        "rounds_played": 11,
+        "move": 0,
+        "win_rate": 76.29,
+        "leg_win_rate": 67.03
       },
       {
         "#": 2,
@@ -1054,7 +1058,11 @@
         "leg_difference": 32,
         "points": 61,
         "bonus_points": 2,
-        "total_points": 63
+        "total_points": 63,
+        "rounds_played": 11,
+        "move": 0,
+        "win_rate": 61.29,
+        "leg_win_rate": 56.15
       },
       {
         "#": 3,
@@ -1071,7 +1079,11 @@
         "leg_difference": 39,
         "points": 52,
         "bonus_points": 2,
-        "total_points": 54
+        "total_points": 54,
+        "rounds_played": 11,
+        "move": 0,
+        "win_rate": 60.87,
+        "leg_win_rate": 57.89
       },
       {
         "#": 4,
@@ -1088,7 +1100,11 @@
         "leg_difference": -16,
         "points": 37,
         "bonus_points": 2,
-        "total_points": 39
+        "total_points": 39,
+        "rounds_played": 11,
+        "move": 0,
+        "win_rate": 45.98,
+        "leg_win_rate": 46.58
       },
       {
         "#": 5,
@@ -1105,7 +1121,11 @@
         "leg_difference": 5,
         "points": 34,
         "bonus_points": 0,
-        "total_points": 34
+        "total_points": 34,
+        "rounds_played": 11,
+        "move": 0,
+        "win_rate": 51.14,
+        "leg_win_rate": 51.05
       },
       {
         "#": 6,
@@ -1122,7 +1142,11 @@
         "leg_difference": -10,
         "points": 19,
         "bonus_points": 5,
-        "total_points": 24
+        "total_points": 24,
+        "rounds_played": 11,
+        "move": 0,
+        "win_rate": 45.12,
+        "leg_win_rate": 47.62
       },
       {
         "#": 7,
@@ -1139,7 +1163,11 @@
         "leg_difference": -36,
         "points": 8,
         "bonus_points": 0,
-        "total_points": 8
+        "total_points": 8,
+        "rounds_played": 9,
+        "move": 0,
+        "win_rate": 35.38,
+        "leg_win_rate": 38.75
       },
       {
         "#": 8,
@@ -1156,7 +1184,11 @@
         "leg_difference": -41,
         "points": 6,
         "bonus_points": 0,
-        "total_points": 6
+        "total_points": 6,
+        "rounds_played": 7,
+        "move": 0,
+        "win_rate": 30.19,
+        "leg_win_rate": 34.35
       },
       {
         "#": 9,
@@ -1173,7 +1205,11 @@
         "leg_difference": -9,
         "points": 0,
         "bonus_points": 0,
-        "total_points": 0
+        "total_points": 0,
+        "rounds_played": 1,
+        "move": 0,
+        "win_rate": 14.29,
+        "leg_win_rate": 23.53
       },
       {
         "#": 10,
@@ -1190,7 +1226,11 @@
         "leg_difference": -25,
         "points": 0,
         "bonus_points": 0,
-        "total_points": 0
+        "total_points": 0,
+        "rounds_played": 3,
+        "move": 1,
+        "win_rate": 17.39,
+        "leg_win_rate": 28.07
       },
       {
         "#": 11,
@@ -1207,9 +1247,720 @@
         "leg_difference": -34,
         "points": 0,
         "bonus_points": 0,
-        "total_points": 0
+        "total_points": 0,
+        "rounds_played": 3,
+        "move": -1,
+        "win_rate": 12.0,
+        "leg_win_rate": 19.64
       }
-    ]
+    ],
+    "rounds": [
+      {
+        "round": 1,
+        "date": "2024-01-21",
+        "players": 8,
+        "matches_played": 32,
+        "winner": "dani_gyulai_nagy",
+        "second": "berci_pusztai",
+        "third": "laci_ferenczi",
+        "180s": 0,
+        "180s_by": {},
+        "highest_checkout": 76,
+        "highest_checkout_by": [
+          "dani_gyulai_nagy"
+        ]
+      },
+      {
+        "round": 2,
+        "date": "2024-02-03",
+        "players": 9,
+        "matches_played": 40,
+        "winner": "berci_pusztai",
+        "second": "mate_vass",
+        "third": "balint_bakos",
+        "180s": 0,
+        "180s_by": {},
+        "highest_checkout": 80,
+        "highest_checkout_by": [
+          "berci_pusztai"
+        ]
+      },
+      {
+        "round": 3,
+        "date": "2024-03-24",
+        "players": 7,
+        "matches_played": 24,
+        "winner": "berci_pusztai",
+        "second": "laci_ferenczi",
+        "third": "mate_vass",
+        "180s": 0,
+        "180s_by": {},
+        "highest_checkout": 97,
+        "highest_checkout_by": [
+          "akos_szvetnik"
+        ]
+      },
+      {
+        "round": 4,
+        "date": "2024-05-12",
+        "players": 8,
+        "matches_played": 31,
+        "winner": "mate_vass",
+        "second": "berci_pusztai",
+        "third": "laci_ferenczi",
+        "180s": 1,
+        "180s_by": {
+          "balint_bakos": 1
+        },
+        "highest_checkout": 74,
+        "highest_checkout_by": [
+          "balint_bakos"
+        ]
+      },
+      {
+        "round": 5,
+        "date": "2024-06-01",
+        "players": 8,
+        "matches_played": 31,
+        "winner": "dani_gyulai_nagy",
+        "second": "berci_pusztai",
+        "third": "mate_vass",
+        "180s": 0,
+        "180s_by": {},
+        "highest_checkout": 69,
+        "highest_checkout_by": [
+          "berci_pusztai"
+        ]
+      },
+      {
+        "round": 6,
+        "date": "2024-06-30",
+        "players": 8,
+        "matches_played": 32,
+        "winner": "berci_pusztai",
+        "second": "dani_gyulai_nagy",
+        "third": "mate_vass",
+        "180s": 0,
+        "180s_by": {},
+        "highest_checkout": 101,
+        "highest_checkout_by": [
+          "balint_bakos"
+        ]
+      },
+      {
+        "round": 7,
+        "date": "2024-08-20",
+        "players": 7,
+        "matches_played": 24,
+        "winner": "akos_szvetnik",
+        "second": "dani_gyulai_nagy",
+        "third": "berci_pusztai",
+        "180s": 0,
+        "180s_by": {},
+        "highest_checkout": 93,
+        "highest_checkout_by": [
+          "mate_vass"
+        ]
+      },
+      {
+        "round": 8,
+        "date": "2024-09-21",
+        "players": 7,
+        "matches_played": 24,
+        "winner": "mate_vass",
+        "second": "akos_szvetnik",
+        "third": "berci_pusztai",
+        "180s": 0,
+        "180s_by": {},
+        "highest_checkout": 71,
+        "highest_checkout_by": [
+          "akos_szvetnik"
+        ]
+      },
+      {
+        "round": 9,
+        "date": "2024-10-23",
+        "players": 8,
+        "matches_played": 31,
+        "winner": "dani_gyulai_nagy",
+        "second": "mate_vass",
+        "third": "balint_bakos",
+        "180s": 0,
+        "180s_by": {},
+        "highest_checkout": 105,
+        "highest_checkout_by": [
+          "mate_vass"
+        ]
+      },
+      {
+        "round": 10,
+        "date": "2024-11-10",
+        "players": 10,
+        "matches_played": 48,
+        "winner": "berci_pusztai",
+        "second": "laci_ferenczi",
+        "third": "dani_pusztai",
+        "180s": 0,
+        "180s_by": {},
+        "highest_checkout": 116,
+        "highest_checkout_by": [
+          "balint_bakos"
+        ]
+      },
+      {
+        "round": 11,
+        "date": "2024-12-01",
+        "players": 9,
+        "matches_played": 39,
+        "winner": "berci_pusztai",
+        "second": "laci_ferenczi",
+        "third": "akos_szvetnik",
+        "180s": 0,
+        "180s_by": {},
+        "highest_checkout": 90,
+        "highest_checkout_by": [
+          "dani_gyulai_nagy"
+        ]
+      }
+    ],
+    "highlights": {
+      "leader": {
+        "player_id": "berci_pusztai",
+        "total_points": 82,
+        "gap_to_second": 19
+      },
+      "rounds_won": {
+        "count": 5,
+        "player_ids": [
+          "berci_pusztai"
+        ]
+      },
+      "different_winners": 4,
+      "lead_changes": 1,
+      "longest_at_top": {
+        "count": 10,
+        "player_ids": [
+          "berci_pusztai"
+        ]
+      },
+      "best_round": {
+        "player_id": "dani_gyulai_nagy",
+        "round": 1,
+        "points": 11
+      },
+      "biggest_climb": {
+        "player_id": "balint_bakos",
+        "round": 2,
+        "places": 2,
+        "position": 4
+      },
+      "average_players": 8.1,
+      "matches_per_round": 32.4,
+      "most_matches_won": {
+        "count": 74,
+        "player_ids": [
+          "berci_pusztai"
+        ]
+      },
+      "most_finals": {
+        "count": 8,
+        "player_ids": [
+          "berci_pusztai"
+        ]
+      },
+      "most_180s": {
+        "count": 1,
+        "player_ids": [
+          "balint_bakos"
+        ]
+      },
+      "best_leg_difference": {
+        "count": 95,
+        "player_ids": [
+          "berci_pusztai"
+        ]
+      }
+    },
+    "race": {
+      "1": {
+        "dani_gyulai_nagy": {
+          "position": 1,
+          "total_points": 11
+        },
+        "berci_pusztai": {
+          "position": 2,
+          "total_points": 6
+        },
+        "laci_ferenczi": {
+          "position": 3,
+          "total_points": 4
+        },
+        "mate_vass": {
+          "position": 4,
+          "total_points": 4
+        },
+        "akos_szvetnik": {
+          "position": 5,
+          "total_points": 2
+        },
+        "balint_bakos": {
+          "position": 6,
+          "total_points": 1
+        },
+        "armin_szucs": {
+          "position": 7,
+          "total_points": 0
+        },
+        "dani_pusztai": {
+          "position": 8,
+          "total_points": 0
+        }
+      },
+      "2": {
+        "berci_pusztai": {
+          "position": 1,
+          "total_points": 17
+        },
+        "dani_gyulai_nagy": {
+          "position": 2,
+          "total_points": 15
+        },
+        "mate_vass": {
+          "position": 3,
+          "total_points": 10
+        },
+        "balint_bakos": {
+          "position": 4,
+          "total_points": 5
+        },
+        "laci_ferenczi": {
+          "position": 5,
+          "total_points": 4
+        },
+        "akos_szvetnik": {
+          "position": 6,
+          "total_points": 4
+        },
+        "tomi_csank": {
+          "position": 7,
+          "total_points": 1
+        },
+        "armin_szucs": {
+          "position": 8,
+          "total_points": 0
+        },
+        "mark_sipos": {
+          "position": 9,
+          "total_points": 0
+        },
+        "dani_pusztai": {
+          "position": 10,
+          "total_points": 0
+        }
+      },
+      "3": {
+        "berci_pusztai": {
+          "position": 1,
+          "total_points": 27
+        },
+        "dani_gyulai_nagy": {
+          "position": 2,
+          "total_points": 17
+        },
+        "mate_vass": {
+          "position": 3,
+          "total_points": 14
+        },
+        "laci_ferenczi": {
+          "position": 4,
+          "total_points": 10
+        },
+        "akos_szvetnik": {
+          "position": 5,
+          "total_points": 9
+        },
+        "balint_bakos": {
+          "position": 6,
+          "total_points": 6
+        },
+        "tomi_csank": {
+          "position": 7,
+          "total_points": 1
+        },
+        "armin_szucs": {
+          "position": 8,
+          "total_points": 0
+        },
+        "mark_sipos": {
+          "position": 9,
+          "total_points": 0
+        },
+        "dani_pusztai": {
+          "position": 10,
+          "total_points": 0
+        }
+      },
+      "4": {
+        "berci_pusztai": {
+          "position": 1,
+          "total_points": 33
+        },
+        "mate_vass": {
+          "position": 2,
+          "total_points": 24
+        },
+        "dani_gyulai_nagy": {
+          "position": 3,
+          "total_points": 21
+        },
+        "laci_ferenczi": {
+          "position": 4,
+          "total_points": 14
+        },
+        "akos_szvetnik": {
+          "position": 5,
+          "total_points": 9
+        },
+        "balint_bakos": {
+          "position": 6,
+          "total_points": 9
+        },
+        "tomi_csank": {
+          "position": 7,
+          "total_points": 2
+        },
+        "dani_pusztai": {
+          "position": 8,
+          "total_points": 2
+        },
+        "armin_szucs": {
+          "position": 9,
+          "total_points": 0
+        },
+        "mark_sipos": {
+          "position": 10,
+          "total_points": 0
+        }
+      },
+      "5": {
+        "berci_pusztai": {
+          "position": 1,
+          "total_points": 40
+        },
+        "dani_gyulai_nagy": {
+          "position": 2,
+          "total_points": 31
+        },
+        "mate_vass": {
+          "position": 3,
+          "total_points": 28
+        },
+        "laci_ferenczi": {
+          "position": 4,
+          "total_points": 14
+        },
+        "balint_bakos": {
+          "position": 5,
+          "total_points": 13
+        },
+        "akos_szvetnik": {
+          "position": 6,
+          "total_points": 10
+        },
+        "tomi_csank": {
+          "position": 7,
+          "total_points": 4
+        },
+        "dani_pusztai": {
+          "position": 8,
+          "total_points": 2
+        },
+        "mark_sipos": {
+          "position": 9,
+          "total_points": 0
+        },
+        "armin_szucs": {
+          "position": 10,
+          "total_points": 0
+        }
+      },
+      "6": {
+        "berci_pusztai": {
+          "position": 1,
+          "total_points": 50
+        },
+        "dani_gyulai_nagy": {
+          "position": 2,
+          "total_points": 37
+        },
+        "mate_vass": {
+          "position": 3,
+          "total_points": 32
+        },
+        "laci_ferenczi": {
+          "position": 4,
+          "total_points": 16
+        },
+        "balint_bakos": {
+          "position": 5,
+          "total_points": 15
+        },
+        "akos_szvetnik": {
+          "position": 6,
+          "total_points": 14
+        },
+        "tomi_csank": {
+          "position": 7,
+          "total_points": 4
+        },
+        "dani_pusztai": {
+          "position": 8,
+          "total_points": 2
+        },
+        "zsombor_gulacsi": {
+          "position": 9,
+          "total_points": 0
+        },
+        "mark_sipos": {
+          "position": 10,
+          "total_points": 0
+        },
+        "armin_szucs": {
+          "position": 11,
+          "total_points": 0
+        }
+      },
+      "7": {
+        "berci_pusztai": {
+          "position": 1,
+          "total_points": 54
+        },
+        "dani_gyulai_nagy": {
+          "position": 2,
+          "total_points": 43
+        },
+        "mate_vass": {
+          "position": 3,
+          "total_points": 33
+        },
+        "akos_szvetnik": {
+          "position": 4,
+          "total_points": 24
+        },
+        "laci_ferenczi": {
+          "position": 5,
+          "total_points": 20
+        },
+        "balint_bakos": {
+          "position": 6,
+          "total_points": 17
+        },
+        "tomi_csank": {
+          "position": 7,
+          "total_points": 5
+        },
+        "dani_pusztai": {
+          "position": 8,
+          "total_points": 2
+        },
+        "zsombor_gulacsi": {
+          "position": 9,
+          "total_points": 0
+        },
+        "mark_sipos": {
+          "position": 10,
+          "total_points": 0
+        },
+        "armin_szucs": {
+          "position": 11,
+          "total_points": 0
+        }
+      },
+      "8": {
+        "berci_pusztai": {
+          "position": 1,
+          "total_points": 58
+        },
+        "dani_gyulai_nagy": {
+          "position": 2,
+          "total_points": 47
+        },
+        "mate_vass": {
+          "position": 3,
+          "total_points": 43
+        },
+        "akos_szvetnik": {
+          "position": 4,
+          "total_points": 31
+        },
+        "laci_ferenczi": {
+          "position": 5,
+          "total_points": 20
+        },
+        "balint_bakos": {
+          "position": 6,
+          "total_points": 18
+        },
+        "tomi_csank": {
+          "position": 7,
+          "total_points": 7
+        },
+        "dani_pusztai": {
+          "position": 8,
+          "total_points": 2
+        },
+        "zsombor_gulacsi": {
+          "position": 9,
+          "total_points": 0
+        },
+        "mark_sipos": {
+          "position": 10,
+          "total_points": 0
+        },
+        "armin_szucs": {
+          "position": 11,
+          "total_points": 0
+        }
+      },
+      "9": {
+        "berci_pusztai": {
+          "position": 1,
+          "total_points": 62
+        },
+        "dani_gyulai_nagy": {
+          "position": 2,
+          "total_points": 57
+        },
+        "mate_vass": {
+          "position": 3,
+          "total_points": 50
+        },
+        "akos_szvetnik": {
+          "position": 4,
+          "total_points": 31
+        },
+        "laci_ferenczi": {
+          "position": 5,
+          "total_points": 22
+        },
+        "balint_bakos": {
+          "position": 6,
+          "total_points": 22
+        },
+        "tomi_csank": {
+          "position": 7,
+          "total_points": 8
+        },
+        "dani_pusztai": {
+          "position": 8,
+          "total_points": 2
+        },
+        "zsombor_gulacsi": {
+          "position": 9,
+          "total_points": 0
+        },
+        "mark_sipos": {
+          "position": 10,
+          "total_points": 0
+        },
+        "armin_szucs": {
+          "position": 11,
+          "total_points": 0
+        }
+      },
+      "10": {
+        "berci_pusztai": {
+          "position": 1,
+          "total_points": 72
+        },
+        "dani_gyulai_nagy": {
+          "position": 2,
+          "total_points": 58
+        },
+        "mate_vass": {
+          "position": 3,
+          "total_points": 52
+        },
+        "akos_szvetnik": {
+          "position": 4,
+          "total_points": 35
+        },
+        "laci_ferenczi": {
+          "position": 5,
+          "total_points": 28
+        },
+        "balint_bakos": {
+          "position": 6,
+          "total_points": 23
+        },
+        "tomi_csank": {
+          "position": 7,
+          "total_points": 8
+        },
+        "dani_pusztai": {
+          "position": 8,
+          "total_points": 6
+        },
+        "zsombor_gulacsi": {
+          "position": 9,
+          "total_points": 0
+        },
+        "mark_sipos": {
+          "position": 10,
+          "total_points": 0
+        },
+        "armin_szucs": {
+          "position": 11,
+          "total_points": 0
+        }
+      },
+      "11": {
+        "berci_pusztai": {
+          "position": 1,
+          "total_points": 82
+        },
+        "dani_gyulai_nagy": {
+          "position": 2,
+          "total_points": 63
+        },
+        "mate_vass": {
+          "position": 3,
+          "total_points": 54
+        },
+        "akos_szvetnik": {
+          "position": 4,
+          "total_points": 39
+        },
+        "laci_ferenczi": {
+          "position": 5,
+          "total_points": 34
+        },
+        "balint_bakos": {
+          "position": 6,
+          "total_points": 24
+        },
+        "tomi_csank": {
+          "position": 7,
+          "total_points": 8
+        },
+        "dani_pusztai": {
+          "position": 8,
+          "total_points": 6
+        },
+        "zsombor_gulacsi": {
+          "position": 9,
+          "total_points": 0
+        },
+        "armin_szucs": {
+          "position": 10,
+          "total_points": 0
+        },
+        "mark_sipos": {
+          "position": 11,
+          "total_points": 0
+        }
+      }
+    }
   },
   "2025": {
     "info": {
@@ -2429,7 +3180,11 @@
         "leg_difference": 112,
         "points": 82,
         "bonus_points": 7,
-        "total_points": 89
+        "total_points": 89,
+        "rounds_played": 10,
+        "move": 0,
+        "win_rate": 79.46,
+        "leg_win_rate": 67.95
       },
       {
         "#": 2,
@@ -2446,7 +3201,11 @@
         "leg_difference": 63,
         "points": 52,
         "bonus_points": 1,
-        "total_points": 53
+        "total_points": 53,
+        "rounds_played": 10,
+        "move": 0,
+        "win_rate": 65.45,
+        "leg_win_rate": 60.26
       },
       {
         "#": 3,
@@ -2463,7 +3222,11 @@
         "leg_difference": 55,
         "points": 44,
         "bonus_points": 2,
-        "total_points": 46
+        "total_points": 46,
+        "rounds_played": 10,
+        "move": 0,
+        "win_rate": 65.09,
+        "leg_win_rate": 59.39
       },
       {
         "#": 4,
@@ -2480,7 +3243,11 @@
         "leg_difference": 7,
         "points": 25,
         "bonus_points": 2,
-        "total_points": 27
+        "total_points": 27,
+        "rounds_played": 10,
+        "move": 0,
+        "win_rate": 52.0,
+        "leg_win_rate": 51.39
       },
       {
         "#": 5,
@@ -2497,7 +3264,11 @@
         "leg_difference": -2,
         "points": 17,
         "bonus_points": 3,
-        "total_points": 20
+        "total_points": 20,
+        "rounds_played": 10,
+        "move": 0,
+        "win_rate": 48.98,
+        "leg_win_rate": 49.59
       },
       {
         "#": 6,
@@ -2514,7 +3285,11 @@
         "leg_difference": -18,
         "points": 15,
         "bonus_points": 0,
-        "total_points": 15
+        "total_points": 15,
+        "rounds_played": 10,
+        "move": 1,
+        "win_rate": 44.9,
+        "leg_win_rate": 46.43
       },
       {
         "#": 7,
@@ -2531,7 +3306,11 @@
         "leg_difference": -6,
         "points": 14,
         "bonus_points": 0,
-        "total_points": 14
+        "total_points": 14,
+        "rounds_played": 10,
+        "move": -1,
+        "win_rate": 48.98,
+        "leg_win_rate": 48.77
       },
       {
         "#": 8,
@@ -2548,7 +3327,11 @@
         "leg_difference": 9,
         "points": 10,
         "bonus_points": 0,
-        "total_points": 10
+        "total_points": 10,
+        "rounds_played": 2,
+        "move": 0,
+        "win_rate": 63.64,
+        "leg_win_rate": 57.14
       },
       {
         "#": 9,
@@ -2565,7 +3348,11 @@
         "leg_difference": -26,
         "points": 8,
         "bonus_points": 1,
-        "total_points": 9
+        "total_points": 9,
+        "rounds_played": 9,
+        "move": 0,
+        "win_rate": 42.53,
+        "leg_win_rate": 43.75
       },
       {
         "#": 10,
@@ -2582,7 +3369,11 @@
         "leg_difference": -19,
         "points": 3,
         "bonus_points": 0,
-        "total_points": 3
+        "total_points": 3,
+        "rounds_played": 4,
+        "move": 0,
+        "win_rate": 32.43,
+        "leg_win_rate": 39.78
       },
       {
         "#": 11,
@@ -2599,7 +3390,11 @@
         "leg_difference": -47,
         "points": 0,
         "bonus_points": 2,
-        "total_points": 2
+        "total_points": 2,
+        "rounds_played": 7,
+        "move": 0,
+        "win_rate": 30.99,
+        "leg_win_rate": 36.26
       },
       {
         "#": 12,
@@ -2616,7 +3411,11 @@
         "leg_difference": -31,
         "points": 0,
         "bonus_points": 1,
-        "total_points": 1
+        "total_points": 1,
+        "rounds_played": 3,
+        "move": 0,
+        "win_rate": 21.88,
+        "leg_win_rate": 29.87
       },
       {
         "#": 13,
@@ -2633,7 +3432,11 @@
         "leg_difference": -33,
         "points": 0,
         "bonus_points": 1,
-        "total_points": 1
+        "total_points": 1,
+        "rounds_played": 4,
+        "move": 0,
+        "win_rate": 22.5,
+        "leg_win_rate": 33.98
       },
       {
         "#": 14,
@@ -2650,9 +3453,779 @@
         "leg_difference": -64,
         "points": 0,
         "bonus_points": 0,
-        "total_points": 0
+        "total_points": 0,
+        "rounds_played": 6,
+        "move": 0,
+        "win_rate": 21.31,
+        "leg_win_rate": 27.14
       }
-    ]
+    ],
+    "rounds": [
+      {
+        "round": 1,
+        "date": "2025-01-26",
+        "players": 12,
+        "matches_played": 69,
+        "winner": "berci_pusztai",
+        "second": "mate_vass",
+        "third": "akos_szvetnik",
+        "180s": 1,
+        "180s_by": {
+          "balint_bakos": 1
+        },
+        "highest_checkout": 87,
+        "highest_checkout_by": [
+          "geri_vass"
+        ]
+      },
+      {
+        "round": 2,
+        "date": "2025-02-09",
+        "players": 11,
+        "matches_played": 58,
+        "winner": "laci_ferenczi",
+        "second": "berci_pusztai",
+        "third": "mate_vass",
+        "180s": 0,
+        "180s_by": {},
+        "highest_checkout": 96,
+        "highest_checkout_by": [
+          "balazs_papai"
+        ]
+      },
+      {
+        "round": 3,
+        "date": "2025-03-08",
+        "players": 9,
+        "matches_played": 39,
+        "winner": "laci_ferenczi",
+        "second": "berci_pusztai",
+        "third": "balint_bakos",
+        "180s": 1,
+        "180s_by": {
+          "laci_ferenczi": 1
+        },
+        "highest_checkout": 114,
+        "highest_checkout_by": [
+          "tomi_csank"
+        ]
+      },
+      {
+        "round": 4,
+        "date": "2025-04-18",
+        "players": 11,
+        "matches_played": 58,
+        "winner": "laci_ferenczi",
+        "second": "berci_pusztai",
+        "third": "mate_vass",
+        "180s": 0,
+        "180s_by": {},
+        "highest_checkout": 111,
+        "highest_checkout_by": [
+          "berci_pusztai"
+        ]
+      },
+      {
+        "round": 5,
+        "date": "2025-05-01",
+        "players": 10,
+        "matches_played": 48,
+        "winner": "laci_ferenczi",
+        "second": "berci_pusztai",
+        "third": "akos_szvetnik",
+        "180s": 0,
+        "180s_by": {},
+        "highest_checkout": 109,
+        "highest_checkout_by": [
+          "balint_bakos"
+        ]
+      },
+      {
+        "round": 6,
+        "date": "2025-08-03",
+        "players": 12,
+        "matches_played": 69,
+        "winner": "mate_vass",
+        "second": "dani_boldizsar",
+        "third": "laci_ferenczi",
+        "180s": 1,
+        "180s_by": {
+          "laci_ferenczi": 1
+        },
+        "highest_checkout": 100,
+        "highest_checkout_by": [
+          "mate_vass"
+        ]
+      },
+      {
+        "round": 7,
+        "date": "2025-08-30",
+        "players": 9,
+        "matches_played": 39,
+        "winner": "balint_bakos",
+        "second": "tomi_csank",
+        "third": "dani_boldizsar",
+        "180s": 0,
+        "180s_by": {},
+        "highest_checkout": 125,
+        "highest_checkout_by": [
+          "tomi_csank"
+        ]
+      },
+      {
+        "round": 8,
+        "date": "2025-10-05",
+        "players": 12,
+        "matches_played": 69,
+        "winner": "laci_ferenczi",
+        "second": "berci_pusztai",
+        "third": "mate_vass",
+        "180s": 1,
+        "180s_by": {
+          "armin_szucs": 1
+        },
+        "highest_checkout": 109,
+        "highest_checkout_by": [
+          "dani_pusztai"
+        ]
+      },
+      {
+        "round": 9,
+        "date": "2025-12-05",
+        "players": 9,
+        "matches_played": 39,
+        "winner": "laci_ferenczi",
+        "second": "dani_gyulai_nagy",
+        "third": "mate_vass",
+        "180s": 0,
+        "180s_by": {},
+        "highest_checkout": 143,
+        "highest_checkout_by": [
+          "mate_vass"
+        ]
+      },
+      {
+        "round": 10,
+        "date": "2025-12-29",
+        "players": 10,
+        "matches_played": 48,
+        "winner": "laci_ferenczi",
+        "second": "mate_vass",
+        "third": "tomi_csank",
+        "180s": 1,
+        "180s_by": {
+          "laci_ferenczi": 1
+        },
+        "highest_checkout": 82,
+        "highest_checkout_by": [
+          "laci_ferenczi"
+        ]
+      }
+    ],
+    "highlights": {
+      "leader": {
+        "player_id": "laci_ferenczi",
+        "total_points": 89,
+        "gap_to_second": 36
+      },
+      "rounds_won": {
+        "count": 7,
+        "player_ids": [
+          "laci_ferenczi"
+        ]
+      },
+      "different_winners": 4,
+      "lead_changes": 1,
+      "longest_at_top": {
+        "count": 8,
+        "player_ids": [
+          "laci_ferenczi"
+        ]
+      },
+      "best_round": {
+        "player_id": "laci_ferenczi",
+        "round": 10,
+        "points": 13
+      },
+      "biggest_climb": {
+        "player_id": "tomi_csank",
+        "round": 2,
+        "places": 5,
+        "position": 7
+      },
+      "average_players": 10.5,
+      "matches_per_round": 53.6,
+      "most_matches_won": {
+        "count": 89,
+        "player_ids": [
+          "laci_ferenczi"
+        ]
+      },
+      "most_finals": {
+        "count": 7,
+        "player_ids": [
+          "laci_ferenczi"
+        ]
+      },
+      "most_180s": {
+        "count": 3,
+        "player_ids": [
+          "laci_ferenczi"
+        ]
+      },
+      "best_leg_difference": {
+        "count": 112,
+        "player_ids": [
+          "laci_ferenczi"
+        ]
+      }
+    },
+    "race": {
+      "1": {
+        "berci_pusztai": {
+          "position": 1,
+          "total_points": 10
+        },
+        "mate_vass": {
+          "position": 2,
+          "total_points": 6
+        },
+        "akos_szvetnik": {
+          "position": 3,
+          "total_points": 4
+        },
+        "laci_ferenczi": {
+          "position": 4,
+          "total_points": 4
+        },
+        "balint_bakos": {
+          "position": 5,
+          "total_points": 3
+        },
+        "dani_pusztai": {
+          "position": 6,
+          "total_points": 2
+        },
+        "geri_vass": {
+          "position": 7,
+          "total_points": 1
+        },
+        "armin_szucs": {
+          "position": 8,
+          "total_points": 0
+        },
+        "mark_sipos": {
+          "position": 9,
+          "total_points": 0
+        },
+        "dani_gyulai_nagy": {
+          "position": 10,
+          "total_points": 0
+        },
+        "balazs_papai": {
+          "position": 11,
+          "total_points": 0
+        },
+        "tomi_csank": {
+          "position": 12,
+          "total_points": 0
+        }
+      },
+      "2": {
+        "berci_pusztai": {
+          "position": 1,
+          "total_points": 16
+        },
+        "laci_ferenczi": {
+          "position": 2,
+          "total_points": 14
+        },
+        "mate_vass": {
+          "position": 3,
+          "total_points": 10
+        },
+        "akos_szvetnik": {
+          "position": 4,
+          "total_points": 8
+        },
+        "dani_pusztai": {
+          "position": 5,
+          "total_points": 3
+        },
+        "balint_bakos": {
+          "position": 6,
+          "total_points": 3
+        },
+        "tomi_csank": {
+          "position": 7,
+          "total_points": 2
+        },
+        "balazs_papai": {
+          "position": 8,
+          "total_points": 1
+        },
+        "geri_vass": {
+          "position": 9,
+          "total_points": 1
+        },
+        "dani_gyulai_nagy": {
+          "position": 10,
+          "total_points": 0
+        },
+        "armin_szucs": {
+          "position": 11,
+          "total_points": 0
+        },
+        "mark_sipos": {
+          "position": 12,
+          "total_points": 0
+        }
+      },
+      "3": {
+        "laci_ferenczi": {
+          "position": 1,
+          "total_points": 26
+        },
+        "berci_pusztai": {
+          "position": 2,
+          "total_points": 22
+        },
+        "mate_vass": {
+          "position": 3,
+          "total_points": 11
+        },
+        "akos_szvetnik": {
+          "position": 4,
+          "total_points": 10
+        },
+        "tomi_csank": {
+          "position": 5,
+          "total_points": 7
+        },
+        "balint_bakos": {
+          "position": 6,
+          "total_points": 7
+        },
+        "dani_pusztai": {
+          "position": 7,
+          "total_points": 3
+        },
+        "balazs_papai": {
+          "position": 8,
+          "total_points": 1
+        },
+        "geri_vass": {
+          "position": 9,
+          "total_points": 1
+        },
+        "armin_szucs": {
+          "position": 10,
+          "total_points": 0
+        },
+        "dani_gyulai_nagy": {
+          "position": 11,
+          "total_points": 0
+        },
+        "mark_sipos": {
+          "position": 12,
+          "total_points": 0
+        }
+      },
+      "4": {
+        "laci_ferenczi": {
+          "position": 1,
+          "total_points": 36
+        },
+        "berci_pusztai": {
+          "position": 2,
+          "total_points": 29
+        },
+        "mate_vass": {
+          "position": 3,
+          "total_points": 15
+        },
+        "tomi_csank": {
+          "position": 4,
+          "total_points": 11
+        },
+        "akos_szvetnik": {
+          "position": 5,
+          "total_points": 10
+        },
+        "balint_bakos": {
+          "position": 6,
+          "total_points": 8
+        },
+        "dani_pusztai": {
+          "position": 7,
+          "total_points": 5
+        },
+        "balazs_papai": {
+          "position": 8,
+          "total_points": 1
+        },
+        "geri_vass": {
+          "position": 9,
+          "total_points": 1
+        },
+        "armin_szucs": {
+          "position": 10,
+          "total_points": 0
+        },
+        "dani_gyulai_nagy": {
+          "position": 11,
+          "total_points": 0
+        },
+        "mark_sipos": {
+          "position": 12,
+          "total_points": 0
+        }
+      },
+      "5": {
+        "laci_ferenczi": {
+          "position": 1,
+          "total_points": 46
+        },
+        "berci_pusztai": {
+          "position": 2,
+          "total_points": 35
+        },
+        "mate_vass": {
+          "position": 3,
+          "total_points": 19
+        },
+        "akos_szvetnik": {
+          "position": 4,
+          "total_points": 14
+        },
+        "tomi_csank": {
+          "position": 5,
+          "total_points": 13
+        },
+        "balint_bakos": {
+          "position": 6,
+          "total_points": 9
+        },
+        "dani_pusztai": {
+          "position": 7,
+          "total_points": 6
+        },
+        "balazs_papai": {
+          "position": 8,
+          "total_points": 1
+        },
+        "geri_vass": {
+          "position": 9,
+          "total_points": 1
+        },
+        "feri_gyulai_nagy": {
+          "position": 10,
+          "total_points": 0
+        },
+        "armin_szucs": {
+          "position": 11,
+          "total_points": 0
+        },
+        "dani_gyulai_nagy": {
+          "position": 12,
+          "total_points": 0
+        },
+        "mark_sipos": {
+          "position": 13,
+          "total_points": 0
+        }
+      },
+      "6": {
+        "laci_ferenczi": {
+          "position": 1,
+          "total_points": 52
+        },
+        "berci_pusztai": {
+          "position": 2,
+          "total_points": 39
+        },
+        "mate_vass": {
+          "position": 3,
+          "total_points": 30
+        },
+        "akos_szvetnik": {
+          "position": 4,
+          "total_points": 14
+        },
+        "tomi_csank": {
+          "position": 5,
+          "total_points": 13
+        },
+        "balint_bakos": {
+          "position": 6,
+          "total_points": 9
+        },
+        "dani_boldizsar": {
+          "position": 7,
+          "total_points": 6
+        },
+        "dani_pusztai": {
+          "position": 8,
+          "total_points": 6
+        },
+        "feri_gyulai_nagy": {
+          "position": 9,
+          "total_points": 2
+        },
+        "dani_gyulai_nagy": {
+          "position": 10,
+          "total_points": 1
+        },
+        "balazs_papai": {
+          "position": 11,
+          "total_points": 1
+        },
+        "geri_vass": {
+          "position": 12,
+          "total_points": 1
+        },
+        "armin_szucs": {
+          "position": 13,
+          "total_points": 0
+        },
+        "mark_sipos": {
+          "position": 14,
+          "total_points": 0
+        }
+      },
+      "7": {
+        "laci_ferenczi": {
+          "position": 1,
+          "total_points": 56
+        },
+        "berci_pusztai": {
+          "position": 2,
+          "total_points": 39
+        },
+        "mate_vass": {
+          "position": 3,
+          "total_points": 31
+        },
+        "tomi_csank": {
+          "position": 4,
+          "total_points": 20
+        },
+        "balint_bakos": {
+          "position": 5,
+          "total_points": 19
+        },
+        "akos_szvetnik": {
+          "position": 6,
+          "total_points": 14
+        },
+        "dani_boldizsar": {
+          "position": 7,
+          "total_points": 10
+        },
+        "dani_pusztai": {
+          "position": 8,
+          "total_points": 6
+        },
+        "dani_gyulai_nagy": {
+          "position": 9,
+          "total_points": 3
+        },
+        "feri_gyulai_nagy": {
+          "position": 10,
+          "total_points": 2
+        },
+        "balazs_papai": {
+          "position": 11,
+          "total_points": 1
+        },
+        "geri_vass": {
+          "position": 12,
+          "total_points": 1
+        },
+        "armin_szucs": {
+          "position": 13,
+          "total_points": 0
+        },
+        "mark_sipos": {
+          "position": 14,
+          "total_points": 0
+        }
+      },
+      "8": {
+        "laci_ferenczi": {
+          "position": 1,
+          "total_points": 66
+        },
+        "berci_pusztai": {
+          "position": 2,
+          "total_points": 45
+        },
+        "mate_vass": {
+          "position": 3,
+          "total_points": 35
+        },
+        "tomi_csank": {
+          "position": 4,
+          "total_points": 21
+        },
+        "balint_bakos": {
+          "position": 5,
+          "total_points": 19
+        },
+        "akos_szvetnik": {
+          "position": 6,
+          "total_points": 14
+        },
+        "dani_boldizsar": {
+          "position": 7,
+          "total_points": 10
+        },
+        "dani_pusztai": {
+          "position": 8,
+          "total_points": 9
+        },
+        "dani_gyulai_nagy": {
+          "position": 9,
+          "total_points": 7
+        },
+        "feri_gyulai_nagy": {
+          "position": 10,
+          "total_points": 2
+        },
+        "armin_szucs": {
+          "position": 11,
+          "total_points": 2
+        },
+        "balazs_papai": {
+          "position": 12,
+          "total_points": 1
+        },
+        "geri_vass": {
+          "position": 13,
+          "total_points": 1
+        },
+        "mark_sipos": {
+          "position": 14,
+          "total_points": 0
+        }
+      },
+      "9": {
+        "laci_ferenczi": {
+          "position": 1,
+          "total_points": 76
+        },
+        "berci_pusztai": {
+          "position": 2,
+          "total_points": 49
+        },
+        "mate_vass": {
+          "position": 3,
+          "total_points": 40
+        },
+        "tomi_csank": {
+          "position": 4,
+          "total_points": 23
+        },
+        "balint_bakos": {
+          "position": 5,
+          "total_points": 20
+        },
+        "akos_szvetnik": {
+          "position": 6,
+          "total_points": 14
+        },
+        "dani_gyulai_nagy": {
+          "position": 7,
+          "total_points": 13
+        },
+        "dani_boldizsar": {
+          "position": 8,
+          "total_points": 10
+        },
+        "dani_pusztai": {
+          "position": 9,
+          "total_points": 9
+        },
+        "feri_gyulai_nagy": {
+          "position": 10,
+          "total_points": 2
+        },
+        "armin_szucs": {
+          "position": 11,
+          "total_points": 2
+        },
+        "geri_vass": {
+          "position": 12,
+          "total_points": 1
+        },
+        "balazs_papai": {
+          "position": 13,
+          "total_points": 1
+        },
+        "mark_sipos": {
+          "position": 14,
+          "total_points": 0
+        }
+      },
+      "10": {
+        "laci_ferenczi": {
+          "position": 1,
+          "total_points": 89
+        },
+        "berci_pusztai": {
+          "position": 2,
+          "total_points": 53
+        },
+        "mate_vass": {
+          "position": 3,
+          "total_points": 46
+        },
+        "tomi_csank": {
+          "position": 4,
+          "total_points": 27
+        },
+        "balint_bakos": {
+          "position": 5,
+          "total_points": 20
+        },
+        "dani_gyulai_nagy": {
+          "position": 6,
+          "total_points": 15
+        },
+        "akos_szvetnik": {
+          "position": 7,
+          "total_points": 14
+        },
+        "dani_boldizsar": {
+          "position": 8,
+          "total_points": 10
+        },
+        "dani_pusztai": {
+          "position": 9,
+          "total_points": 9
+        },
+        "feri_gyulai_nagy": {
+          "position": 10,
+          "total_points": 3
+        },
+        "armin_szucs": {
+          "position": 11,
+          "total_points": 2
+        },
+        "geri_vass": {
+          "position": 12,
+          "total_points": 1
+        },
+        "balazs_papai": {
+          "position": 13,
+          "total_points": 1
+        },
+        "mark_sipos": {
+          "position": 14,
+          "total_points": 0
+        }
+      }
+    }
   },
   "2026": {
     "info": {
@@ -3506,7 +5079,11 @@
         "leg_difference": 61,
         "points": 52,
         "bonus_points": 1,
-        "total_points": 53
+        "total_points": 53,
+        "rounds_played": 7,
+        "move": 0,
+        "win_rate": 73.68,
+        "leg_win_rate": 64.73
       },
       {
         "#": 2,
@@ -3523,7 +5100,11 @@
         "leg_difference": 66,
         "points": 40,
         "bonus_points": 7,
-        "total_points": 47
+        "total_points": 47,
+        "rounds_played": 7,
+        "move": 0,
+        "win_rate": 73.68,
+        "leg_win_rate": 66.18
       },
       {
         "#": 3,
@@ -3540,7 +5121,11 @@
         "leg_difference": 20,
         "points": 28,
         "bonus_points": 5,
-        "total_points": 33
+        "total_points": 33,
+        "rounds_played": 7,
+        "move": 0,
+        "win_rate": 59.15,
+        "leg_win_rate": 55.32
       },
       {
         "#": 4,
@@ -3557,7 +5142,11 @@
         "leg_difference": 28,
         "points": 22,
         "bonus_points": 0,
-        "total_points": 22
+        "total_points": 22,
+        "rounds_played": 4,
+        "move": 0,
+        "win_rate": 70.45,
+        "leg_win_rate": 61.67
       },
       {
         "#": 5,
@@ -3574,7 +5163,11 @@
         "leg_difference": 10,
         "points": 15,
         "bonus_points": 1,
-        "total_points": 16
+        "total_points": 16,
+        "rounds_played": 7,
+        "move": 1,
+        "win_rate": 52.94,
+        "leg_win_rate": 52.72
       },
       {
         "#": 6,
@@ -3591,7 +5184,11 @@
         "leg_difference": 8,
         "points": 13,
         "bonus_points": 0,
-        "total_points": 13
+        "total_points": 13,
+        "rounds_played": 7,
+        "move": 1,
+        "win_rate": 50.0,
+        "leg_win_rate": 52.3
       },
       {
         "#": 7,
@@ -3608,7 +5205,11 @@
         "leg_difference": -13,
         "points": 9,
         "bonus_points": 1,
-        "total_points": 10
+        "total_points": 10,
+        "rounds_played": 7,
+        "move": 1,
+        "win_rate": 45.45,
+        "leg_win_rate": 45.96
       },
       {
         "#": 8,
@@ -3625,7 +5226,11 @@
         "leg_difference": 12,
         "points": 9,
         "bonus_points": 0,
-        "total_points": 9
+        "total_points": 9,
+        "rounds_played": 3,
+        "move": -3,
+        "win_rate": 54.84,
+        "leg_win_rate": 57.5
       },
       {
         "#": 9,
@@ -3642,7 +5247,11 @@
         "leg_difference": -9,
         "points": 1,
         "bonus_points": 1,
-        "total_points": 2
+        "total_points": 2,
+        "rounds_played": 3,
+        "move": 0,
+        "win_rate": 42.31,
+        "leg_win_rate": 42.86
       },
       {
         "#": 10,
@@ -3659,7 +5268,11 @@
         "leg_difference": -14,
         "points": 0,
         "bonus_points": 0,
-        "total_points": 0
+        "total_points": 0,
+        "rounds_played": 1,
+        "move": 0,
+        "win_rate": 10.0,
+        "leg_win_rate": 18.18
       },
       {
         "#": 11,
@@ -3676,7 +5289,11 @@
         "leg_difference": -17,
         "points": 0,
         "bonus_points": 0,
-        "total_points": 0
+        "total_points": 0,
+        "rounds_played": 1,
+        "move": 0,
+        "win_rate": 9.09,
+        "leg_win_rate": 16.0
       },
       {
         "#": 12,
@@ -3693,7 +5310,11 @@
         "leg_difference": -31,
         "points": 0,
         "bonus_points": 0,
-        "total_points": 0
+        "total_points": 0,
+        "rounds_played": 6,
+        "move": 0,
+        "win_rate": 36.84,
+        "leg_win_rate": 39.16
       },
       {
         "#": 13,
@@ -3710,7 +5331,11 @@
         "leg_difference": -34,
         "points": 0,
         "bonus_points": 0,
-        "total_points": 0
+        "total_points": 0,
+        "rounds_played": 5,
+        "move": 0,
+        "win_rate": 28.26,
+        "leg_win_rate": 34.82
       },
       {
         "#": 14,
@@ -3727,7 +5352,11 @@
         "leg_difference": -40,
         "points": 0,
         "bonus_points": 0,
-        "total_points": 0
+        "total_points": 0,
+        "rounds_played": 3,
+        "move": 1,
+        "win_rate": 12.9,
+        "leg_win_rate": 22.22
       },
       {
         "#": 15,
@@ -3744,8 +5373,590 @@
         "leg_difference": -47,
         "points": 0,
         "bonus_points": 0,
-        "total_points": 0
+        "total_points": 0,
+        "rounds_played": 4,
+        "move": -1,
+        "win_rate": 17.95,
+        "leg_win_rate": 24.18
       }
-    ]
+    ],
+    "rounds": [
+      {
+        "round": 1,
+        "date": "2026-02-07",
+        "players": 11,
+        "matches_played": 58,
+        "winner": "laci_ferenczi",
+        "second": "mate_vass",
+        "third": "berci_pusztai",
+        "180s": 0,
+        "180s_by": {},
+        "highest_checkout": 100,
+        "highest_checkout_by": [
+          "tomi_csank"
+        ]
+      },
+      {
+        "round": 2,
+        "date": "2026-03-22",
+        "players": 9,
+        "matches_played": 39,
+        "winner": "laci_ferenczi",
+        "second": "mate_vass",
+        "third": "feri_gyulai_nagy",
+        "180s": 2,
+        "180s_by": {
+          "mate_vass": 1,
+          "tomi_csank": 1
+        },
+        "highest_checkout": 131,
+        "highest_checkout_by": [
+          "dani_gyulai_nagy"
+        ]
+      },
+      {
+        "round": 3,
+        "date": "2026-04-12",
+        "players": 11,
+        "matches_played": 58,
+        "winner": "laci_ferenczi",
+        "second": "feri_gyulai_nagy",
+        "third": "mate_vass",
+        "180s": 0,
+        "180s_by": {},
+        "highest_checkout": 82,
+        "highest_checkout_by": [
+          "tomi_csank"
+        ]
+      },
+      {
+        "round": 4,
+        "date": "2026-05-02",
+        "players": 9,
+        "matches_played": 39,
+        "winner": "laci_ferenczi",
+        "second": "tomi_csank",
+        "third": "dani_boldizsar",
+        "180s": 0,
+        "180s_by": {},
+        "highest_checkout": 130,
+        "highest_checkout_by": [
+          "laci_ferenczi"
+        ]
+      },
+      {
+        "round": 5,
+        "date": "2026-07-05",
+        "players": 12,
+        "matches_played": 69,
+        "winner": "tomi_csank",
+        "second": "laci_ferenczi",
+        "third": "mate_vass",
+        "180s": 0,
+        "180s_by": {},
+        "highest_checkout": 119,
+        "highest_checkout_by": [
+          "mate_vass"
+        ]
+      },
+      {
+        "round": 6,
+        "date": "2026-10-04",
+        "players": 11,
+        "matches_played": 58,
+        "winner": "feri_gyulai_nagy",
+        "second": "mate_vass",
+        "third": "tomi_csank",
+        "180s": 1,
+        "180s_by": {
+          "mate_vass": 1
+        },
+        "highest_checkout": 88,
+        "highest_checkout_by": [
+          "tomi_csank"
+        ]
+      },
+      {
+        "round": 7,
+        "date": "2026-11-22",
+        "players": 9,
+        "matches_played": 39,
+        "winner": "mate_vass",
+        "second": "akos_szvetnik",
+        "third": "berci_pusztai",
+        "180s": 1,
+        "180s_by": {
+          "mate_vass": 1
+        },
+        "highest_checkout": 108,
+        "highest_checkout_by": [
+          "akos_szvetnik",
+          "armin_szucs"
+        ]
+      }
+    ],
+    "highlights": {
+      "leader": {
+        "player_id": "laci_ferenczi",
+        "total_points": 53,
+        "gap_to_second": 6
+      },
+      "rounds_won": {
+        "count": 4,
+        "player_ids": [
+          "laci_ferenczi"
+        ]
+      },
+      "different_winners": 4,
+      "lead_changes": 0,
+      "longest_at_top": {
+        "count": 7,
+        "player_ids": [
+          "laci_ferenczi"
+        ]
+      },
+      "best_round": {
+        "player_id": "mate_vass",
+        "round": 7,
+        "points": 12
+      },
+      "biggest_climb": {
+        "player_id": "tomi_csank",
+        "round": 2,
+        "places": 4,
+        "position": 3
+      },
+      "average_players": 10.3,
+      "matches_per_round": 51.4,
+      "most_matches_won": {
+        "count": 56,
+        "player_ids": [
+          "laci_ferenczi",
+          "mate_vass"
+        ]
+      },
+      "most_finals": {
+        "count": 5,
+        "player_ids": [
+          "laci_ferenczi"
+        ]
+      },
+      "most_180s": {
+        "count": 3,
+        "player_ids": [
+          "mate_vass"
+        ]
+      },
+      "best_leg_difference": {
+        "count": 66,
+        "player_ids": [
+          "mate_vass"
+        ]
+      }
+    },
+    "race": {
+      "1": {
+        "laci_ferenczi": {
+          "position": 1,
+          "total_points": 10
+        },
+        "mate_vass": {
+          "position": 2,
+          "total_points": 6
+        },
+        "berci_pusztai": {
+          "position": 3,
+          "total_points": 4
+        },
+        "dani_boldizsar": {
+          "position": 4,
+          "total_points": 4
+        },
+        "akos_szvetnik": {
+          "position": 5,
+          "total_points": 2
+        },
+        "dani_gyulai_nagy": {
+          "position": 6,
+          "total_points": 1
+        },
+        "tomi_csank": {
+          "position": 7,
+          "total_points": 1
+        },
+        "balint_bakos": {
+          "position": 8,
+          "total_points": 0
+        },
+        "dani_pusztai": {
+          "position": 9,
+          "total_points": 0
+        },
+        "tomi_szollosy": {
+          "position": 10,
+          "total_points": 0
+        },
+        "mark_sipos": {
+          "position": 11,
+          "total_points": 0
+        }
+      },
+      "2": {
+        "laci_ferenczi": {
+          "position": 1,
+          "total_points": 20
+        },
+        "mate_vass": {
+          "position": 2,
+          "total_points": 14
+        },
+        "tomi_csank": {
+          "position": 3,
+          "total_points": 7
+        },
+        "feri_gyulai_nagy": {
+          "position": 4,
+          "total_points": 4
+        },
+        "berci_pusztai": {
+          "position": 5,
+          "total_points": 4
+        },
+        "dani_boldizsar": {
+          "position": 6,
+          "total_points": 4
+        },
+        "dani_gyulai_nagy": {
+          "position": 7,
+          "total_points": 4
+        },
+        "akos_szvetnik": {
+          "position": 8,
+          "total_points": 3
+        },
+        "dani_pusztai": {
+          "position": 9,
+          "total_points": 0
+        },
+        "armin_szucs": {
+          "position": 10,
+          "total_points": 0
+        },
+        "balint_bakos": {
+          "position": 11,
+          "total_points": 0
+        },
+        "tomi_szollosy": {
+          "position": 12,
+          "total_points": 0
+        },
+        "mark_sipos": {
+          "position": 13,
+          "total_points": 0
+        }
+      },
+      "3": {
+        "laci_ferenczi": {
+          "position": 1,
+          "total_points": 30
+        },
+        "mate_vass": {
+          "position": 2,
+          "total_points": 18
+        },
+        "feri_gyulai_nagy": {
+          "position": 3,
+          "total_points": 10
+        },
+        "tomi_csank": {
+          "position": 4,
+          "total_points": 10
+        },
+        "berci_pusztai": {
+          "position": 5,
+          "total_points": 8
+        },
+        "dani_boldizsar": {
+          "position": 6,
+          "total_points": 4
+        },
+        "dani_gyulai_nagy": {
+          "position": 7,
+          "total_points": 4
+        },
+        "akos_szvetnik": {
+          "position": 8,
+          "total_points": 3
+        },
+        "armin_szucs": {
+          "position": 9,
+          "total_points": 1
+        },
+        "dani_pusztai": {
+          "position": 10,
+          "total_points": 0
+        },
+        "balazs_papai": {
+          "position": 11,
+          "total_points": 0
+        },
+        "tomi_szollosy": {
+          "position": 12,
+          "total_points": 0
+        },
+        "balint_bakos": {
+          "position": 13,
+          "total_points": 0
+        },
+        "mark_sipos": {
+          "position": 14,
+          "total_points": 0
+        }
+      },
+      "4": {
+        "laci_ferenczi": {
+          "position": 1,
+          "total_points": 41
+        },
+        "mate_vass": {
+          "position": 2,
+          "total_points": 22
+        },
+        "tomi_csank": {
+          "position": 3,
+          "total_points": 16
+        },
+        "feri_gyulai_nagy": {
+          "position": 4,
+          "total_points": 10
+        },
+        "berci_pusztai": {
+          "position": 5,
+          "total_points": 8
+        },
+        "dani_boldizsar": {
+          "position": 6,
+          "total_points": 8
+        },
+        "akos_szvetnik": {
+          "position": 7,
+          "total_points": 5
+        },
+        "dani_gyulai_nagy": {
+          "position": 8,
+          "total_points": 5
+        },
+        "armin_szucs": {
+          "position": 9,
+          "total_points": 1
+        },
+        "dani_pusztai": {
+          "position": 10,
+          "total_points": 0
+        },
+        "balazs_papai": {
+          "position": 11,
+          "total_points": 0
+        },
+        "tomi_szollosy": {
+          "position": 12,
+          "total_points": 0
+        },
+        "mark_sipos": {
+          "position": 13,
+          "total_points": 0
+        },
+        "balint_bakos": {
+          "position": 14,
+          "total_points": 0
+        }
+      },
+      "5": {
+        "laci_ferenczi": {
+          "position": 1,
+          "total_points": 47
+        },
+        "mate_vass": {
+          "position": 2,
+          "total_points": 27
+        },
+        "tomi_csank": {
+          "position": 3,
+          "total_points": 26
+        },
+        "feri_gyulai_nagy": {
+          "position": 4,
+          "total_points": 12
+        },
+        "dani_boldizsar": {
+          "position": 5,
+          "total_points": 9
+        },
+        "dani_gyulai_nagy": {
+          "position": 6,
+          "total_points": 9
+        },
+        "berci_pusztai": {
+          "position": 7,
+          "total_points": 8
+        },
+        "akos_szvetnik": {
+          "position": 8,
+          "total_points": 5
+        },
+        "armin_szucs": {
+          "position": 9,
+          "total_points": 1
+        },
+        "dani_pusztai": {
+          "position": 10,
+          "total_points": 0
+        },
+        "tomi_szollosy": {
+          "position": 11,
+          "total_points": 0
+        },
+        "zsombor_gulacsi": {
+          "position": 12,
+          "total_points": 0
+        },
+        "balint_bakos": {
+          "position": 13,
+          "total_points": 0
+        },
+        "mark_sipos": {
+          "position": 14,
+          "total_points": 0
+        },
+        "balazs_papai": {
+          "position": 15,
+          "total_points": 0
+        }
+      },
+      "6": {
+        "laci_ferenczi": {
+          "position": 1,
+          "total_points": 49
+        },
+        "mate_vass": {
+          "position": 2,
+          "total_points": 35
+        },
+        "tomi_csank": {
+          "position": 3,
+          "total_points": 31
+        },
+        "feri_gyulai_nagy": {
+          "position": 4,
+          "total_points": 22
+        },
+        "dani_boldizsar": {
+          "position": 5,
+          "total_points": 9
+        },
+        "akos_szvetnik": {
+          "position": 6,
+          "total_points": 9
+        },
+        "berci_pusztai": {
+          "position": 7,
+          "total_points": 9
+        },
+        "dani_gyulai_nagy": {
+          "position": 8,
+          "total_points": 9
+        },
+        "armin_szucs": {
+          "position": 9,
+          "total_points": 1
+        },
+        "tomi_szollosy": {
+          "position": 10,
+          "total_points": 0
+        },
+        "zsombor_gulacsi": {
+          "position": 11,
+          "total_points": 0
+        },
+        "dani_pusztai": {
+          "position": 12,
+          "total_points": 0
+        },
+        "balint_bakos": {
+          "position": 13,
+          "total_points": 0
+        },
+        "mark_sipos": {
+          "position": 14,
+          "total_points": 0
+        },
+        "balazs_papai": {
+          "position": 15,
+          "total_points": 0
+        }
+      },
+      "7": {
+        "laci_ferenczi": {
+          "position": 1,
+          "total_points": 53
+        },
+        "mate_vass": {
+          "position": 2,
+          "total_points": 47
+        },
+        "tomi_csank": {
+          "position": 3,
+          "total_points": 33
+        },
+        "feri_gyulai_nagy": {
+          "position": 4,
+          "total_points": 22
+        },
+        "akos_szvetnik": {
+          "position": 5,
+          "total_points": 16
+        },
+        "berci_pusztai": {
+          "position": 6,
+          "total_points": 13
+        },
+        "dani_gyulai_nagy": {
+          "position": 7,
+          "total_points": 10
+        },
+        "dani_boldizsar": {
+          "position": 8,
+          "total_points": 9
+        },
+        "armin_szucs": {
+          "position": 9,
+          "total_points": 2
+        },
+        "tomi_szollosy": {
+          "position": 10,
+          "total_points": 0
+        },
+        "zsombor_gulacsi": {
+          "position": 11,
+          "total_points": 0
+        },
+        "dani_pusztai": {
+          "position": 12,
+          "total_points": 0
+        },
+        "balint_bakos": {
+          "position": 13,
+          "total_points": 0
+        },
+        "balazs_papai": {
+          "position": 14,
+          "total_points": 0
+        },
+        "mark_sipos": {
+          "position": 15,
+          "total_points": 0
+        }
+      }
+    }
   }
 }

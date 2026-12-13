@@ -1,0 +1,215 @@
+---
+/**
+ * Everyone against everyone. A cell is the record of the player in the
+ * row against the player in the column; dark = the row player wins more.
+ * Click a cell for the full head to head of that pair.
+ */
+import { getPlayerName, getAvatarUrl } from "../../lib/players";
+
+interface Props {
+  players: string[];
+  matrix: Record<string, Record<string, any>>;
+}
+
+const { players, matrix } = Astro.props;
+
+const avatars = Object.fromEntries(
+  await Promise.all(
+    players.map(async (id) => [id, await getAvatarUrl(id, 48)] as const)
+  )
+);
+
+const initials = (id: string) =>
+  getPlayerName(id)
+    .split(/[\s-]+/)
+    .map((part: string) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+// 50% -> light, 100% -> black; less than 50% stays white
+const shade = (rate: number) =>
+  rate > 50 ? Math.min(0.9, ((rate - 50) / 50) * 0.9 + 0.08) : 0;
+---
+
+<div class="scroll">
+  <table class="matrix">
+    <thead>
+      <tr>
+        <th></th>
+        {
+          players.map((id) => (
+            <th scope="col">
+              <img src={avatars[id]} alt="" width="24" height="24" />
+              <span>{initials(id)}</span>
+            </th>
+          ))
+        }
+      </tr>
+    </thead>
+
+    <tbody>
+      {
+        players.map((row) => (
+          <tr>
+            <th scope="row">
+              <img src={avatars[row]} alt="" width="24" height="24" />
+              <a href={`/players/${row}`}>{getPlayerName(row)}</a>
+            </th>
+
+            {players.map((col) => {
+              const cell = matrix[row]?.[col];
+
+              if (row === col) return <td class="self" />;
+              if (!cell) return <td class="none">·</td>;
+
+              const alpha = shade(cell.win_rate);
+
+              return (
+                <td class="cell">
+                  <a
+                    href={`/head-to-head/${row}/${col}`}
+                    class:list={["record", alpha > 0.5 && "dark"]}
+                    style={`background: rgba(17, 17, 17, ${alpha});`}
+                    aria-label={`${getPlayerName(row)} against ${getPlayerName(col)}: ${cell.wins}–${cell.losses}`}
+                  >
+                    {cell.wins}–{cell.losses}
+                  </a>
+                </td>
+              );
+            })}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .scroll {
+    overflow-x: auto;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .matrix {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 4px;
+
+    border-bottom: 1px solid var(--border);
+
+    font-size: 12px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  thead th {
+    padding: 10px 4px;
+
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  thead th img {
+    display: block;
+    width: 24px;
+    height: 24px;
+    margin: 0 auto 4px;
+
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  tbody th {
+    position: sticky;
+    left: 0;
+
+    padding: 8px 16px;
+
+    background: var(--surface);
+
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  tbody th img {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    margin: 0 10px 0 0;
+
+    border-radius: 50%;
+    object-fit: cover;
+    vertical-align: middle;
+
+    transition: transform 0.15s ease;
+  }
+
+  tbody th a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  tbody th:has(img:hover, a:hover) a {
+    text-decoration: underline;
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* row highlight, same as in the other tables */
+  tbody tr:hover td,
+  tbody tr:hover th {
+    background: var(--surface-2);
+  }
+
+  tbody tr:hover th:first-child {
+    box-shadow: inset 3px 0 0 var(--dark);
+  }
+
+  tbody th:has(img:hover, a:hover) img {
+    transform: scale(1.1);
+  }
+
+  .record {
+    display: block;
+    min-width: 40px;
+    padding: 6px 4px;
+
+    border-radius: 6px;
+
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: box-shadow 0.15s ease;
+  }
+
+  .record.dark {
+    color: white;
+  }
+
+  .record:hover {
+    box-shadow: 0 0 0 2px var(--dark);
+  }
+
+  .self {
+    background: var(--surface-2);
+  }
+
+  .none {
+    color: var(--muted-2);
+  }
+</style>

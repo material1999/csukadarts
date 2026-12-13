@@ -1,0 +1,79 @@
+---
+import Chart from "../Chart.astro";
+import { getPlayerName } from "../../lib/players";
+
+interface Props {
+  pair: any;
+}
+
+const { pair } = Astro.props;
+
+const me = getPlayerName(pair.me);
+const opponent = getPlayerName(pair.opponent);
+
+// wins of both players after each meeting
+let mine = 0;
+let theirs = 0;
+const myWins: number[] = [];
+const theirWins: number[] = [];
+
+pair.meetings.forEach((m: any) => {
+  if (m.winner === pair.me) mine++;
+  if (m.winner === pair.opponent) theirs++;
+  myWins.push(mine);
+  theirWins.push(theirs);
+});
+
+const meetingLabels = pair.meetings.map((_: any, i: number) => String(i + 1));
+const seasonLabels = pair.seasons.map((s: any) => String(s.season));
+---
+
+<div class="charts">
+  <div>
+    <p class="eyebrow">WINS AFTER EACH MEETING</p>
+
+    <Chart
+      labels={meetingLabels}
+      datasets={[
+        { label: me, color: "#111111", data: myWins },
+        { label: opponent, color: "#a9a9a9", data: theirWins, pointStyle: "rect" },
+      ]}
+      xTitle="Meeting"
+    />
+  </div>
+
+  <div>
+    <p class="eyebrow">WINS PER SEASON</p>
+
+    <Chart
+      type="bar"
+      labels={seasonLabels}
+      datasets={[
+        { label: me, color: "#111111", data: pair.seasons.map((s: any) => s.wins) },
+        { label: opponent, color: "#c9c9c9", data: pair.seasons.map((s: any) => s.losses) },
+      ]}
+    />
+  </div>
+</div>
+
+<style>
+  .charts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .charts > div {
+    min-width: 0;
+  }
+
+  .eyebrow {
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 800px) {
+    .charts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

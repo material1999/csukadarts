@@ -1,0 +1,36 @@
+---
+import DataTable from "../DataTable.astro";
+import { formatPercent } from "../../lib/format";
+import { seasonUrl } from "../../lib/urls";
+
+interface Props {
+  pair: any;
+}
+
+const { pair } = Astro.props;
+
+const columns = [
+  { id: "season", name: "Season", type: "stack", bold: true, sortable: true },
+  { id: "matches", name: "Meetings", align: "center", sortable: true },
+  { id: "record", name: "Record", type: "stack", align: "center", sortable: true },
+  { id: "winRate", name: "Win Rate", align: "center", sortable: true },
+  { id: "legs", name: "Legs", type: "stack", align: "center", sortable: true },
+  { id: "leader", name: "Edge", type: "badge", align: "right", sortable: true },
+];
+
+const rows = [...pair.seasons].reverse().map((s: any) => ({
+  season: { value: s.season, sort: Number(s.season), href: seasonUrl(s.season) },
+  matches: s.matches,
+  record: { value: `${s.wins}–${s.losses}`, sort: s.wins - s.losses },
+  winRate: formatPercent(s.matches ? (s.wins / s.matches) * 100 : null),
+  legs: { value: `${s.legsWon}–${s.legsLost}`, sort: s.legsWon - s.legsLost },
+  leader:
+    s.wins === s.losses
+      ? { text: "Even", tone: "", sort: 0 }
+      : s.wins > s.losses
+        ? { text: "Ahead", tone: "win", sort: 1 }
+        : { text: "Behind", tone: "loss", sort: -1 },
+}));
+---
+
+<DataTable columns={columns} rows={rows} />

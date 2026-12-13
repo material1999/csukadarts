@@ -54,6 +54,20 @@ const readGenerated = (file: string) =>
 /** Home page data: season, last round, top standings. */
 export const loadHome = () => readGenerated("home.json");
 
+/** Standings, round list and highlights of every season, keyed by year. */
+export const loadStandings = (): Record<string, any> =>
+  readGenerated("standings.json");
+
+/** Every pair of players that has met: matrix, details, meetings. */
+export const loadHeadToHead = () => readGenerated("head_to_head.json");
+
+/** Every round of every season: matches, tables, podium, season table. */
+export const loadResults = (): Record<string, Record<string, any>> =>
+  readGenerated("results.json");
+
+/** Every season added up: table, season champions, records. */
+export const loadAllTime = () => readGenerated("all_time.json");
+
 /** Statistics of every player, keyed by player_id. */
 export const loadPlayerStats = (): Record<string, any> =>
   readGenerated("players.json");

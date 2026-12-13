@@ -10,7 +10,7 @@
  *     yReverse yPrefix="#" yMin={1}
  *   />
  *
- * datasets: [{ label, data, color?, dashed?, pointStyle? }]
+ * datasets: [{ label, data, color?, dashed?, pointStyle?, negativeColor? }]
  *   (null in data = gap in a line)
  * type:     "line" | "bar"
  * yReverse: 1 at the top (positions)
@@ -23,6 +23,8 @@ interface Dataset {
   color?: string;
   dashed?: boolean;
   pointStyle?: string;
+  /** bars below zero get this colour */
+  negativeColor?: string;
 }
 
 interface Props {
@@ -111,7 +113,10 @@ const config = JSON.stringify({
               : {
                   label: d.label,
                   data: d.data,
-                  backgroundColor: color,
+                  backgroundColor: d.negativeColor
+                    ? (ctx: any) =>
+                        ctx.raw < 0 ? d.negativeColor : color
+                    : color,
                   borderRadius: 3,
                   maxBarThickness: 28,
                 };

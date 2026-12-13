@@ -49,5 +49,147 @@
       "legs_won": 97,
       "total_points": 16
     }
+  ],
+  "latest_round": {
+    "season": 2026,
+    "round": 7,
+    "date": "2026-11-22",
+    "number_of_players": 9,
+    "players": [
+      "akos_szvetnik",
+      "armin_szucs",
+      "berci_pusztai",
+      "dani_gyulai_nagy",
+      "dani_pusztai",
+      "laci_ferenczi",
+      "mark_sipos",
+      "mate_vass",
+      "tomi_csank"
+    ],
+    "matches_played": 39,
+    "legs_played": 102,
+    "highest_checkout": 108,
+    "highest_checkout_by": [
+      "akos_szvetnik",
+      "armin_szucs"
+    ],
+    "180s": 1,
+    "180s_by": {
+      "mate_vass": 1
+    },
+    "podium": {
+      "winner": "mate_vass",
+      "second": "akos_szvetnik",
+      "third": "berci_pusztai"
+    },
+    "season_summary": {
+      "leader": "laci_ferenczi",
+      "leader_points": 53,
+      "gap_to_second": 6,
+      "biggest_climb": {
+        "#": 5,
+        "player_id": "akos_szvetnik",
+        "total_points": 16,
+        "move": 1
+      }
+    }
+  },
+  "recent_rounds": [
+    {
+      "season": 2026,
+      "round": 7,
+      "date": "2026-11-22",
+      "players": 9,
+      "winner": "mate_vass",
+      "second": "akos_szvetnik",
+      "third": "berci_pusztai"
+    },
+    {
+      "season": 2026,
+      "round": 6,
+      "date": "2026-10-04",
+      "players": 11,
+      "winner": "feri_gyulai_nagy",
+      "second": "mate_vass",
+      "third": "tomi_csank"
+    },
+    {
+      "season": 2026,
+      "round": 5,
+      "date": "2026-07-05",
+      "players": 12,
+      "winner": "tomi_csank",
+      "second": "laci_ferenczi",
+      "third": "mate_vass"
+    },
+    {
+      "season": 2026,
+      "round": 4,
+      "date": "2026-05-02",
+      "players": 9,
+      "winner": "laci_ferenczi",
+      "second": "tomi_csank",
+      "third": "dani_boldizsar"
+    },
+    {
+      "season": 2026,
+      "round": 3,
+      "date": "2026-04-12",
+      "players": 11,
+      "winner": "laci_ferenczi",
+      "second": "feri_gyulai_nagy",
+      "third": "mate_vass"
+    }
+  ],
+  "rising": [
+    {
+      "player_id": "feri_gyulai_nagy",
+      "average": 2.75,
+      "earlier": 7.5
+    },
+    {
+      "player_id": "tomi_csank",
+      "average": 3.2,
+      "earlier": 5.0
+    },
+    {
+      "player_id": "akos_szvetnik",
+      "average": 5.4,
+      "earlier": 6.6
+    }
+  ],
+  "falling": [
+    {
+      "player_id": "balint_bakos",
+      "average": 8.6,
+      "earlier": 5.8
+    },
+    {
+      "player_id": "dani_gyulai_nagy",
+      "average": 6.6,
+      "earlier": 4.4
+    },
+    {
+      "player_id": "laci_ferenczi",
+      "average": 2.6,
+      "earlier": 1.0
+    }
+  ],
+  "season_players": [
+    "laci_ferenczi",
+    "mate_vass",
+    "tomi_csank",
+    "feri_gyulai_nagy",
+    "akos_szvetnik",
+    "berci_pusztai",
+    "dani_gyulai_nagy",
+    "dani_boldizsar",
+    "armin_szucs",
+    "tomi_szollosy",
+    "zsombor_gulacsi",
+    "dani_pusztai",
+    "balint_bakos",
+    "balazs_papai",
+    "mark_sipos"
   ]
 }

@@ -1,0 +1,75 @@
+---
+/**
+ * One round: result, knockout, group stage and charts
+ * (everything comes from public/results/generated/results.json).
+ */
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../PageHero.astro";
+import PageSection from "../PageSection.astro";
+import SectionNav from "../SectionNav.astro";
+import RoundPicker from "./RoundPicker.astro";
+import RoundOverview from "./RoundOverview.astro";
+import RoundTable from "./RoundTable.astro";
+import Knockout from "./Knockout.astro";
+import GroupStage from "./GroupStage.astro";
+import RoundCharts from "./RoundCharts.astro";
+import { loadResults } from "../../lib/players";
+
+interface Props {
+  season: string;
+  round: string;
+}
+
+const { season, round: roundNumber } = Astro.props;
+
+const round = loadResults()[season][roundNumber];
+
+const links = [
+  { id: "overview", label: "Overview" },
+  { id: "result", label: "Result" },
+  { id: "knockout", label: "Knockout" },
+  { id: "group", label: "Group Stage" },
+  { id: "charts", label: "Charts" },
+];
+---
+
+<Layout title={`Round ${roundNumber} · ${season} | Csuka Utca Invitational Masters`}>
+  <PageHero
+    compact
+    title={`Round ${roundNumber} · ${season}`}
+    subtitle={`${round.info.date} · ${round.info.number_of_players} players · ${round.info.matches_played} matches`}
+  />
+
+  <SectionNav links={links} />
+
+  <section class="content container">
+    <RoundPicker season={season} round={roundNumber} />
+
+    <div class="gap">
+      <PageSection id="overview" eyebrow="ROUND" title="Round at a Glance" />
+    </div>
+    <RoundOverview round={round} />
+
+    <PageSection id="result" spaced eyebrow="FINAL RESULT" title="Round Result" />
+    <RoundTable round={round} />
+
+    <PageSection id="knockout" spaced eyebrow="KNOCKOUT" title="Semi-finals & Final" />
+    <Knockout matches={round.matches} />
+
+    <PageSection id="group" spaced eyebrow="GROUP STAGE" title="Group Stage" />
+    <GroupStage round={round} />
+
+    <PageSection id="charts" spaced eyebrow="ROUND" title="Round in Charts" />
+    <RoundCharts round={round} />
+  </section>
+</Layout>
+
+<style>
+  .content {
+    padding-bottom: 100px;
+  }
+
+  .gap {
+    margin-top: 32px;
+  }
+</style>

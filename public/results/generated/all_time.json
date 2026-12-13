@@ -1,0 +1,666 @@
+{
+  "info": {
+    "seasons": 3,
+    "rounds": 28,
+    "players": 16,
+    "matches_played": 1252,
+    "legs_played": 3248,
+    "180s": 10,
+    "180s_by": {
+      "balint_bakos": 2,
+      "laci_ferenczi": 3,
+      "armin_szucs": 1,
+      "mate_vass": 3,
+      "tomi_csank": 1
+    },
+    "highest_checkout": 143,
+    "highest_checkout_by": [
+      "mate_vass"
+    ]
+  },
+  "standings": [
+    {
+      "player_id": "laci_ferenczi",
+      "seasons_played": 3,
+      "seasons": [
+        {
+          "season": "2024",
+          "position": 5,
+          "total_points": 34
+        },
+        {
+          "season": "2025",
+          "position": 1,
+          "total_points": 89
+        },
+        {
+          "season": "2026",
+          "position": 1,
+          "total_points": 53
+        }
+      ],
+      "nights_won": 11,
+      "finals": 15,
+      "semi_finals": 22,
+      "matches_played": 276,
+      "matches_won": 190,
+      "matches_lost": 86,
+      "legs_played": 758,
+      "legs_won": 468,
+      "legs_lost": 290,
+      "leg_difference": 178,
+      "points": 168,
+      "bonus_points": 8,
+      "total_points": 176,
+      "rounds_played": 28,
+      "#": 1,
+      "win_rate": 68.84,
+      "leg_win_rate": 61.74
+    },
+    {
+      "player_id": "berci_pusztai",
+      "seasons_played": 3,
+      "seasons": [
+        {
+          "season": "2024",
+          "position": 1,
+          "total_points": 82
+        },
+        {
+          "season": "2025",
+          "position": 2,
+          "total_points": 53
+        },
+        {
+          "season": "2026",
+          "position": 6,
+          "total_points": 13
+        }
+      ],
+      "nights_won": 6,
+      "finals": 14,
+      "semi_finals": 23,
+      "matches_played": 275,
+      "matches_won": 180,
+      "matches_lost": 95,
+      "legs_played": 760,
+      "legs_won": 463,
+      "legs_lost": 297,
+      "leg_difference": 166,
+      "points": 145,
+      "bonus_points": 3,
+      "total_points": 148,
+      "rounds_played": 28,
+      "#": 2,
+      "win_rate": 65.45,
+      "leg_win_rate": 60.92
+    },
+    {
+      "player_id": "mate_vass",
+      "seasons_played": 3,
+      "seasons": [
+        {
+          "season": "2024",
+          "position": 3,
+          "total_points": 54
+        },
+        {
+          "season": "2025",
+          "position": 3,
+          "total_points": 46
+        },
+        {
+          "season": "2026",
+          "position": 2,
+          "total_points": 47
+        }
+      ],
+      "nights_won": 4,
+      "finals": 11,
+      "semi_finals": 23,
+      "matches_played": 274,
+      "matches_won": 181,
+      "matches_lost": 93,
+      "legs_played": 744,
+      "legs_won": 452,
+      "legs_lost": 292,
+      "leg_difference": 160,
+      "points": 136,
+      "bonus_points": 11,
+      "total_points": 147,
+      "rounds_played": 28,
+      "#": 3,
+      "win_rate": 66.06,
+      "leg_win_rate": 60.75
+    },
+    {
+      "player_id": "dani_gyulai_nagy",
+      "seasons_played": 3,
+      "seasons": [
+        {
+          "season": "2024",
+          "position": 2,
+          "total_points": 63
+        },
+        {
+          "season": "2025",
+          "position": 6,
+          "total_points": 15
+        },
+        {
+          "season": "2026",
+          "position": 7,
+          "total_points": 10
+        }
+      ],
+      "nights_won": 3,
+      "finals": 6,
+      "semi_finals": 12,
+      "matches_played": 257,
+      "matches_won": 131,
+      "matches_lost": 126,
+      "legs_played": 673,
+      "legs_won": 337,
+      "legs_lost": 336,
+      "leg_difference": 1,
+      "points": 85,
+      "bonus_points": 3,
+      "total_points": 88,
+      "rounds_played": 28,
+      "#": 4,
+      "win_rate": 50.97,
+      "leg_win_rate": 50.07
+    },
+    {
+      "player_id": "akos_szvetnik",
+      "seasons_played": 3,
+      "seasons": [
+        {
+          "season": "2024",
+          "position": 4,
+          "total_points": 39
+        },
+        {
+          "season": "2025",
+          "position": 7,
+          "total_points": 14
+        },
+        {
+          "season": "2026",
+          "position": 5,
+          "total_points": 16
+        }
+      ],
+      "nights_won": 1,
+      "finals": 3,
+      "semi_finals": 11,
+      "matches_played": 253,
+      "matches_won": 124,
+      "matches_lost": 129,
+      "legs_played": 662,
+      "legs_won": 325,
+      "legs_lost": 337,
+      "leg_difference": -12,
+      "points": 66,
+      "bonus_points": 3,
+      "total_points": 69,
+      "rounds_played": 28,
+      "#": 5,
+      "win_rate": 49.01,
+      "leg_win_rate": 49.09
+    },
+    {
+      "player_id": "tomi_csank",
+      "seasons_played": 3,
+      "seasons": [
+        {
+          "season": "2024",
+          "position": 7,
+          "total_points": 8
+        },
+        {
+          "season": "2025",
+          "position": 4,
+          "total_points": 27
+        },
+        {
+          "season": "2026",
+          "position": 3,
+          "total_points": 33
+        }
+      ],
+      "nights_won": 1,
+      "finals": 3,
+      "semi_finals": 8,
+      "matches_played": 236,
+      "matches_won": 117,
+      "matches_lost": 119,
+      "legs_played": 599,
+      "legs_won": 295,
+      "legs_lost": 304,
+      "leg_difference": -9,
+      "points": 61,
+      "bonus_points": 7,
+      "total_points": 68,
+      "rounds_played": 26,
+      "#": 6,
+      "win_rate": 49.58,
+      "leg_win_rate": 49.25
+    },
+    {
+      "player_id": "balint_bakos",
+      "seasons_played": 3,
+      "seasons": [
+        {
+          "season": "2024",
+          "position": 6,
+          "total_points": 24
+        },
+        {
+          "season": "2025",
+          "position": 5,
+          "total_points": 20
+        },
+        {
+          "season": "2026",
+          "position": 13,
+          "total_points": 0
+        }
+      ],
+      "nights_won": 1,
+      "finals": 1,
+      "semi_finals": 5,
+      "matches_played": 226,
+      "matches_won": 98,
+      "matches_lost": 128,
+      "legs_played": 568,
+      "legs_won": 261,
+      "legs_lost": 307,
+      "leg_difference": -46,
+      "points": 36,
+      "bonus_points": 8,
+      "total_points": 44,
+      "rounds_played": 26,
+      "#": 7,
+      "win_rate": 43.36,
+      "leg_win_rate": 45.95
+    },
+    {
+      "player_id": "feri_gyulai_nagy",
+      "seasons_played": 2,
+      "seasons": [
+        {
+          "season": "2025",
+          "position": 10,
+          "total_points": 3
+        },
+        {
+          "season": "2026",
+          "position": 4,
+          "total_points": 22
+        }
+      ],
+      "nights_won": 1,
+      "finals": 2,
+      "semi_finals": 3,
+      "matches_played": 81,
+      "matches_won": 43,
+      "matches_lost": 38,
+      "legs_played": 213,
+      "legs_won": 111,
+      "legs_lost": 102,
+      "leg_difference": 9,
+      "points": 25,
+      "bonus_points": 0,
+      "total_points": 25,
+      "rounds_played": 8,
+      "#": 8,
+      "win_rate": 53.09,
+      "leg_win_rate": 52.11
+    },
+    {
+      "player_id": "dani_boldizsar",
+      "seasons_played": 2,
+      "seasons": [
+        {
+          "season": "2025",
+          "position": 8,
+          "total_points": 10
+        },
+        {
+          "season": "2026",
+          "position": 8,
+          "total_points": 9
+        }
+      ],
+      "nights_won": 0,
+      "finals": 1,
+      "semi_finals": 4,
+      "matches_played": 53,
+      "matches_won": 31,
+      "matches_lost": 22,
+      "legs_played": 143,
+      "legs_won": 82,
+      "legs_lost": 61,
+      "leg_difference": 21,
+      "points": 19,
+      "bonus_points": 0,
+      "total_points": 19,
+      "rounds_played": 5,
+      "#": 9,
+      "win_rate": 58.49,
+      "leg_win_rate": 57.34
+    },
+    {
+      "player_id": "dani_pusztai",
+      "seasons_played": 3,
+      "seasons": [
+        {
+          "season": "2024",
+          "position": 8,
+          "total_points": 6
+        },
+        {
+          "season": "2025",
+          "position": 9,
+          "total_points": 9
+        },
+        {
+          "season": "2026",
+          "position": 12,
+          "total_points": 0
+        }
+      ],
+      "nights_won": 0,
+      "finals": 0,
+      "semi_finals": 1,
+      "matches_played": 197,
+      "matches_won": 74,
+      "matches_lost": 123,
+      "legs_played": 482,
+      "legs_won": 192,
+      "legs_lost": 290,
+      "leg_difference": -98,
+      "points": 14,
+      "bonus_points": 1,
+      "total_points": 15,
+      "rounds_played": 22,
+      "#": 10,
+      "win_rate": 37.56,
+      "leg_win_rate": 39.83
+    },
+    {
+      "player_id": "armin_szucs",
+      "seasons_played": 3,
+      "seasons": [
+        {
+          "season": "2024",
+          "position": 10,
+          "total_points": 0
+        },
+        {
+          "season": "2025",
+          "position": 11,
+          "total_points": 2
+        },
+        {
+          "season": "2026",
+          "position": 9,
+          "total_points": 2
+        }
+      ],
+      "nights_won": 0,
+      "finals": 0,
+      "semi_finals": 0,
+      "matches_played": 120,
+      "matches_won": 37,
+      "matches_lost": 83,
+      "legs_played": 291,
+      "legs_won": 105,
+      "legs_lost": 186,
+      "leg_difference": -81,
+      "points": 1,
+      "bonus_points": 3,
+      "total_points": 4,
+      "rounds_played": 13,
+      "#": 11,
+      "win_rate": 30.83,
+      "leg_win_rate": 36.08
+    },
+    {
+      "player_id": "geri_vass",
+      "seasons_played": 1,
+      "seasons": [
+        {
+          "season": "2025",
+          "position": 12,
+          "total_points": 1
+        }
+      ],
+      "nights_won": 0,
+      "finals": 0,
+      "semi_finals": 0,
+      "matches_played": 32,
+      "matches_won": 7,
+      "matches_lost": 25,
+      "legs_played": 77,
+      "legs_won": 23,
+      "legs_lost": 54,
+      "leg_difference": -31,
+      "points": 0,
+      "bonus_points": 1,
+      "total_points": 1,
+      "rounds_played": 3,
+      "#": 12,
+      "win_rate": 21.88,
+      "leg_win_rate": 29.87
+    },
+    {
+      "player_id": "balazs_papai",
+      "seasons_played": 2,
+      "seasons": [
+        {
+          "season": "2025",
+          "position": 13,
+          "total_points": 1
+        },
+        {
+          "season": "2026",
+          "position": 14,
+          "total_points": 0
+        }
+      ],
+      "nights_won": 0,
+      "finals": 0,
+      "semi_finals": 0,
+      "matches_played": 71,
+      "matches_won": 13,
+      "matches_lost": 58,
+      "legs_played": 175,
+      "legs_won": 51,
+      "legs_lost": 124,
+      "leg_difference": -73,
+      "points": 0,
+      "bonus_points": 1,
+      "total_points": 1,
+      "rounds_played": 7,
+      "#": 13,
+      "win_rate": 18.31,
+      "leg_win_rate": 29.14
+    },
+    {
+      "player_id": "tomi_szollosy",
+      "seasons_played": 1,
+      "seasons": [
+        {
+          "season": "2026",
+          "position": 10,
+          "total_points": 0
+        }
+      ],
+      "nights_won": 0,
+      "finals": 0,
+      "semi_finals": 0,
+      "matches_played": 10,
+      "matches_won": 1,
+      "matches_lost": 9,
+      "legs_played": 22,
+      "legs_won": 4,
+      "legs_lost": 18,
+      "leg_difference": -14,
+      "points": 0,
+      "bonus_points": 0,
+      "total_points": 0,
+      "rounds_played": 1,
+      "#": 14,
+      "win_rate": 10.0,
+      "leg_win_rate": 18.18
+    },
+    {
+      "player_id": "zsombor_gulacsi",
+      "seasons_played": 2,
+      "seasons": [
+        {
+          "season": "2024",
+          "position": 9,
+          "total_points": 0
+        },
+        {
+          "season": "2026",
+          "position": 11,
+          "total_points": 0
+        }
+      ],
+      "nights_won": 0,
+      "finals": 0,
+      "semi_finals": 0,
+      "matches_played": 18,
+      "matches_won": 2,
+      "matches_lost": 16,
+      "legs_played": 42,
+      "legs_won": 8,
+      "legs_lost": 34,
+      "leg_difference": -26,
+      "points": 0,
+      "bonus_points": 0,
+      "total_points": 0,
+      "rounds_played": 2,
+      "#": 15,
+      "win_rate": 11.11,
+      "leg_win_rate": 19.05
+    },
+    {
+      "player_id": "mark_sipos",
+      "seasons_played": 3,
+      "seasons": [
+        {
+          "season": "2024",
+          "position": 11,
+          "total_points": 0
+        },
+        {
+          "season": "2025",
+          "position": 14,
+          "total_points": 0
+        },
+        {
+          "season": "2026",
+          "position": 15,
+          "total_points": 0
+        }
+      ],
+      "nights_won": 0,
+      "finals": 0,
+      "semi_finals": 0,
+      "matches_played": 125,
+      "matches_won": 23,
+      "matches_lost": 102,
+      "legs_played": 287,
+      "legs_won": 71,
+      "legs_lost": 216,
+      "leg_difference": -145,
+      "points": 0,
+      "bonus_points": 0,
+      "total_points": 0,
+      "rounds_played": 13,
+      "#": 16,
+      "win_rate": 18.4,
+      "leg_win_rate": 24.74
+    }
+  ],
+  "champions": [
+    {
+      "season": "2024",
+      "rounds": 11,
+      "player_id": "berci_pusztai",
+      "total_points": 82,
+      "runner_up": "dani_gyulai_nagy",
+      "runner_up_points": 63,
+      "in_progress": false
+    },
+    {
+      "season": "2025",
+      "rounds": 10,
+      "player_id": "laci_ferenczi",
+      "total_points": 89,
+      "runner_up": "berci_pusztai",
+      "runner_up_points": 53,
+      "in_progress": false
+    },
+    {
+      "season": "2026",
+      "rounds": 7,
+      "player_id": "laci_ferenczi",
+      "total_points": 53,
+      "runner_up": "mate_vass",
+      "runner_up_points": 47,
+      "in_progress": true
+    }
+  ],
+  "highlights": {
+    "most_points": {
+      "count": 176,
+      "player_ids": [
+        "laci_ferenczi"
+      ]
+    },
+    "most_nights_won": {
+      "count": 11,
+      "player_ids": [
+        "laci_ferenczi"
+      ]
+    },
+    "most_finals": {
+      "count": 15,
+      "player_ids": [
+        "laci_ferenczi"
+      ]
+    },
+    "most_matches_won": {
+      "count": 190,
+      "player_ids": [
+        "laci_ferenczi"
+      ]
+    },
+    "most_seasons_won": {
+      "count": 1,
+      "player_ids": [
+        "berci_pusztai",
+        "laci_ferenczi"
+      ]
+    },
+    "most_180s": {
+      "count": 3,
+      "player_ids": [
+        "laci_ferenczi",
+        "mate_vass"
+      ]
+    },
+    "best_leg_difference": {
+      "count": 178,
+      "player_ids": [
+        "laci_ferenczi"
+      ]
+    }
+  }
+}

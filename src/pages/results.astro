@@ -1,0 +1,11 @@
+---
+// Newest round. Every other round: /results/<year>/<round>
+import RoundView from "../components/results/RoundView.astro";
+import { loadResults } from "../lib/players";
+
+const all = loadResults();
+const season = Object.keys(all).sort().at(-1)!;
+const round = Object.keys(all[season]).map(Number).sort((a, b) => a - b).at(-1)!;
+---
+
+<RoundView season={season} round={String(round)} />

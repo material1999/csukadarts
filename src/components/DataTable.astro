@@ -17,8 +17,9 @@
  * rows: array of objects keyed by column id. Cell values:
  *   text    number | string | null
  *   player  { id, name, avatar, href?, detail? }   avatar + name (+ small line)
- *   stack   { value, detail?, sort? }              value with a small line below;
- *                                                  `sort` is used when sorting
+ *   stack   { value, detail?, sort?, href? }       value with a small line below;
+ *                                                  `sort` is used when sorting,
+ *                                                  `href` turns the value into a link
  *   badge   { text, tone?: "win" | "loss" }
  *
  * Sorting: click a header for ascending, again for descending, and a
@@ -135,7 +136,9 @@ const config = JSON.stringify({
       case "stack":
         return (cell: any) =>
           h("span", { class: "dt-stack" }, [
-            h("span", {}, cell.value),
+            cell.href
+              ? h("a", { class: "dt-link", href: cell.href }, cell.value)
+              : h("span", {}, cell.value),
             cell.detail
               ? h("small", { class: "dt-detail" }, cell.detail)
               : null,
@@ -200,7 +203,8 @@ const config = JSON.stringify({
       search,
       sort: columns.some((c) => c.sortable),
       pagination:
-        pageSize && !showAll
+        // no page controls when everything fits on one page
+        pageSize && rows.length > pageSize && !showAll
           ? {
               limit: pageSize,
               summary: true,
@@ -432,9 +436,19 @@ const config = JSON.stringify({
     color: inherit;
     font-weight: 600;
     text-decoration: none;
+    white-space: nowrap;
   }
 
   a.dt-player:hover span {
+    text-decoration: underline;
+  }
+
+  .dt-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .dt-link:hover {
     text-decoration: underline;
   }
 
@@ -450,7 +464,7 @@ const config = JSON.stringify({
     background: #ededed;
   }
 
-  .dt-tr:hover .dt-avatar {
+  .dt-player:hover .dt-avatar {
     transform: scale(1.1);
   }
 
@@ -523,6 +537,7 @@ const config = JSON.stringify({
   }
 
   .dt-detail {
+    white-space: nowrap;
     color: var(--muted);
     font-size: 11px;
     font-weight: 500;

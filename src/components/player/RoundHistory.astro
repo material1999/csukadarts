@@ -1,6 +1,7 @@
 ---
 import DataTable from "../DataTable.astro";
 import { formatPercent } from "../../lib/format";
+import { roundUrl } from "../../lib/urls";
 
 interface Props {
   stats: any;
@@ -34,6 +35,7 @@ const rows = stats.rounds.all
       value: `Round ${round.round}`,
       detail: round.season,
       sort: round.season * 100 + round.round,
+      href: roundUrl(round.season, round.round),
     },
     standing: round.standing,
     points: round.points,

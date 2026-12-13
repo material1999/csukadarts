@@ -1,0 +1,68 @@
+---
+/** The players of the season as a row of avatars linking to their pages. */
+import { getPlayerName, getAvatarUrl } from "../../lib/players";
+
+interface Props {
+  ids: string[];
+}
+
+const { ids } = Astro.props;
+
+const players = await Promise.all(
+  ids.map(async (id) => ({
+    id,
+    name: getPlayerName(id),
+    avatar: await getAvatarUrl(id, 240),
+  }))
+);
+---
+
+<div class="strip">
+  {
+    players.map((player) => (
+      <a href={`/players/${player.id}`} class="player">
+        <img src={player.avatar} alt="" width="120" height="120" />
+        <span>{player.name}</span>
+      </a>
+    ))
+  }
+</div>
+
+<style>
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 20px 12px;
+  }
+
+  .player {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  img {
+    width: 120px;
+    height: 120px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    transition: transform 0.2s ease;
+  }
+
+  .player:hover img {
+    transform: scale(1.06);
+  }
+
+  .player:hover span {
+    text-decoration: underline;
+  }
+</style>

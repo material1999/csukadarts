@@ -1,0 +1,60 @@
+---
+import StatGrid from "../StatGrid.astro";
+import StatCard from "../StatCard.astro";
+import { getPlayerName } from "../../lib/players";
+
+interface Props {
+  round: any;
+}
+
+const { round } = Astro.props;
+const { info, season_summary: summary } = round;
+const podium = info.podium;
+
+const by180 = Object.entries(info["180s_by"] ?? {})
+  .map(([id, count]) => `${getPlayerName(id)} ${count}x`)
+  .join(" · ");
+
+const checkoutBy = (info.highest_checkout_by ?? [])
+  .map(getPlayerName)
+  .join(" · ");
+---
+
+<StatGrid>
+  <StatCard label="Winner" value={getPlayerName(podium.winner)} detail="1st place" />
+  <StatCard label="Runner-up" value={getPlayerName(podium.second)} detail="2nd place" />
+  <StatCard label="Third place" value={getPlayerName(podium.third)} detail="3rd place" />
+  <StatCard
+    label="Season leader"
+    value={getPlayerName(summary.leader)}
+    detail={
+      summary.gap_to_second === null
+        ? `${summary.leader_points} pts`
+        : `${summary.leader_points} pts · +${summary.gap_to_second} ahead`
+    }
+  />
+  <StatCard
+    label="Players"
+    value={info.number_of_players}
+    detail={`${info.matches_played} matches · ${info.legs_played} legs`}
+  />
+  <StatCard
+    label="Tournament 180s"
+    value={`${info["180s"]}x`}
+    detail={by180 || "none this round"}
+  />
+  <StatCard
+    label="Highest checkout"
+    value={info.highest_checkout ?? "—"}
+    detail={checkoutBy || undefined}
+  />
+  <StatCard
+    label="Biggest climb"
+    value={summary.biggest_climb ? getPlayerName(summary.biggest_climb.player_id) : "—"}
+    detail={
+      summary.biggest_climb
+        ? `+${summary.biggest_climb.move} place${summary.biggest_climb.move === 1 ? "" : "s"} to #${summary.biggest_climb["#"]}`
+        : "no one moved up"
+    }
+  />
+</StatGrid>

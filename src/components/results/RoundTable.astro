@@ -1,0 +1,71 @@
+---
+import DataTable from "../DataTable.astro";
+import { getPlayerName, getAvatarUrl } from "../../lib/players";
+import { formatPercent } from "../../lib/format";
+
+interface Props {
+  round: any;
+}
+
+const { round } = Astro.props;
+
+const signed = (value: number) => (value > 0 ? `+${value}` : String(value));
+
+const seasonAfter: Record<string, any> = Object.fromEntries(
+  round.season_after.map((row: any) => [row.player_id, row])
+);
+
+const moveCell = (move: number | null | undefined) =>
+  !move
+    ? { text: "–", tone: "", sort: 0 }
+    : move > 0
+      ? { text: `▲ ${move}`, tone: "win", sort: move }
+      : { text: `▼ ${-move}`, tone: "loss", sort: move };
+
+const columns = [
+  { id: "position", name: "#", width: "60px", muted: true, prefix: "#", sortable: true },
+  { id: "player", name: "Player", type: "player", sortable: true },
+  { id: "total", name: "Points", align: "center", bold: true, sortable: true },
+  { id: "bonus", name: "Bonus", align: "center", sortable: true },
+  { id: "matches", name: "Matches", type: "stack", align: "center", sortable: true },
+  { id: "winRate", name: "Win Rate", align: "center", sortable: true },
+  { id: "legs", name: "Legs", type: "stack", align: "center", sortable: true },
+  { id: "legDiff", name: "Leg Diff", type: "stack", align: "center", sortable: true },
+  { id: "season", name: "Season Pos.", align: "center", sortable: true },
+  { id: "move", name: "Move", type: "badge", sortable: true },
+];
+
+const rows = await Promise.all(
+  round.results.map(async (row: any) => {
+    const season = seasonAfter[row.player_id];
+
+    return {
+      position: row["#"],
+      player: {
+        id: row.player_id,
+        name: getPlayerName(row.player_id),
+        avatar: await getAvatarUrl(row.player_id),
+        href: `/players/${row.player_id}`,
+      },
+      total: row.total_points,
+      bonus: row.bonus_points ? `+${row.bonus_points}` : "–",
+      matches: {
+        value: row.matches_played,
+        detail: `${row.matches_won}W · ${row.matches_lost}L`,
+      },
+      winRate: formatPercent(
+        row.matches_played ? (row.matches_won / row.matches_played) * 100 : null
+      ),
+      legs: {
+        value: row.legs_played,
+        detail: `${row.legs_won}W · ${row.legs_lost}L`,
+      },
+      legDiff: { value: signed(row.leg_difference), sort: row.leg_difference },
+      season: season ? `#${season["#"]}` : "–",
+      move: moveCell(season?.move),
+    };
+  })
+);
+---
+
+<DataTable columns={columns} rows={rows} maxHeight={640} />

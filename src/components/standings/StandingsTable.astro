@@ -1,0 +1,78 @@
+---
+import DataTable from "../DataTable.astro";
+import { getPlayerName, getAvatarUrl } from "../../lib/players";
+import { formatPercent } from "../../lib/format";
+
+interface Props {
+  rows: any[];
+  /** all-time table: no "Move" column, adds the seasons played */
+  allTime?: boolean;
+}
+
+const { rows: standings, allTime = false } = Astro.props;
+
+const signed = (value: number) => (value > 0 ? `+${value}` : String(value));
+
+// places gained / lost since the previous round
+const moveCell = (move: number | null) =>
+  !move
+    ? { text: "–", tone: "", sort: 0 }
+    : move > 0
+      ? { text: `▲ ${move}`, tone: "win", sort: move }
+      : { text: `▼ ${-move}`, tone: "loss", sort: move };
+
+const allColumns = [
+  { id: "position", name: "#", width: "60px", muted: true, prefix: "#", sortable: true },
+  { id: "player", name: "Player", type: "player", sortable: true },
+  { id: "points", name: "Points", align: "center", bold: true, sortable: true },
+  { id: "move", name: "Move", type: "badge", sortable: true },
+  { id: "seasons", name: "Seasons", align: "center", sortable: true },
+  { id: "rounds", name: "Rounds", align: "center", sortable: true },
+  { id: "nights", name: "Nights Won", align: "center", sortable: true },
+  { id: "finals", name: "Finals", align: "center", sortable: true },
+  { id: "semis", name: "Semis", align: "center", sortable: true },
+  { id: "matches", name: "Matches", type: "stack", align: "center", sortable: true },
+  { id: "winRate", name: "Win Rate", align: "center", sortable: true },
+  { id: "legs", name: "Legs", type: "stack", align: "center", sortable: true },
+  { id: "legWinRate", name: "Leg Win Rate", align: "center", sortable: true },
+  { id: "legDiff", name: "Leg Diff", type: "stack", align: "center", sortable: true },
+  { id: "bonus", name: "Bonus", align: "center", sortable: true },
+];
+
+const columns = allColumns.filter((column) =>
+  allTime ? column.id !== "move" : column.id !== "seasons"
+);
+
+const rows = await Promise.all(
+  standings.map(async (row: any) => ({
+    position: row["#"],
+    player: {
+      id: row.player_id,
+      name: getPlayerName(row.player_id),
+      avatar: await getAvatarUrl(row.player_id),
+      href: `/players/${row.player_id}`,
+    },
+    move: moveCell(row.move),
+    seasons: row.seasons_played,
+    rounds: row.rounds_played,
+    nights: row.nights_won,
+    finals: row.finals,
+    semis: row.semi_finals,
+    matches: {
+      value: row.matches_played,
+      detail: `${row.matches_won}W · ${row.matches_lost}L`,
+    },
+    winRate: formatPercent(row.win_rate),
+    legs: {
+      value: row.legs_played,
+      detail: `${row.legs_won}W · ${row.legs_lost}L`,
+    },
+    legWinRate: formatPercent(row.leg_win_rate),
+    legDiff: { value: signed(row.leg_difference), sort: row.leg_difference },
+    bonus: row.bonus_points,
+    points: row.total_points,
+  }))
+);
+---
+
+<DataTable columns={columns} rows={rows} maxHeight={640} />

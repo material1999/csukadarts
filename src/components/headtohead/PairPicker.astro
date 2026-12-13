@@ -1,0 +1,121 @@
+---
+/**
+ * Choose two players and go to their head to head page.
+ * Only pairs that have met are available (there is no page otherwise).
+ */
+import { getPlayerName } from "../../lib/players";
+
+interface Props {
+  players: string[];
+  /** "a__b" keys of the pairs that have met */
+  keys: string[];
+  first?: string;
+  second?: string;
+}
+
+const { players, keys, first, second } = Astro.props;
+
+const options = players.map((id) => ({ id, name: getPlayerName(id) }));
+---
+
+<form class="picker" data-keys={JSON.stringify(keys)}>
+  <select name="a" aria-label="First player">
+    {
+      options.map((o) => (
+        <option value={o.id} selected={o.id === first}>
+          {o.name}
+        </option>
+      ))
+    }
+  </select>
+
+  <span class="vs">vs</span>
+
+  <select name="b" aria-label="Second player">
+    {
+      options.map((o, index) => (
+        <option value={o.id} selected={second ? o.id === second : index === 1}>
+          {o.name}
+        </option>
+      ))
+    }
+  </select>
+
+  <button type="submit" class="btn">Compare →</button>
+
+  <p class="message" role="status" hidden></p>
+</form>
+
+<script>
+  document
+    .querySelectorAll<HTMLFormElement>("form.picker")
+    .forEach((form) => {
+      const keys: string[] = JSON.parse(form.dataset.keys ?? "[]");
+      const message = form.querySelector<HTMLElement>(".message")!;
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const a = (form.elements.namedItem("a") as HTMLSelectElement).value;
+        const b = (form.elements.namedItem("b") as HTMLSelectElement).value;
+
+        if (a === b) {
+          message.textContent = "Choose two different players.";
+          message.hidden = false;
+          return;
+        }
+
+        if (!keys.includes([a, b].sort().join("__"))) {
+          message.textContent = "These two have not played each other yet.";
+          message.hidden = false;
+          return;
+        }
+
+        window.location.href = `/head-to-head/${a}/${b}`;
+      });
+    });
+</script>
+
+<style>
+  .picker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  select {
+    min-width: 200px;
+    padding: 10px 14px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  select:focus {
+    outline: none;
+    border-color: var(--dark);
+  }
+
+  .vs {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .message {
+    flex-basis: 100%;
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 13px;
+  }
+</style>

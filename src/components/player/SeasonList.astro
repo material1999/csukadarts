@@ -1,6 +1,7 @@
 ---
 import DataTable from "../DataTable.astro";
 import { formatPercent } from "../../lib/format";
+import { seasonUrl } from "../../lib/urls";
 
 interface Props {
   stats: any;
@@ -28,6 +29,7 @@ const rows = Object.entries(stats.seasons)
   .map(([season, data]: [string, any]) => ({
     season: {
       value: season,
+      href: seasonUrl(season),
       detail: `${data.roundsPlayed} round${data.roundsPlayed !== 1 ? "s" : ""}`,
     },
     standing: data.standing,

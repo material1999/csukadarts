@@ -1,0 +1,121 @@
+---
+import Chart from "../Chart.astro";
+import { getPlayerName } from "../../lib/players";
+
+interface Props {
+  round: any;
+}
+
+const { round } = Astro.props;
+
+// players in the order of the round result
+const players: any[] = round.results;
+
+// first names; players sharing one ("Dáni" / "Dani") also get the
+// first letter of the family name
+const plain = (text: string) =>
+  text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+const count = new Map<string, number>();
+players.forEach((row) => {
+  const key = plain(getPlayerName(row.player_id).split(" ")[0]);
+  count.set(key, (count.get(key) ?? 0) + 1);
+});
+
+const names = players.map((row) => {
+  const [first, ...rest] = getPlayerName(row.player_id).split(" ");
+  return count.get(plain(first))! > 1 ? `${first} ${rest.join(" ")[0]}.` : first;
+});
+---
+
+<div class="charts">
+  <div>
+    <p class="eyebrow">POINTS EARNED</p>
+
+    <Chart
+      type="bar"
+      stacked
+      height={280}
+      labels={names}
+      datasets={[
+        {
+          label: "Round points",
+          color: "#111111",
+          data: players.map((row) => row.points),
+        },
+        {
+          label: "Bonus",
+          color: "#a9a9a9",
+          data: players.map((row) => row.bonus_points),
+        },
+      ]}
+    />
+  </div>
+
+  <div>
+    <p class="eyebrow">LEGS WON AND LOST</p>
+
+    <Chart
+      type="bar"
+      height={280}
+      labels={names}
+      datasets={[
+        {
+          label: "Legs won",
+          color: "#111111",
+          data: players.map((row) => row.legs_won),
+        },
+        {
+          label: "Legs lost",
+          color: "#c9c9c9",
+          data: players.map((row) => row.legs_lost),
+        },
+      ]}
+    />
+  </div>
+
+  <div class="wide">
+    <p class="eyebrow">LEG DIFFERENCE</p>
+
+    <Chart
+      type="bar"
+      height={240}
+      labels={names}
+      legend={false}
+      datasets={[
+        {
+          label: "Leg difference",
+          color: "#111111",
+          negativeColor: "#c9c9c9",
+          data: players.map((row) => row.leg_difference),
+        },
+      ]}
+    />
+  </div>
+</div>
+
+<style>
+  .charts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .charts > div {
+    min-width: 0;
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  .eyebrow {
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 800px) {
+    .charts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

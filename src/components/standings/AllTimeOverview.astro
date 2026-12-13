@@ -1,0 +1,76 @@
+---
+import StatGrid from "../StatGrid.astro";
+import StatCard from "../StatCard.astro";
+import { getPlayerName } from "../../lib/players";
+
+interface Props {
+  allTime: any;
+}
+
+const { allTime } = Astro.props;
+const { info, highlights } = allTime;
+
+const names = (record: any) =>
+  record ? record.player_ids.map(getPlayerName).join(" · ") : "—";
+
+// "Laci Ferenczi 3x · Máté Vass 3x", most first
+const by180 = Object.entries(info["180s_by"] ?? {})
+  .sort((a: any, b: any) => b[1] - a[1])
+  .map(([id, count]) => `${getPlayerName(id)} ${count}x`)
+  .join(" · ");
+---
+
+<StatGrid>
+  <StatCard label="Seasons" value={info.seasons} detail={`${info.rounds} rounds played`} />
+  <StatCard label="Players" value={info.players} detail="have played at least once" />
+  <StatCard
+    label="Matches"
+    value={info.matches_played}
+    detail={`${info.legs_played} legs`}
+  />
+  <StatCard
+    label="Tournament 180s"
+    value={`${info["180s"]}x`}
+    detail={by180 || "none yet"}
+  />
+  <StatCard
+    label="Highest checkout"
+    value={info.highest_checkout}
+    detail={(info.highest_checkout_by ?? []).map(getPlayerName).join(" · ") || undefined}
+  />
+  <StatCard
+    label="Most points"
+    value={names(highlights.most_points)}
+    detail={highlights.most_points && `${highlights.most_points.count} pts`}
+  />
+  <StatCard
+    label="Most nights won"
+    value={names(highlights.most_nights_won)}
+    detail={highlights.most_nights_won && `${highlights.most_nights_won.count} nights`}
+  />
+  <StatCard
+    label="Most seasons won"
+    value={names(highlights.most_seasons_won)}
+    detail={highlights.most_seasons_won ? `${highlights.most_seasons_won.count} finished season${highlights.most_seasons_won.count === 1 ? "" : "s"}` : "no finished season yet"}
+  />
+  <StatCard
+    label="Most finals"
+    value={names(highlights.most_finals)}
+    detail={highlights.most_finals && `${highlights.most_finals.count} finals reached`}
+  />
+  <StatCard
+    label="Most matches won"
+    value={names(highlights.most_matches_won)}
+    detail={highlights.most_matches_won && `${highlights.most_matches_won.count} wins`}
+  />
+  <StatCard
+    label="Most 180s"
+    value={names(highlights.most_180s)}
+    detail={highlights.most_180s && `${highlights.most_180s.count}x in tournament rounds`}
+  />
+  <StatCard
+    label="Best leg difference"
+    value={names(highlights.best_leg_difference)}
+    detail={highlights.best_leg_difference && `+${highlights.best_leg_difference.count} legs`}
+  />
+</StatGrid>

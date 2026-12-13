@@ -1,0 +1,221 @@
+---
+/**
+ * Spotlight on the latest round: the podium and a few facts.
+ */
+import { getPlayerName, getAvatarUrl } from "../../lib/players";
+
+interface Props {
+  round: any;
+}
+
+const { round } = Astro.props;
+const { podium } = round;
+
+const place = async (id: string, label: string, size: number) => ({
+  id,
+  label,
+  size,
+  name: getPlayerName(id),
+  avatar: await getAvatarUrl(id, size * 2),
+});
+
+// 2nd – 1st – 3rd, the winner in the middle
+const podiumPlayers = [
+  await place(podium.second, "2nd", 88),
+  await place(podium.winner, "1st", 120),
+  await place(podium.third, "3rd", 88),
+];
+
+const by180 = Object.entries(round["180s_by"] ?? {})
+  .map(([id, count]) => `${getPlayerName(id)} ${count}x`)
+  .join(" · ");
+
+const checkoutBy = (round.highest_checkout_by ?? [])
+  .map(getPlayerName)
+  .join(" · ");
+
+const facts = [
+  { label: "Date", value: round.date },
+  { label: "Players", value: round.number_of_players },
+  { label: "Matches", value: round.matches_played },
+  { label: "Legs", value: round.legs_played },
+  { label: "180s", value: `${round["180s"]}x`, detail: by180 || undefined },
+  { label: "Highest checkout", value: round.highest_checkout ?? "—", detail: checkoutBy || undefined },
+];
+---
+
+<div class="last-round">
+  <div class="podium">
+    {
+      podiumPlayers.map((p) => (
+        <div class:list={["step", p.label === "1st" && "first"]}>
+          <a class="avatar" href={`/players/${p.id}`} tabindex="-1" aria-hidden="true">
+            <img
+              src={p.avatar}
+              alt=""
+              width={p.size}
+              height={p.size}
+              style={`width: ${p.size}px; height: ${p.size}px;`}
+            />
+          </a>
+
+          <span class="place">{p.label}</span>
+
+          <a class="name" href={`/players/${p.id}`}>{p.name}</a>
+        </div>
+      ))
+    }
+  </div>
+
+  <dl class="facts">
+    {
+      facts.map((fact) => (
+        <div>
+          <dt>{fact.label}</dt>
+          <dd>{fact.value}</dd>
+          {fact.detail && <span class="detail">{fact.detail}</span>}
+        </div>
+      ))
+    }
+  </dl>
+</div>
+
+<style>
+  .last-round {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 32px;
+    align-items: center;
+
+    padding: 32px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .podium {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 28px;
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    min-width: 0;
+    text-align: center;
+  }
+
+  .avatar {
+    display: flex;
+  }
+
+  .step img {
+    transition: transform 0.2s ease;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--border);
+  }
+
+  /* hovering the picture or the name triggers both effects */
+  .step:has(.avatar:hover, .name:hover) img {
+    transform: scale(1.05);
+  }
+
+  .step.first img {
+    border-color: var(--dark);
+  }
+
+  .place {
+    padding: 2px 10px;
+
+    background: var(--surface-2);
+    border-radius: 999px;
+
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  .first .place {
+    background: var(--dark);
+    color: white;
+  }
+
+  .name {
+    color: var(--text);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  .first .name {
+    font-size: 17px;
+  }
+
+  .step:has(.avatar:hover, .name:hover) .name {
+    text-decoration: underline;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 24px;
+
+    margin: 0;
+    padding-left: 32px;
+
+    border-left: 1px solid var(--border);
+  }
+
+  .facts dt {
+    color: var(--muted-2);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .facts dd {
+    margin: 4px 0 0;
+
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .detail {
+    display: block;
+    margin-top: 2px;
+
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  @media (max-width: 900px) {
+    .last-round {
+      grid-template-columns: 1fr;
+      padding: 24px;
+    }
+
+    .facts {
+      padding-left: 0;
+      padding-top: 24px;
+
+      border-left: none;
+      border-top: 1px solid var(--border);
+    }
+  }
+
+  @media (max-width: 500px) {
+    .podium {
+      gap: 14px;
+    }
+  }
+</style>

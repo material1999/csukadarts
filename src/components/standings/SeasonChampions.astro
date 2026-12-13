@@ -1,0 +1,48 @@
+---
+import DataTable from "../DataTable.astro";
+import { getPlayerName, getAvatarUrl } from "../../lib/players";
+import { seasonUrl } from "../../lib/urls";
+
+interface Props {
+  champions: any[];
+}
+
+const { champions } = Astro.props;
+
+const player = async (id: string) => ({
+  id,
+  name: getPlayerName(id),
+  avatar: await getAvatarUrl(id),
+  href: `/players/${id}`,
+});
+
+const columns = [
+  { id: "season", name: "Season", type: "stack", bold: true, sortable: true },
+  { id: "champion", name: "Champion", type: "player", sortable: true },
+  { id: "points", name: "Points", align: "center", sortable: true },
+  { id: "runnerUp", name: "Runner-up", type: "player", sortable: true },
+  { id: "runnerUpPoints", name: "Points", align: "center", sortable: true },
+  { id: "gap", name: "Gap", align: "center", sortable: true },
+];
+
+// newest season first; the running season only has a leader so far
+const rows = await Promise.all(
+  [...champions].reverse().map(async (season: any) => ({
+    season: {
+      value: season.season,
+      href: seasonUrl(season.season),
+      detail: season.in_progress
+        ? `leader after ${season.rounds} rounds`
+        : `${season.rounds} rounds`,
+      sort: Number(season.season),
+    },
+    champion: await player(season.player_id),
+    points: season.total_points,
+    runnerUp: await player(season.runner_up),
+    runnerUpPoints: season.runner_up_points,
+    gap: `+${season.total_points - season.runner_up_points}`,
+  }))
+);
+---
+
+<DataTable columns={columns} rows={rows} />

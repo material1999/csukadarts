@@ -1,0 +1,70 @@
+---
+import StatGrid from "../StatGrid.astro";
+import StatCard from "../StatCard.astro";
+import { getPlayerName } from "../../lib/players";
+
+interface Props {
+  season: any;
+}
+
+const { season } = Astro.props;
+const { info, highlights, standings } = season;
+
+const names = (ids: string[]) => ids.map(getPlayerName).join(" · ");
+
+const checkoutBy = names(info.highest_checkout_by ?? []);
+// "Máté Vass 3x · Tomi Csánk 1x", most 180s first
+const by180 = Object.entries(info["180s_by"] ?? {})
+  .sort((a: any, b: any) => b[1] - a[1])
+  .map(([id, count]) => `${getPlayerName(id)} ${count}x`)
+  .join(" · ");
+
+const leader = highlights.leader;
+---
+
+<StatGrid>
+  <StatCard
+    label="Rounds played"
+    value={info.rounds}
+    detail={`${highlights.average_players} players per round`}
+  />
+  <StatCard
+    label="Players"
+    value={info.players}
+    detail={`${info.matches_played} matches · ${info.legs_played} legs`}
+  />
+  <StatCard
+    label="Different round winners"
+    value={highlights.different_winners}
+    detail={`out of ${info.rounds} rounds`}
+  />
+  <StatCard
+    label="Lead changes"
+    value={highlights.lead_changes}
+    detail="times the table leader changed"
+  />
+  <StatCard
+    label="Leader"
+    value={getPlayerName(leader.player_id)}
+    detail={
+      leader.gap_to_second === null
+        ? `${leader.total_points} pts`
+        : `${leader.total_points} pts · +${leader.gap_to_second} ahead`
+    }
+  />
+  <StatCard
+    label="Tournament 180s"
+    value={`${info["180s"]}x`}
+    detail={by180 || "none yet"}
+  />
+  <StatCard
+    label="Highest checkout"
+    value={info.highest_checkout ?? "—"}
+    detail={checkoutBy || undefined}
+  />
+  <StatCard
+    label="Matches per round"
+    value={highlights.matches_per_round}
+    detail="on average"
+  />
+</StatGrid>

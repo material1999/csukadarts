@@ -1,0 +1,234 @@
+---
+/** Two players, their record and the share of wins as a split bar. */
+import {
+  getPlayer,
+  getPlayerName,
+  getPlayerNickname,
+  getAvatarUrl,
+} from "../../lib/players";
+
+interface Props {
+  pair: any;
+}
+
+const { pair } = Astro.props;
+
+const side = async (id: string, wins: number, legs: number) => ({
+  id,
+  wins,
+  legs,
+  name: getPlayerName(id),
+  nickname: getPlayerNickname(id),
+  avatar: await getAvatarUrl(id, 200),
+});
+
+const me = await side(pair.me, pair.wins, pair.legsWon);
+const opponent = await side(pair.opponent, pair.losses, pair.legsLost);
+
+const total = pair.matches;
+const meShare = total ? (pair.wins / total) * 100 : 50;
+const oppShare = total ? (pair.losses / total) * 100 : 50;
+const draws = 100 - meShare - oppShare;
+---
+
+<div class="faceoff">
+  <div class="side">
+    <a class="avatar" href={`/players/${me.id}`} tabindex="-1" aria-hidden="true">
+      <img src={me.avatar} alt="" width="100" height="100" />
+    </a>
+    <a href={`/players/${me.id}`} class="name">{me.name}</a>
+    <span class="nick">{me.nickname}</span>
+  </div>
+
+  <div class="score">
+    <div class="numbers">
+      <strong class:list={[pair.wins > pair.losses && "lead"]}>{me.wins}</strong>
+      <span>–</span>
+      <strong class:list={[pair.losses > pair.wins && "lead"]}>{opponent.wins}</strong>
+    </div>
+
+    <p class="label">MATCHES WON · {total} PLAYED</p>
+
+    <div class="bar" aria-hidden="true">
+      <span class="left" style={`width: ${meShare}%`}></span>
+      {draws > 0 && <span class="draw" style={`width: ${draws}%`}></span>}
+      <span class="right" style={`width: ${oppShare}%`}></span>
+    </div>
+
+    <div class="percent">
+      <span>{meShare.toFixed(0)}%</span>
+      <span>{oppShare.toFixed(0)}%</span>
+    </div>
+  </div>
+
+  <div class="side">
+    <a class="avatar" href={`/players/${opponent.id}`} tabindex="-1" aria-hidden="true">
+      <img src={opponent.avatar} alt="" width="100" height="100" />
+    </a>
+    <a href={`/players/${opponent.id}`} class="name">{opponent.name}</a>
+    <span class="nick">{opponent.nickname}</span>
+  </div>
+</div>
+
+<style>
+  .faceoff {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1fr;
+    align-items: center;
+    gap: 24px;
+
+    padding: 32px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+
+    min-width: 0;
+    text-align: center;
+  }
+
+  .avatar {
+    display: flex;
+  }
+
+  .side img {
+    width: 100px;
+    height: 100px;
+
+    transition: transform 0.2s ease;
+
+    border: 3px solid var(--border);
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .name {
+    margin-top: 6px;
+
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  /* hovering the picture or the name triggers both effects */
+  .side:has(.avatar:hover, .name:hover) img {
+    transform: scale(1.05);
+  }
+
+  .side:has(.avatar:hover, .name:hover) .name {
+    text-decoration: underline;
+  }
+
+  .nick {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .score {
+    text-align: center;
+  }
+
+  .numbers {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 14px;
+
+    font-size: 56px;
+    letter-spacing: -0.04em;
+  }
+
+  .numbers strong {
+    color: var(--muted-2);
+    font-weight: 800;
+  }
+
+  .numbers strong.lead {
+    color: var(--text);
+  }
+
+  .numbers span {
+    color: var(--muted-2);
+    font-weight: 400;
+  }
+
+  .label {
+    margin: 4px 0 16px;
+
+    color: var(--muted-2);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+  }
+
+  .bar {
+    display: flex;
+    height: 10px;
+
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .bar .left {
+    background: var(--dark);
+  }
+
+  .bar .right {
+    background: var(--border-strong);
+  }
+
+  .bar .draw {
+    background: var(--surface-2);
+  }
+
+  .percent {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 6px;
+
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  @media (max-width: 800px) {
+    .faceoff {
+      grid-template-columns: 1fr;
+      padding: 24px;
+    }
+
+    .side {
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .side img {
+      width: 56px;
+      height: 56px;
+    }
+
+    .name {
+      margin-top: 0;
+    }
+
+    .side {
+      flex-wrap: wrap;
+    }
+
+    .score {
+      order: -1;
+    }
+  }
+</style>

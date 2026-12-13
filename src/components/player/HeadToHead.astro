@@ -6,12 +6,14 @@ import {
   getAvatarUrl,
 } from "../../lib/players";
 import { formatPercent } from "../../lib/format";
+import { pairUrl } from "../../lib/urls";
 
 interface Props {
   stats: any;
+  playerId: string;
 }
 
-const { stats } = Astro.props;
+const { stats, playerId } = Astro.props;
 
 const rate = (value: number | null) => ({
   value: formatPercent(value),
@@ -55,7 +57,11 @@ const rows = await Promise.all(
         href: `/players/${opponentId}`,
       },
       matches: h2h.matches,
-      record: { value: `${h2h.wins}–${h2h.losses}`, sort: h2h.wins },
+      record: {
+        value: `${h2h.wins}–${h2h.losses}`,
+        sort: h2h.wins,
+        href: pairUrl(playerId, opponentId),
+      },
       winRate: rate(h2h.winRate),
       legs: { value: `${h2h.legsWon}–${h2h.legsLost}`, sort: h2h.legsWon },
       legWinRate: rate(h2h.legWinRate),

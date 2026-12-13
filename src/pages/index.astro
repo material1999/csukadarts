@@ -3,8 +3,19 @@ import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
 import PageSection from "../components/PageSection.astro";
 import DataTable from "../components/DataTable.astro";
+import StatGrid from "../components/StatGrid.astro";
+import StatCard from "../components/StatCard.astro";
+import LastRound from "../components/home/LastRound.astro";
+import FormGuide from "../components/home/FormGuide.astro";
+import PlayersStrip from "../components/home/PlayersStrip.astro";
+import TitleRace from "../components/standings/TitleRace.astro";
+import SeasonOverview from "../components/standings/SeasonOverview.astro";
+import RoundByRound from "../components/standings/RoundByRound.astro";
+import SeasonChampions from "../components/standings/SeasonChampions.astro";
 import {
   loadHome,
+  loadStandings,
+  loadAllTime,
   getPlayerName,
   getAvatarUrl,
 } from "../lib/players";
@@ -16,6 +27,17 @@ const lastRound = homeData.last_round;
 const lastRoundWinner = homeData.last_round_winner;
 const lastRoundRunnerUp = homeData.last_round_runner_up;
 const standings = homeData.standings;
+
+const season = loadStandings()[String(currentSeason)];
+const allTime = loadAllTime();
+const roundsSoFar = season.info.rounds;
+
+// the last 5 rounds of the season for the "recent rounds" table
+const recentSeason = { ...season, rounds: season.rounds.slice(-5) };
+
+const hl = allTime.highlights;
+const names = (record: any) =>
+  record ? record.player_ids.map(getPlayerName).join(" · ") : "—";
 
 const standingsColumns = [
   { id: "position", name: "#", width: "60px", muted: true, prefix: "#" },
@@ -45,162 +67,111 @@ const standingsRows = await Promise.all(
   <div class="page">
     <PageHero
       title={`${currentSeason} Season`}
-      subtitle="Current standings, results and tournament statistics."
+      subtitle={`After ${roundsSoFar} round${roundsSoFar === 1 ? "" : "s"} · ${getPlayerName(standings[0].player_id)} leads with ${standings[0].total_points} points`}
     />
 
     <section class="content container">
-      <!-- ======================================================
-           STANDINGS
-           ====================================================== -->
+      <!-- LATEST ROUND -->
+      <PageSection eyebrow={`ROUND ${lastRound}`} title="Latest Round">
+        <a slot="actions" href="/results" class="btn">Round details →</a>
+      </PageSection>
 
-      <PageSection eyebrow="CURRENT SEASON" title="Standings" />
+      <LastRound round={homeData.latest_round} />
+
+      <!-- STANDINGS -->
+      <PageSection spaced eyebrow="CURRENT SEASON" title="Standings">
+        <a slot="actions" href="/standings" class="btn">Full standings →</a>
+      </PageSection>
 
       <DataTable columns={standingsColumns} rows={standingsRows} />
 
-      <a
-        href={`/standings?season=${currentSeason}`}
-        class="btn standings-button"
-      >
-        View full standings →
-      </a>
+      <!-- TITLE RACE -->
+      {
+        roundsSoFar >= 2 && (
+          <>
+            <PageSection spaced eyebrow="CURRENT SEASON" title="Title Race" />
+            <TitleRace season={season} />
+          </>
+        )
+      }
 
+      <!-- SEASON AT A GLANCE -->
+      <PageSection spaced eyebrow="CURRENT SEASON" title="Season at a Glance">
+        <a slot="actions" href="/standings#records" class="btn">Season records →</a>
+      </PageSection>
 
-      <!-- ======================================================
-           DASHBOARD
-           ====================================================== -->
+      <SeasonOverview season={season} />
 
-      <div class="dashboard-grid">
+      <!-- FORM -->
+      {
+        homeData.rising.length > 0 && (
+          <>
+            <PageSection spaced eyebrow="FORM GUIDE" title="On the Rise" />
+            <FormGuide rising={homeData.rising} />
+          </>
+        )
+      }
 
-        <!-- Last Round -->
-        <div class="dashboard-card">
-          <p class="card-label">LAST ROUND</p>
+      {
+        homeData.falling.length > 0 && (
+          <>
+            <PageSection spaced eyebrow="FORM GUIDE" title="Out of Form" />
+            <FormGuide rising={homeData.falling} direction="down" />
+          </>
+        )
+      }
 
-          <h3>{currentSeason} - Round {lastRound}</h3>
+      <!-- RECENT ROUNDS -->
+      <PageSection spaced eyebrow="RESULTS" title="Recent Rounds">
+        <a slot="actions" href="/results" class="btn">All results →</a>
+      </PageSection>
 
-          <p class="card-placeholder">
-            {getPlayerName(lastRoundWinner)} won against {getPlayerName(lastRoundRunnerUp)}.
-          </p>
+      <RoundByRound season={recentSeason} year={String(currentSeason)} />
 
-          <a
-            href={`/results?year=${currentSeason}&round=${lastRound}`}
-            class="btn dashboard-button"
-          >
-            View round →
-          </a>
-        </div>
+      <!-- HALL OF FAME -->
+      <PageSection spaced eyebrow="ALL SEASONS" title="Hall of Fame">
+        <a slot="actions" href="/standings/all-time" class="btn">All-time standings →</a>
+      </PageSection>
 
-        <!-- Season Statistics -->
-        <div class="dashboard-card">
-          <p class="card-label">SEASON STATISTICS</p>
+      <SeasonChampions champions={allTime.champions} />
 
-          <h3>{currentSeason} Statistics</h3>
-
-          <p class="card-placeholder">
-            {getPlayerName(standings[0].player_id)} is leading with {standings[0].total_points} points.
-          </p>
-
-          <a
-            href={`/stats?year=${currentSeason}`}
-            class="btn dashboard-button"
-          >
-            View statistics →
-          </a>
-        </div>
-
-        <!-- Results -->
-        <div class="dashboard-card">
-          <p class="card-label">RESULTS</p>
-
-          <h3>All Results</h3>
-
-          <p class="card-placeholder">
-            Browse results from every round and season.
-          </p>
-
-          <a href="/results" class="btn dashboard-button">
-            View all results →
-          </a>
-        </div>
+      <div class="gap">
+        <StatGrid>
+          <StatCard
+            label="Most points"
+            value={names(hl.most_points)}
+            detail={hl.most_points && `${hl.most_points.count} pts all-time`}
+          />
+          <StatCard
+            label="Most nights won"
+            value={names(hl.most_nights_won)}
+            detail={hl.most_nights_won && `${hl.most_nights_won.count} nights`}
+          />
+          <StatCard
+            label="Highest checkout"
+            value={allTime.info.highest_checkout}
+            detail={(allTime.info.highest_checkout_by ?? []).map(getPlayerName).join(" · ") || undefined}
+          />
+          <StatCard
+            label="Most 180s"
+            value={names(hl.most_180s)}
+            detail={hl.most_180s && `${hl.most_180s.count}x in tournament rounds`}
+          />
+        </StatGrid>
       </div>
+
+      <!-- PLAYERS -->
+      <PageSection spaced eyebrow="THE FIELD" title="Players of the Season">
+        <a slot="actions" href="/players" class="btn">All players →</a>
+      </PageSection>
+
+      <PlayersStrip ids={homeData.season_players} />
     </section>
   </div>
 </Layout>
 
 <style>
-  /* ============================================================
-     STANDINGS
-     ============================================================ */
-
-  .standings-button {
+  .gap {
     margin-top: 16px;
   }
-
-  .dashboard-button {
-    margin-top: 20px;
-  }
-
-
-  /* ============================================================
-     DASHBOARD CARDS
-     ============================================================ */
-
-  .dashboard-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-
-    gap: 20px;
-    margin-top: 20px;
-  }
-
-  .dashboard-card {
-    min-height: 220px;
-    padding: 24px;
-
-    display: flex;
-    flex-direction: column;
-
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-  }
-
-  .card-label {
-    margin: 0 0 24px;
-
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-
-    color: var(--muted-2);
-  }
-
-  .dashboard-card h3 {
-    margin: 0 0 10px;
-
-    font-size: 24px;
-  }
-
-  .card-placeholder {
-    margin: 0;
-
-    color: var(--muted);
-    font-size: 14px;
-  }
-
-  .dashboard-card .dashboard-button {
-    align-self: flex-start;
-    margin-top: auto;
-  }
-
-
-  /* ============================================================
-     RESPONSIVE
-     ============================================================ */
-
-  @media (max-width: 800px) {
-    .dashboard-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
 </style>
