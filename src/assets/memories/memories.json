@@ -1,0 +1,37 @@
+{
+  "story": {
+    "title": "How it started",
+    "paragraphs": [
+      "Write the story of the league here: how the first night came about, who was there and what it felt like.",
+      "A second paragraph for what it turned into, and why everyone keeps coming back.",
+      "A last line for the people."
+    ],
+    "signature": ""
+  },
+
+  "thenAndNow": {
+    "startedTitle": "How it started",
+    "startedCaption": "Paper score sheets, one board and a lot of counting by hand.",
+    "nowTitle": "How it is now",
+    "nowCaption": "Many boards, light rings and a website that tracks everything."
+  },
+
+  "videos": [
+    {
+      "youtube": "",
+      "title": "First video",
+      "season": null,
+      "round": null,
+      "caption": ""
+    },
+    {
+      "youtube": "",
+      "title": "Second video",
+      "season": null,
+      "round": null,
+      "caption": ""
+    }
+  ],
+
+  "captions": {}
+}

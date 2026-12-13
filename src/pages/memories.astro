@@ -1,0 +1,69 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageSection from "../components/PageSection.astro";
+import SectionNav from "../components/SectionNav.astro";
+import MemoriesHero from "../components/memories/MemoriesHero.astro";
+import Story from "../components/memories/Story.astro";
+import TeamYears from "../components/memories/TeamYears.astro";
+import ThenNow from "../components/memories/ThenNow.astro";
+import Winners from "../components/memories/Winners.astro";
+import Videos from "../components/memories/Videos.astro";
+import Albums from "../components/memories/Albums.astro";
+import { photosIn } from "../lib/memories";
+
+// the newest team photo (last file name) is the big one at the top
+const team = await photosIn("team");
+const hero = team[team.length - 1];
+const olderTeams = team.slice(0, -1).reverse();
+
+const links = [
+  { id: "story", label: "Our Story" },
+  { id: "then-now", label: "Then & Now" },
+  { id: "winners", label: "Winners" },
+  { id: "videos", label: "Videos" },
+  { id: "albums", label: "Albums" },
+];
+---
+
+<Layout title="Memories | Csuka Utca Invitational Masters">
+  <MemoriesHero
+    photo={hero}
+    title="Memories"
+    subtitle="The nights we played, the people who showed up and how it grew."
+  />
+
+  <SectionNav links={links} />
+
+  <section class="content container">
+    <div id="story" class="story-section">
+      <Story />
+    </div>
+
+    {
+      olderTeams.length > 0 && (
+        <>
+          <PageSection spaced eyebrow="THE TEAM" title="Teams Through the Years" />
+          <TeamYears photos={olderTeams} />
+        </>
+      )
+    }
+
+    <PageSection id="then-now" spaced eyebrow="THEN & NOW" title="How It Started, How It Is Going" />
+    <ThenNow />
+
+    <PageSection id="winners" spaced eyebrow="THE CHAMPIONS" title="Winners of Every Night" />
+    <Winners />
+
+    <PageSection id="videos" spaced eyebrow="WATCH" title="Videos" />
+    <Videos />
+
+    <PageSection id="albums" spaced eyebrow="PHOTOS" title="Albums" />
+    <Albums />
+  </section>
+</Layout>
+
+<style>
+  .story-section {
+    scroll-margin-top: 72px;
+  }
+</style>

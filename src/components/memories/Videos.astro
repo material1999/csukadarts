@@ -1,0 +1,156 @@
+---
+/**
+ * YouTube videos (memories.json -> videos). The player loads only when
+ * clicked, so the page stays light and nothing is requested from YouTube
+ * before that. An entry without a video id shows an empty slot.
+ */
+import { content } from "../../lib/memories";
+import { roundUrl } from "../../lib/urls";
+
+const videos = content.videos.map((video: any) => ({
+  ...video,
+  href: video.season && video.round ? roundUrl(video.season, video.round) : undefined,
+  context:
+    video.season && video.round
+      ? `${video.season} · Round ${video.round}`
+      : undefined,
+}));
+---
+
+<div class="videos">
+  {
+    videos.map((video: any) => (
+      <div class="video">
+        {video.youtube ? (
+          <button type="button" class="player" data-youtube={video.youtube} aria-label={`Play: ${video.title}`}>
+            <span class="play" aria-hidden="true">▶</span>
+          </button>
+        ) : (
+          <div class="player empty">
+            <span>Video coming soon</span>
+          </div>
+        )}
+
+        <div class="meta">
+          <strong>{video.title}</strong>
+          {video.caption && <span>{video.caption}</span>}
+          {video.href && <a href={video.href}>{video.context} →</a>}
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".player[data-youtube]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const frame = document.createElement("iframe");
+
+      frame.src = `https://www.youtube-nocookie.com/embed/${button.dataset.youtube}?autoplay=1&rel=0`;
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      frame.title = button.getAttribute("aria-label") ?? "Video";
+      frame.className = "frame";
+
+      button.replaceWith(frame);
+    });
+  });
+</script>
+
+<style>
+  .videos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .video {
+    min-width: 0;
+  }
+
+  .player,
+  .video :global(.frame) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    border: none;
+    border-radius: var(--radius);
+  }
+
+  .player {
+    background: var(--dark);
+    color: white;
+    cursor: pointer;
+  }
+
+  .play {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+
+    font-size: 22px;
+    padding-left: 4px;
+
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .player:hover .play {
+    background: rgba(255, 255, 255, 0.26);
+    transform: scale(1.08);
+  }
+
+  .player.empty {
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+
+    color: var(--muted-2);
+    cursor: default;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    margin-top: 10px;
+  }
+
+  .meta strong {
+    font-size: 15px;
+  }
+
+  .meta span {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .meta a {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .meta a:hover {
+    color: var(--text);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 800px) {
+    .videos {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

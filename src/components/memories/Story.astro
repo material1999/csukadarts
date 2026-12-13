@@ -1,0 +1,92 @@
+---
+/** The personal introduction (texts: memories.json) with a few numbers. */
+import { content } from "../../lib/memories";
+import { loadAllTime } from "../../lib/players";
+
+const { story } = content;
+const info = loadAllTime().info;
+
+const facts = [
+  { value: info.seasons, label: "seasons" },
+  { value: info.rounds, label: "rounds" },
+  { value: info.players, label: "players" },
+  { value: info.matches_played, label: "matches" },
+];
+---
+
+<div class="story">
+  <h3>{story.title}</h3>
+
+  {story.paragraphs.map((text) => <p>{text}</p>)}
+
+  {story.signature && <p class="signature">{story.signature}</p>}
+
+  <dl class="facts">
+    {
+      facts.map((fact) => (
+        <div>
+          <dt>{fact.value}</dt>
+          <dd>{fact.label}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</div>
+
+<style>
+  .story {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  h3 {
+    margin: 0 0 20px;
+
+    font-size: 28px;
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    margin: 0 0 18px;
+
+    color: var(--text);
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  .signature {
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .facts {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+
+    margin: 32px 0 0;
+    padding: 20px 0 0;
+
+    border-top: 1px solid var(--border);
+  }
+
+  .facts div {
+    text-align: center;
+  }
+
+  dt {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+
+  dd {
+    margin: 2px 0 0;
+
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+</style>

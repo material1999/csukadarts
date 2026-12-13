@@ -1,0 +1,102 @@
+---
+/** One album per season (src/assets/memories/seasons/<year>/). */
+import PhotoGrid from "./PhotoGrid.astro";
+import { photosIn, seasonFolders } from "../../lib/memories";
+import { loadStandings } from "../../lib/players";
+import { seasonUrl } from "../../lib/urls";
+
+// every season of the league, plus any extra photo folder
+const seasons = seasonFolders(Object.keys(loadStandings()));
+
+const albums = await Promise.all(
+  seasons.map(async (season) => ({ season, photos: await photosIn(`seasons/${season}`) }))
+);
+---
+
+<nav class="pills" aria-label="Seasons">
+  {albums.map((a) => <a href={`#album-${a.season}`}>{a.season}</a>)}
+</nav>
+
+{
+  albums.map((album, index) => (
+    <div class:list={["album", index > 0 && "next"]} id={`album-${album.season}`}>
+      <div class="head">
+        <h3>{album.season}</h3>
+        <span class="count">
+          {album.photos.length} photo{album.photos.length === 1 ? "" : "s"}
+        </span>
+        <a href={seasonUrl(album.season)} class="link">Season standings →</a>
+      </div>
+
+      <PhotoGrid photos={album.photos} group={`season-${album.season}`} empty={`${album.season} photos coming soon`} />
+    </div>
+  ))
+}
+
+<style>
+  .pills {
+    display: flex;
+    gap: 8px;
+
+    margin-bottom: 20px;
+  }
+
+  .pills a {
+    padding: 7px 14px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .pills a:hover {
+    border-color: var(--dark);
+  }
+
+  .album {
+    scroll-margin-top: 80px;
+  }
+
+  .album.next {
+    margin-top: 40px;
+  }
+
+  .head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+
+    margin-bottom: 14px;
+  }
+
+  h3 {
+    margin: 0;
+
+    font-size: 26px;
+    letter-spacing: -0.03em;
+  }
+
+  .count {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .link {
+    margin-left: auto;
+
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .link:hover {
+    color: var(--text);
+    text-decoration: underline;
+  }
+</style>

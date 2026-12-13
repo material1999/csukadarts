@@ -1,0 +1,13 @@
+---
+/** Older team photos; only shown when there is more than one. */
+import PhotoGrid from "./PhotoGrid.astro";
+import type { Photo } from "../../lib/memories";
+
+interface Props {
+  photos: Photo[];
+}
+
+const { photos } = Astro.props;
+---
+
+<PhotoGrid photos={photos} group="team" />

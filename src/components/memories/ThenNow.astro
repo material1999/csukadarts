@@ -1,0 +1,101 @@
+---
+/** "How it started" next to "How it is now", with real numbers. */
+import PhotoGrid from "./PhotoGrid.astro";
+import { content, photosIn } from "../../lib/memories";
+import { loadResults } from "../../lib/players";
+
+const text = content.thenAndNow;
+
+const started = await photosIn("then-and-now/started");
+const now = await photosIn("then-and-now/now");
+
+// the very first and the latest round of the league
+const results = loadResults();
+const seasons = Object.keys(results).sort();
+const firstSeason = seasons[0];
+const lastSeason = seasons[seasons.length - 1];
+const roundsOf = (s: string) =>
+  Object.keys(results[s]).map(Number).sort((a, b) => a - b);
+
+const firstRound = results[firstSeason][roundsOf(firstSeason)[0]].info;
+const lastRounds = roundsOf(lastSeason);
+const lastRound = results[lastSeason][lastRounds[lastRounds.length - 1]].info;
+
+const line = (info: any) =>
+  `${info.date} · ${info.number_of_players} players · ${info.matches_played} matches`;
+---
+
+<div class="then-now">
+  <div class="side">
+    <p class="eyebrow">THEN</p>
+    <h3>{text.startedTitle}</h3>
+    <p class="caption">{text.startedCaption}</p>
+    <p class="numbers">First round · {line(firstRound)}</p>
+
+    <PhotoGrid photos={started} group="started" empty="Photos from the first rounds" />
+  </div>
+
+  <div class="side">
+    <p class="eyebrow">NOW</p>
+    <h3>{text.nowTitle}</h3>
+    <p class="caption">{text.nowCaption}</p>
+    <p class="numbers">Latest round · {line(lastRound)}</p>
+
+    <PhotoGrid photos={now} group="now" empty="Photos of the setup today" />
+  </div>
+</div>
+
+<style>
+  .then-now {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .side {
+    min-width: 0;
+  }
+
+  .eyebrow {
+    margin-bottom: 6px;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+
+    font-size: 24px;
+    letter-spacing: -0.03em;
+  }
+
+  .caption {
+    margin: 0 0 6px;
+
+    color: var(--text);
+    font-size: 15px;
+  }
+
+  .numbers {
+    margin: 0 0 16px;
+
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* one column of photos per side */
+  .side :global(.grid) {
+    columns: 2;
+  }
+
+  @media (max-width: 900px) {
+    .then-now {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .side :global(.grid) {
+      columns: 1;
+    }
+  }
+</style>

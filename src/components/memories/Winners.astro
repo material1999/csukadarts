@@ -1,0 +1,158 @@
+---
+/**
+ * One card per round winner, newest first, grouped by season.
+ * Photo: src/assets/memories/winners/<season>-round-<n>.jpg
+ * Without it the winner's avatar is shown.
+ */
+import { loadResults, getPlayerName, getAvatarUrl } from "../../lib/players";
+import { photoNamed } from "../../lib/memories";
+import { roundUrl } from "../../lib/urls";
+
+const results = loadResults();
+
+const seasons = await Promise.all(
+  Object.keys(results)
+    .sort()
+    .reverse()
+    .map(async (season) => ({
+      season,
+      winners: await Promise.all(
+        Object.keys(results[season])
+          .map(Number)
+          .sort((a, b) => b - a)
+          .map(async (round) => {
+            const info = results[season][round].info;
+            const id = info.podium.winner;
+            const photo = await photoNamed("winners", `${season}-round-${round}`);
+
+            return {
+              id,
+              season,
+              round,
+              date: info.date,
+              name: getPlayerName(id),
+              image: photo?.thumb ?? (await getAvatarUrl(id, 480)),
+              hasPhoto: Boolean(photo),
+            };
+          })
+      ),
+    }))
+);
+---
+
+{
+  seasons.map(({ season, winners }) => (
+    <div class="season">
+      <p class="eyebrow">{season}</p>
+
+      <div class="wall">
+        {winners.map((w) => (
+          <div class:list={["card", !w.hasPhoto && "no-photo"]}>
+            <a href={roundUrl(w.season, w.round)} class="photo" tabindex="-1" aria-hidden="true">
+              <img src={w.image} alt="" loading="lazy" />
+            </a>
+
+            <div class="info">
+              <a href={`/players/${w.id}`} class="name">{w.name}</a>
+              <a href={roundUrl(w.season, w.round)} class="round">
+                Round {w.round} · {w.date}
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  ))
+}
+
+<style>
+  .season + .season {
+    margin-top: 32px;
+  }
+
+  .eyebrow {
+    margin-bottom: 10px;
+  }
+
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .card {
+    min-width: 0;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    overflow: hidden;
+  }
+
+  .photo {
+    display: block;
+    aspect-ratio: 1 / 1;
+
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+
+  .photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.3s ease;
+  }
+
+  .card:hover .photo img {
+    transform: scale(1.04);
+  }
+
+  /* the avatar stands in until there is a winner photo */
+  .no-photo .photo img {
+    filter: grayscale(1);
+    opacity: 0.85;
+  }
+
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    padding: 12px 14px 14px;
+  }
+
+  .name {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .name:hover,
+  .round:hover {
+    text-decoration: underline;
+  }
+
+  .round {
+    color: var(--muted);
+    font-size: 12px;
+    text-decoration: none;
+  }
+
+  @media (max-width: 1000px) {
+    .wall {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .wall {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
