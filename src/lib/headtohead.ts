@@ -4,12 +4,6 @@
  */
 import { loadHeadToHead } from "./players";
 
-export interface Side {
-  id: string;
-  wins: number;
-  legs: number;
-}
-
 /** Pair key as stored in the data: "a__b", ids in alphabetical order. */
 export const pairKey = (x: string, y: string) =>
   [x, y].sort().join("__");
