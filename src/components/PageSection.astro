@@ -1,0 +1,76 @@
+---
+/**
+ * Section heading: small label, big title and an optional
+ * right-aligned slot ("actions") for buttons, counters, selectors.
+ *
+ *   <PageSection eyebrow="CURRENT SEASON" title="Standings" />
+ *
+ *   <PageSection eyebrow="TOURNAMENTS" title="Round History" spaced>
+ *     <button slot="actions">Show all</button>
+ *   </PageSection>
+ *
+ * spaced: adds space above, for sections that follow other content.
+ * id:     anchor for jump links (see SectionNav).
+ */
+interface Props {
+  eyebrow: string;
+  title: string;
+  spaced?: boolean;
+  id?: string;
+}
+
+const { eyebrow, title, spaced = false, id } = Astro.props;
+---
+
+<div id={id} class:list={["section-header", spaced && "spaced"]}>
+  <div>
+    <p class="eyebrow">{eyebrow}</p>
+    <h2>{title}</h2>
+  </div>
+
+  <slot name="actions" />
+</div>
+
+<style>
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+
+    margin-bottom: 20px;
+  }
+
+  .section-header {
+    /* keeps the heading clear of the sticky jump-link bar */
+    scroll-margin-top: 72px;
+  }
+
+  .section-header.spaced {
+    margin-top: 64px;
+  }
+
+  h2 {
+    margin: 0;
+
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  @media (max-width: 800px) {
+    .section-header.spaced {
+      margin-top: 48px;
+    }
+  }
+
+  @media (max-width: 500px) {
+    .section-header {
+      align-items: flex-start;
+    }
+
+    h2 {
+      font-size: 26px;
+    }
+  }
+</style>

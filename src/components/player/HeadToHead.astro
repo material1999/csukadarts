@@ -1,0 +1,57 @@
+---
+import PageSection from "../PageSection.astro";
+import DataTable from "../DataTable.astro";
+import {
+  getPlayerName,
+  getPlayerNickname,
+  getAvatarUrl,
+} from "../../lib/players";
+import { formatPercent } from "../../lib/format";
+
+interface Props {
+  stats: any;
+}
+
+const { stats } = Astro.props;
+
+const rate = (value: number | null) => ({
+  value: formatPercent(value),
+  sort: value ?? -1,
+});
+
+const columns = [
+  { id: "opponent", name: "Opponent", type: "player", sortable: true },
+  { id: "matches", name: "Matches", sortable: true },
+  { id: "record", name: "Record", type: "stack", sortable: true },
+  { id: "winRate", name: "Win Rate", type: "stack", sortable: true },
+  { id: "legs", name: "Legs", type: "stack", sortable: true },
+  { id: "legWinRate", name: "Leg Win Rate", type: "stack", sortable: true },
+];
+
+// most played opponents first
+const rows = await Promise.all(
+  Object.entries(stats.headToHead)
+    .sort(
+      ([, a]: [string, any], [, b]: [string, any]) =>
+        b.matches - a.matches
+    )
+    .map(async ([opponentId, h2h]: [string, any]) => ({
+      opponent: {
+        id: opponentId,
+        name: getPlayerName(opponentId),
+        detail: getPlayerNickname(opponentId),
+        avatar: await getAvatarUrl(opponentId),
+        href: `/players/${opponentId}`,
+      },
+      matches: h2h.matches,
+      record: { value: `${h2h.wins}–${h2h.losses}`, sort: h2h.wins },
+      winRate: rate(h2h.winRate),
+      legs: { value: `${h2h.legsWon}–${h2h.legsLost}`, sort: h2h.legsWon },
+      legWinRate: rate(h2h.legWinRate),
+    }))
+);
+---
+
+<PageSection id="head-to-head" spaced eyebrow="OPPONENTS" title="Head to Head" />
+
+<DataTable columns={columns} rows={rows} pageSize={5} />

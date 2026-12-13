@@ -1,0 +1,39 @@
+---
+import PageSection from "../PageSection.astro";
+import StatGrid from "../StatGrid.astro";
+import StatCard from "../StatCard.astro";
+
+interface Props {
+  stats: any;
+}
+
+const { stats } = Astro.props;
+const bonuses = stats.bonuses;
+
+const total180s = bonuses?.["180s"] ?? 0;
+---
+
+<PageSection id="bonuses" spaced eyebrow="TOURNAMENTS" title="Bonus Points" />
+
+<StatGrid>
+  <StatCard
+    label="Bonus points"
+    value={bonuses?.total ?? 0}
+    detail="from checkouts and 180s"
+  />
+  <StatCard
+    label="Tournament 180s"
+    value={total180s}
+    detail="180s in tournament rounds"
+  />
+  <StatCard
+    label="Number of highest checkouts"
+    value={(bonuses?.events ?? 0) - total180s}
+    detail="highest checkout of a round"
+  />
+  <StatCard
+    label="Highest checkout"
+    value={bonuses?.highestCheckout ?? "—"}
+    detail="best finish in a tournament"
+  />
+</StatGrid>

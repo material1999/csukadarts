@@ -1,0 +1,63 @@
+---
+import PageSection from "../PageSection.astro";
+import DataTable from "../DataTable.astro";
+import { getPlayerName, getAvatarUrl } from "../../lib/players";
+
+interface Props {
+  stats: any;
+}
+
+const { stats } = Astro.props;
+
+const columns = [
+  { id: "date", name: "Date", type: "stack", sortable: true },
+  { id: "opponent", name: "Opponent", type: "player", sortable: true },
+  { id: "phase", name: "Phase", sortable: true },
+  { id: "score", name: "Score", type: "stack", align: "center", bold: true, sortable: true },
+  { id: "result", name: "Result", type: "badge", align: "right", sortable: true },
+];
+
+const capitalize = (text: string) =>
+  text.charAt(0).toUpperCase() + text.slice(1);
+
+// avatars are shared between matches: resolve each opponent once
+const avatars: Record<string, string> = {};
+
+for (const id of new Set<string>(
+  stats.matches.map((m: any) => m.opponentId)
+)) {
+  avatars[id] = await getAvatarUrl(id);
+}
+
+// newest match first: stats.matches is in the order the matches were
+// played, so reversing it gives final, bronze, semi, then the group
+// matches (latest first) of the latest round, then the round before ...
+const rows = stats.matches
+  .slice()
+  .reverse()
+  .map((match: any) => ({
+    date: {
+      value: match.date,
+      detail: `${match.season} · Round ${match.round}`,
+    },
+    opponent: {
+      id: match.opponentId,
+      name: getPlayerName(match.opponentId),
+      avatar: avatars[match.opponentId],
+      href: `/players/${match.opponentId}`,
+    },
+    phase: capitalize(match.phase),
+    score: {
+      value: `${match.score}–${match.opponentScore}`,
+      sort: match.score - match.opponentScore,
+    },
+    result: {
+      text: match.result,
+      tone: match.result === "W" ? "win" : "loss",
+    },
+  }));
+---
+
+<PageSection id="matches" spaced eyebrow="MATCHES" title="Match History" />
+
+<DataTable columns={columns} rows={rows} pageSize={10} />

@@ -1,0 +1,80 @@
+---
+/**
+ * One statistic: small label, big value and an optional detail line.
+ *
+ *   <StatCard label="Matches" value={274} detail="181W · 93L" />
+ *
+ * Put several in a <StatGrid>.
+ */
+interface Props {
+  label: string;
+  value: string | number;
+  detail?: string;
+}
+
+const { label, value, detail } = Astro.props;
+---
+
+<div class="stat-card">
+  <span class="stat-label">{label}</span>
+
+  <div class="stat-body">
+    <strong>{value}</strong>
+
+    {detail && <span class="stat-detail">{detail}</span>}
+  </div>
+</div>
+
+<style>
+  .stat-card {
+    min-height: 145px;
+    min-width: 0;
+
+    padding: 20px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .stat-label {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .stat-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  strong {
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .stat-detail {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  @media (max-width: 550px) {
+    .stat-card {
+      min-height: 120px;
+      padding: 16px;
+    }
+
+    strong {
+      font-size: 26px;
+    }
+  }
+</style>

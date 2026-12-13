@@ -1,65 +1,11 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
+import PageSection from "../components/PageSection.astro";
 import { Image } from "astro:assets";
-import fs from "node:fs";
-import path from "node:path";
+import { loadPlayersByFamilyName, getAvatar } from "../lib/players";
 
-const playerBioPath = path.join(
-  process.cwd(),
-  "src",
-  "assets",
-  "players",
-  "player_bio.csv"
-);
-
-const playerData = fs.readFileSync(playerBioPath, "utf-8");
-
-const lines = playerData
-  .trim()
-  .split("\n")
-  .filter((line) => line.trim() !== "");
-
-const headers = lines[0].split(";");
-
-const players = lines
-  .slice(1)
-  .map((line) => {
-    const values = line.split(";");
-
-    return Object.fromEntries(
-      headers.map((header, index) => [
-        header,
-        values[index]?.trim() || "",
-      ])
-    );
-  })
-  .sort((a, b) => {
-    const partsA = a.player.trim().split(/\s+/);
-    const partsB = b.player.trim().split(/\s+/);
-
-    const familyNameA = partsA.slice(1).join(" ");
-    const familyNameB = partsB.slice(1).join(" ");
-
-    const familyCompare = familyNameA.localeCompare(
-      familyNameB,
-      "hu"
-    );
-
-    if (familyCompare !== 0) {
-      return familyCompare;
-    }
-
-    return partsA[0].localeCompare(partsB[0], "hu");
-  });
-
-const avatars = import.meta.glob(
-  "../assets/players/avatar/*.jpg",
-  {
-    eager: true,
-    import: "default",
-  }
-);
+const players = loadPlayersByFamilyName();
 ---
 
 <Layout title="Players | Csuka Utca Invitational Masters">
@@ -71,16 +17,11 @@ const avatars = import.meta.glob(
     />
 
     <section class="content container">
-      <div class="section-header">
-        <div>
-          <p class="eyebrow">THE PLAYERS</p>
-          <h2>Player Directory</h2>
-        </div>
-
-        <span class="player-count" id="player-count">
+      <PageSection eyebrow="THE PLAYERS" title="Player Directory">
+        <span slot="actions" class="player-count" id="player-count">
           {players.length} players
         </span>
-      </div>
+      </PageSection>
 
       <div class="player-search">
         <input
@@ -99,25 +40,11 @@ const avatars = import.meta.glob(
               href={`/players/${player.player_id}`}
             >
               <div class="player-avatar">
-                {
-                  avatars[`../assets/players/avatar/${player.player_id}.jpg`] ? (
-                    <Image
-                      src={
-                        avatars[
-                          `../assets/players/avatar/${player.player_id}.jpg`
-                        ]
-                      }
-                      alt={player.player}
-                      loading={index < 4 ? "eager" : "lazy"}
-                    />
-                  ) : (
-                    <Image
-                      src={avatars["../assets/players/avatar/default.jpg"]}
-                      alt={player.player}
-                      loading={index < 4 ? "eager" : "lazy"}
-                    />
-                  )
-                }
+                <Image
+                  src={getAvatar(player.player_id)}
+                  alt={player.player}
+                  loading={index < 4 ? "eager" : "lazy"}
+                />
               </div>
 
               <div class="player-info">
@@ -224,50 +151,15 @@ const avatars = import.meta.glob(
   }
 
   .player-search input:focus {
-    border-color: #999;
+    border-color: var(--muted-2);
     box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.04);
   }
 
-  .page {
-    min-height: calc(100vh - 76px);
-  }
 
-  .container {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding-left: 32px;
-    padding-right: 32px;
-  }
 
-  .eyebrow {
-    margin: 0 0 10px;
 
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.16em;
 
-    color: var(--muted);
-  }
 
-  .content {
-    padding-top: 56px;
-    padding-bottom: 80px;
-  }
-
-  .section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-
-    margin-bottom: 24px;
-  }
-
-  h2 {
-    margin: 0;
-
-    font-size: 32px;
-    letter-spacing: -0.03em;
-  }
 
   .player-count {
     color: var(--muted);
@@ -306,7 +198,7 @@ const avatars = import.meta.glob(
 
   .player-card:hover {
     transform: translateY(-3px);
-    border-color: #ccc;
+    border-color: var(--border-strong);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
   }
 
@@ -432,15 +324,7 @@ const avatars = import.meta.glob(
   }
 
   @media (max-width: 800px) {
-    .container {
-      padding-left: 20px;
-      padding-right: 20px;
-    }
 
-    .content {
-      padding-top: 40px;
-      padding-bottom: 60px;
-    }
 
     .players-grid {
       grid-template-columns: repeat(2, 1fr);
@@ -448,14 +332,7 @@ const avatars = import.meta.glob(
   }
 
   @media (max-width: 500px) {
-    .section-header {
-      align-items: start;
-      gap: 12px;
-    }
 
-    h2 {
-      font-size: 26px;
-    }
 
     .players-grid {
       grid-template-columns: 1fr;

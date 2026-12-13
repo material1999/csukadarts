@@ -5,24 +5,36 @@
  * columns: [{
  *   id: "legs_won",        // key in the row objects
  *   name: "Legs Won",      // header text
- *   type?: "text" | "player",
+ *   type?: "text" | "player" | "stack" | "badge",
  *   align?: "left" | "center" | "right",
  *   bold?: boolean,
  *   muted?: boolean,
+ *   prefix?: string,       // shown before a plain value, e.g. "#"
  *   width?: string,        // e.g. "40px"
  *   sortable?: boolean,
  * }]
  *
- * rows: array of objects. For a "player" column the value must be
- *   { id, name, avatar, href? }
+ * rows: array of objects keyed by column id. Cell values:
+ *   text    number | string | null
+ *   player  { id, name, avatar, href?, detail? }   avatar + name (+ small line)
+ *   stack   { value, detail?, sort? }              value with a small line below;
+ *                                                  `sort` is used when sorting
+ *   badge   { text, tone?: "win" | "loss" }
+ *
+ * Sorting: click a header for ascending, again for descending, and a
+ * third time to go back to the original order.
+ *
+ * pageSize: show only this many rows per page, with page controls
+ *           and a "Show all" button (a scrollable box of maxHeight px).
  */
 interface Column {
   id: string;
   name: string;
-  type?: "text" | "player";
+  type?: "text" | "player" | "stack" | "badge";
   align?: "left" | "center" | "right";
   bold?: boolean;
   muted?: boolean;
+  prefix?: string;
   width?: string;
   sortable?: boolean;
 }
@@ -31,11 +43,25 @@ interface Props {
   columns: Column[];
   rows: Record<string, unknown>[];
   search?: boolean;
+  pageSize?: number;
+  maxHeight?: number;
 }
 
-const { columns, rows, search = false } = Astro.props;
+const {
+  columns,
+  rows,
+  search = false,
+  pageSize,
+  maxHeight = 480,
+} = Astro.props;
 
-const config = JSON.stringify({ columns, rows, search });
+const config = JSON.stringify({
+  columns,
+  rows,
+  search,
+  pageSize,
+  maxHeight,
+});
 ---
 
 <div class="data-table" data-config={config}></div>
@@ -46,81 +72,278 @@ const config = JSON.stringify({ columns, rows, search });
   type Column = {
     id: string;
     name: string;
-    type?: "text" | "player";
+    type?: "text" | "player" | "stack" | "badge";
     align?: "left" | "center" | "right";
     bold?: boolean;
     muted?: boolean;
+    prefix?: string;
     width?: string;
     sortable?: boolean;
   };
 
+  type Config = {
+    columns: Column[];
+    rows: Record<string, any>[];
+    search: boolean;
+    pageSize?: number;
+    maxHeight: number;
+  };
+
+  // value used for sorting a cell
+  const sortValue = (cell: any) =>
+    cell && typeof cell === "object"
+      ? (cell.sort ?? cell.value ?? cell.text ?? cell.name)
+      : cell;
+
+  const compare = (a: any, b: any) => {
+    const x = sortValue(a);
+    const y = sortValue(b);
+
+    if (typeof x === "number" && typeof y === "number") {
+      return x - y;
+    }
+
+    return String(x ?? "").localeCompare(String(y ?? ""), "hu", {
+      numeric: true,
+    });
+  };
+
+  const formatter = (column: Column) => {
+    switch (column.type) {
+      case "player":
+        return (cell: any) => {
+          const content = [
+            h("img", {
+              class: "dt-avatar",
+              src: cell.avatar,
+              alt: "",
+              loading: "lazy",
+            }),
+            h("span", { class: "dt-player-text" }, [
+              h("span", {}, cell.name),
+              cell.detail
+                ? h("small", { class: "dt-detail" }, cell.detail)
+                : null,
+            ]),
+          ];
+
+          return cell.href
+            ? h("a", { class: "dt-player", href: cell.href }, content)
+            : h("span", { class: "dt-player" }, content);
+        };
+
+      case "stack":
+        return (cell: any) =>
+          h("span", { class: "dt-stack" }, [
+            h("span", {}, cell.value),
+            cell.detail
+              ? h("small", { class: "dt-detail" }, cell.detail)
+              : null,
+          ]);
+
+      case "badge":
+        return (cell: any) =>
+          h("span", { class: `dt-badge ${cell.tone ?? ""}` }, cell.text);
+
+      default:
+        return column.prefix
+          ? (cell: any) =>
+              cell === null || cell === undefined
+                ? "—"
+                : `${column.prefix}${cell}`
+          : undefined;
+    }
+  };
+
+  const className = {
+    container: "dt-container",
+    table: "dt-table",
+    thead: "dt-thead",
+    tbody: "dt-tbody",
+    th: "dt-th",
+    td: "dt-td",
+    tr: "dt-tr",
+    search: "dt-search",
+    footer: "dt-footer",
+    pagination: "dt-pagination",
+    paginationSummary: "dt-summary",
+    paginationButton: "dt-page",
+    paginationButtonCurrent: "dt-page-current",
+    paginationButtonNext: "dt-page-next",
+    paginationButtonPrev: "dt-page-prev",
+  };
+
+  // Renders into a fresh element every time: Grid.js (Preact) keeps
+  // state on the element it rendered into, so re-using it breaks.
+  function render(
+    element: HTMLElement,
+    config: Config,
+    showAll: boolean
+  ) {
+    const { columns, rows, search, pageSize, maxHeight } = config;
+
+    // The old table stays visible until the new one is drawn (hidden
+    // meanwhile), so there is no flash when switching.
+    const previous = element.querySelector(".dt-mount");
+
+    const mount = document.createElement("div");
+    mount.className = "dt-mount";
+
+    if (previous) {
+      mount.classList.add("dt-pending");
+      previous.after(mount);
+    } else {
+      element.prepend(mount);
+    }
+
+    const grid = new Grid({
+      search,
+      sort: columns.some((c) => c.sortable),
+      pagination:
+        pageSize && !showAll
+          ? {
+              limit: pageSize,
+              summary: true,
+            }
+          : false,
+      height: showAll ? `${maxHeight}px` : undefined,
+      fixedHeader: showAll,
+      language: {
+        pagination: {
+          previous: "‹",
+          next: "›",
+          showing: "",
+          to: "–",
+          of: "of",
+          results: () => "",
+        },
+      },
+      columns: columns.map((column) => ({
+        id: column.id,
+        name: column.name,
+        width: column.width,
+        sort: column.sortable ? { compare } : false,
+        // data attributes (not class) so Grid.js keeps its own classes
+        attributes: () => ({
+          "data-align": column.align ?? "left",
+          "data-bold": column.bold ? "" : undefined,
+          "data-muted": column.muted ? "" : undefined,
+        }),
+        formatter: formatter(column),
+      })),
+      data: rows.map((row) => columns.map((c) => row[c.id])),
+      className,
+    });
+
+    grid.render(mount);
+
+    // Grid.js adds hover tooltips ("Sort column ascending", "Page 2" ...)
+    // that we don't want. aria-labels stay, so screen readers still work.
+    const stripTitles = () =>
+      mount
+        .querySelectorAll("[title]")
+        .forEach((el) => el.removeAttribute("title"));
+
+    new MutationObserver(stripTitles).observe(mount, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["title"],
+    });
+
+    if (previous) {
+      let swapped = false;
+
+      const swap = () => {
+        if (swapped) return;
+        swapped = true;
+        observer.disconnect();
+        previous.remove();
+        mount.classList.remove("dt-pending");
+      };
+
+      // swap as soon as the new table has its rows ...
+      const observer = new MutationObserver(() => {
+        if (mount.querySelector(".dt-tbody .dt-tr")) swap();
+      });
+      observer.observe(mount, { childList: true, subtree: true });
+
+      // ... or after a moment, if it has none
+      setTimeout(swap, 500);
+    }
+
+    // Sorting cycles: ascending -> descending -> back to the original
+    // order. Grid.js itself only toggles asc/desc, so on the click that
+    // would go from descending to ascending we re-render unsorted instead.
+    mount.addEventListener(
+      "click",
+      (event) => {
+        const th = (event.target as HTMLElement).closest(
+          "th.gridjs-th-sort"
+        );
+
+        if (!th?.querySelector(".gridjs-sort-desc")) {
+          return;
+        }
+
+        event.stopPropagation();
+        render(element, config, showAll);
+      },
+      true
+    );
+  }
+
   document
     .querySelectorAll<HTMLElement>(".data-table")
     .forEach((element) => {
-      const { columns, rows, search } = JSON.parse(
+      const config = JSON.parse(
         element.dataset.config ?? "{}"
-      ) as { columns: Column[]; rows: any[]; search: boolean };
+      ) as Config;
 
-      new Grid({
-        search,
-        sort: columns.some((c) => c.sortable),
-        columns: columns.map((column) => ({
-          id: column.id,
-          name: column.name,
-          width: column.width,
-          sort: column.sortable
-            ? column.type === "player"
-              ? {
-                  compare: (a: any, b: any) =>
-                    a.name.localeCompare(b.name, "hu"),
-                }
-              : true
-            : false,
-          // data attributes (not class) so Grid.js keeps its own classes
-          attributes: () => ({
-            "data-align": column.align ?? "left",
-            "data-bold": column.bold ? "" : undefined,
-            "data-muted": column.muted ? "" : undefined,
-          }),
-          formatter:
-            column.type === "player"
-              ? (cell: any) => {
-                  const content = [
-                    h("img", {
-                      class: "dt-avatar",
-                      src: cell.avatar,
-                      alt: "",
-                      loading: "lazy",
-                    }),
-                    h("span", {}, cell.name),
-                  ];
+      let showAll = false;
+      render(element, config, showAll);
 
-                  return cell.href
-                    ? h(
-                        "a",
-                        { class: "dt-player", href: cell.href },
-                        content
-                      )
-                    : h("span", { class: "dt-player" }, content);
-                }
-              : undefined,
-        })),
-        data: rows.map((row) => columns.map((c) => row[c.id])),
-        className: {
-          container: "dt-container",
-          table: "dt-table",
-          thead: "dt-thead",
-          tbody: "dt-tbody",
-          th: "dt-th",
-          td: "dt-td",
-          tr: "dt-tr",
-          search: "dt-search",
-        },
-      }).render(element);
+      // "Show all" only makes sense when there is more than one page
+      if (!config.pageSize || config.rows.length <= config.pageSize) {
+        return;
+      }
+
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "dt-toggle";
+
+      const label = () =>
+        showAll
+          ? "Show less ↑"
+          : `Show all ${config.rows.length} ↓`;
+
+      toggle.textContent = label();
+
+      toggle.addEventListener("click", () => {
+        showAll = !showAll;
+        render(element, config, showAll);
+        toggle.textContent = label();
+      });
+
+      element.appendChild(toggle);
     });
 </script>
 
 <style is:global>
+  .data-table {
+    position: relative;
+  }
+
+  /* new table being drawn while the old one is still shown */
+  .dt-pending {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
   .dt-container {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -166,7 +389,7 @@ const config = JSON.stringify({ columns, rows, search });
   }
 
   .dt-tbody .dt-tr:hover .dt-td {
-    background: #f6f6f6;
+    background: var(--surface-2);
   }
 
   /* dark accent bar on the left edge of the hovered row */
@@ -237,7 +460,15 @@ const config = JSON.stringify({ columns, rows, search });
     cursor: pointer;
   }
 
+  .dt-th .gridjs-th-content {
+    display: inline-block;
+    vertical-align: middle;
+  }
+
   .dt-th .gridjs-sort {
+    border: 0;
+    padding: 0;
+    background-color: transparent;
     float: none;
     display: inline-block;
     vertical-align: middle;
@@ -276,5 +507,148 @@ const config = JSON.stringify({ columns, rows, search });
 
     border: 1px solid var(--border);
     border-radius: 6px;
+  }
+
+  /* Two-line cells */
+
+  .dt-stack,
+  .dt-player-text {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .dt-player-text {
+    align-items: flex-start;
+  }
+
+  .dt-detail {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  /* Win / loss badge */
+
+  .dt-badge {
+    display: inline-block;
+    min-width: 26px;
+    padding: 4px 8px;
+
+    border-radius: 6px;
+
+    background: #ededed;
+    color: var(--muted);
+
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .dt-badge.win {
+    background: var(--dark);
+    color: white;
+  }
+
+  /* Pagination footer */
+
+  .dt-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 10px 20px;
+
+    border-top: 1px solid var(--border);
+  }
+
+  .dt-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .dt-summary {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .dt-pagination .gridjs-pages {
+    display: flex;
+    gap: 4px;
+  }
+
+  .dt-page {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+  }
+
+  .dt-page:hover:not(:disabled) {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+
+  .dt-page-current,
+  .dt-page-current:hover {
+    background: var(--dark) !important;
+    color: white !important;
+  }
+
+  .dt-page:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  /* Show all / Show less */
+
+  .dt-toggle {
+    display: block;
+    margin: 12px 0 0 auto;
+    padding: 8px 12px;
+
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+      color 0.2s ease,
+      background 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .dt-toggle:hover {
+    color: var(--text);
+    background: var(--surface);
+    border-color: #bbb;
+  }
+
+  /* Scrollable box ("show all"): header stays visible */
+
+  .dt-container .dt-th {
+    background: var(--surface);
+  }
+
+  .dt-container[style*="height"] {
+    overflow-y: auto;
   }
 </style>

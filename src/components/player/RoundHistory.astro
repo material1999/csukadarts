@@ -1,0 +1,56 @@
+---
+import PageSection from "../PageSection.astro";
+import DataTable from "../DataTable.astro";
+import { formatPercent } from "../../lib/format";
+
+interface Props {
+  stats: any;
+}
+
+const { stats } = Astro.props;
+
+const rate = (value: number | null) => ({
+  value: formatPercent(value),
+  sort: value ?? -1,
+});
+
+const columns = [
+  { id: "round", name: "Round", type: "stack", bold: true, sortable: true },
+  { id: "standing", name: "Standing", prefix: "#", sortable: true },
+  { id: "points", name: "Points", sortable: true },
+  { id: "matches", name: "Matches", type: "stack", sortable: true },
+  { id: "winRate", name: "Win Rate", type: "stack", sortable: true },
+  { id: "legs", name: "Legs", type: "stack", sortable: true },
+  { id: "legWinRate", name: "Leg Win Rate", type: "stack", sortable: true },
+];
+
+// newest round first
+const rows = stats.rounds.all
+  .slice()
+  .sort(
+    (a: any, b: any) => b.season - a.season || b.round - a.round
+  )
+  .map((round: any) => ({
+    round: {
+      value: `Round ${round.round}`,
+      detail: round.season,
+      sort: round.season * 100 + round.round,
+    },
+    standing: round.standing,
+    points: round.points,
+    matches: {
+      value: round.matches,
+      detail: `${round.wins}W · ${round.losses}L`,
+    },
+    winRate: rate(round.winRate),
+    legs: {
+      value: round.legsWon + round.legsLost,
+      detail: `${round.legsWon}W · ${round.legsLost}L`,
+    },
+    legWinRate: rate(round.legWinRate),
+  }));
+---
+
+<PageSection id="rounds" spaced eyebrow="TOURNAMENTS" title="Round History" />
+
+<DataTable columns={columns} rows={rows} pageSize={5} />

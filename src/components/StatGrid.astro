@@ -1,0 +1,21 @@
+---
+/** Responsive grid for <StatCard>s: 4 columns, 2 on smaller screens. */
+---
+
+<div class="stat-grid">
+  <slot />
+</div>
+
+<style>
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  @media (max-width: 1000px) {
+    .stat-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

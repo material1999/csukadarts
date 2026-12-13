@@ -1,0 +1,52 @@
+---
+import PageSection from "../PageSection.astro";
+import StatGrid from "../StatGrid.astro";
+import StatCard from "../StatCard.astro";
+import { getPlayerName } from "../../lib/players";
+import { formatPercent } from "../../lib/format";
+
+interface Props {
+  stats: any;
+}
+
+const { stats } = Astro.props;
+
+const dominating = stats.rivals?.dominating;
+const archenemy = stats.rivals?.archenemy;
+
+const plural = (count: number, one: string, many: string) =>
+  `${count} ${count === 1 ? one : many}`;
+---
+
+<PageSection id="rivals" spaced eyebrow="OPPONENTS" title="Rivals & Records" />
+
+<StatGrid>
+  <StatCard
+    label="Dominating"
+    value={dominating ? getPlayerName(dominating.playerId) : "—"}
+    detail={
+      dominating
+        ? plural(dominating.matchesWon, "win", "wins")
+        : "No wins recorded"
+    }
+  />
+  <StatCard
+    label="Archrival"
+    value={archenemy ? getPlayerName(archenemy.playerId) : "—"}
+    detail={
+      archenemy
+        ? plural(archenemy.matchesLost, "loss", "losses")
+        : "No losses recorded"
+    }
+  />
+  <StatCard
+    label="Shutouts"
+    value={stats.shutouts?.count ?? 0}
+    detail={formatPercent(stats.shutouts?.percentage ?? 0) + " of matches played"}
+  />
+  <StatCard
+    label="Whitewashes"
+    value={stats.whitewashes?.count ?? 0}
+    detail={formatPercent(stats.whitewashes?.percentage ?? 0) + " of matches played"}
+  />
+</StatGrid>

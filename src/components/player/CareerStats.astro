@@ -1,0 +1,59 @@
+---
+import PageSection from "../PageSection.astro";
+import StatGrid from "../StatGrid.astro";
+import StatCard from "../StatCard.astro";
+import { formatPercent, formatValue } from "../../lib/format";
+
+interface Props {
+  stats: any;
+  player: any;
+}
+
+const { stats, player } = Astro.props;
+const { overview, bonuses } = stats;
+---
+
+<PageSection id="career" eyebrow="CAREER" title="Career Overview" />
+
+<StatGrid>
+  <StatCard
+    label="Matches"
+    value={overview.matchesPlayed}
+    detail={`${overview.matchesWon}W · ${overview.matchesLost}L`}
+  />
+  <StatCard
+    label="Win rate"
+    value={formatPercent(overview.winRate)}
+    detail="win rate"
+  />
+  <StatCard
+    label="Legs"
+    value={overview.legsPlayed}
+    detail={`${overview.legsWon}W · ${overview.legsLost}L`}
+  />
+  <StatCard
+    label="Leg win rate"
+    value={formatPercent(overview.legWinRate)}
+    detail="leg win rate"
+  />
+  <StatCard
+    label="180s"
+    value={player.career_180s || 0}
+    detail={`career total · ${bonuses["180s"] || 0} at tournament`}
+  />
+  <StatCard
+    label="Highest checkout"
+    value={formatValue(bonuses.highestCheckout)}
+    detail="highest checkout"
+  />
+  <StatCard
+    label="Seasons"
+    value={overview.seasonsPlayed}
+    detail="seasons played"
+  />
+  <StatCard
+    label="Rounds"
+    value={overview.roundsPlayed}
+    detail="rounds played"
+  />
+</StatGrid>

@@ -1,0 +1,71 @@
+---
+/**
+ * Sticky bar with jump links to sections of a long page.
+ * Targets are PageSections with a matching `id`.
+ *
+ *   <SectionNav links={[{ id: "form", label: "Form" }]} />
+ */
+interface Props {
+  links: { id: string; label: string }[];
+}
+
+const { links } = Astro.props;
+---
+
+<nav class="section-nav" aria-label="Sections">
+  <div class="container section-nav-inner">
+    {
+      links.map((link) => (
+        <a href={`#${link.id}`}>{link.label}</a>
+      ))
+    }
+  </div>
+</nav>
+
+<style>
+  .section-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-nav-inner {
+    display: flex;
+    gap: 6px;
+
+    padding-top: 10px;
+    padding-bottom: 10px;
+
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .section-nav-inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  a {
+    flex-shrink: 0;
+
+    padding: 7px 12px;
+
+    border-radius: 6px;
+
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition:
+      color 0.2s ease,
+      background 0.2s ease;
+  }
+
+  a:hover {
+    background: var(--surface);
+    color: var(--text);
+  }
+</style>

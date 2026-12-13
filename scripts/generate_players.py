@@ -116,13 +116,15 @@ def get_player_matches(player_id):
         [
             player1_matches,
             player2_matches
-        ],
-        ignore_index=True
+        ]
     )
 
+    # matches.csv is in the order the matches were played
+    # (by date, inside a round: group, semi, bronze, final), so
+    # sorting by the original row number keeps that order.
     return (
         player_matches
-        .sort_values("date")
+        .sort_index()
         .reset_index(drop=True)
     )
 

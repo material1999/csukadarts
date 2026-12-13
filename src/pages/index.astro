@@ -1,22 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
+import PageSection from "../components/PageSection.astro";
 import DataTable from "../components/DataTable.astro";
-import { getImage } from "astro:assets";
-import fs from "node:fs";
-import path from "node:path";
+import {
+  loadHome,
+  getPlayerName,
+  getAvatarUrl,
+} from "../lib/players";
 
-const homePath = path.join(
-  process.cwd(),
-  "public",
-  "results",
-  "generated",
-  "home.json"
-);
-
-const homeData = JSON.parse(
-  fs.readFileSync(homePath, "utf-8")
-);
+const homeData = loadHome();
 
 const currentSeason = homeData.season;
 const lastRound = homeData.last_round;
@@ -24,56 +17,8 @@ const lastRoundWinner = homeData.last_round_winner;
 const lastRoundRunnerUp = homeData.last_round_runner_up;
 const standings = homeData.standings;
 
-// player_id -> real name (from the player bio)
-const bioPath = path.join(
-  process.cwd(),
-  "src",
-  "assets",
-  "players",
-  "player_bio.csv"
-);
-
-const [bioHeader, ...bioLines] = fs
-  .readFileSync(bioPath, "utf-8")
-  .split("\n")
-  .filter((line) => line.trim() !== "");
-
-const bioColumns = bioHeader.split(";").map((h) => h.trim());
-const idIndex = bioColumns.indexOf("player_id");
-const nameIndex = bioColumns.indexOf("player");
-
-const playerNames: Record<string, string> = Object.fromEntries(
-  bioLines.map((line) => {
-    const values = line.split(";");
-    return [values[idIndex].trim(), values[nameIndex].trim()];
-  })
-);
-
-const getPlayerName = (id: string) => playerNames[id] || id;
-
-// player_id -> avatar url (optimised, falls back to default.jpg)
-const avatarImports = import.meta.glob(
-  "../assets/players/avatar/*.jpg",
-  { eager: true, import: "default" }
-) as Record<string, ImageMetadata>;
-
-const getAvatarUrl = async (id: string) => {
-  const image =
-    avatarImports[`../assets/players/avatar/${id}.jpg`] ??
-    avatarImports["../assets/players/avatar/default.jpg"];
-
-  const optimised = await getImage({
-    src: image,
-    width: 72,
-    height: 72,
-    format: "webp",
-  });
-
-  return optimised.src;
-};
-
 const standingsColumns = [
-  { id: "position", name: "#", width: "60px", muted: true },
+  { id: "position", name: "#", width: "60px", muted: true, prefix: "#" },
   { id: "player", name: "Player", type: "player" },
   { id: "nights_won", name: "Nights Won", align: "center" },
   { id: "matches_won", name: "Matches Won", align: "center" },
@@ -108,18 +53,13 @@ const standingsRows = await Promise.all(
            STANDINGS
            ====================================================== -->
 
-      <div class="section-header">
-        <div>
-          <p class="eyebrow">CURRENT SEASON</p>
-          <h2>Standings</h2>
-        </div>
-      </div>
+      <PageSection eyebrow="CURRENT SEASON" title="Standings" />
 
       <DataTable columns={standingsColumns} rows={standingsRows} />
 
       <a
         href={`/standings?season=${currentSeason}`}
-        class="standings-button"
+        class="btn standings-button"
       >
         View full standings →
       </a>
@@ -143,7 +83,7 @@ const standingsRows = await Promise.all(
 
           <a
             href={`/results?year=${currentSeason}&round=${lastRound}`}
-            class="dashboard-button"
+            class="btn dashboard-button"
           >
             View round →
           </a>
@@ -161,7 +101,7 @@ const standingsRows = await Promise.all(
 
           <a
             href={`/stats?year=${currentSeason}`}
-            class="dashboard-button"
+            class="btn dashboard-button"
           >
             View statistics →
           </a>
@@ -177,7 +117,7 @@ const standingsRows = await Promise.all(
             Browse results from every round and season.
           </p>
 
-          <a href="/results" class="dashboard-button">
+          <a href="/results" class="btn dashboard-button">
             View all results →
           </a>
         </div>
@@ -188,137 +128,15 @@ const standingsRows = await Promise.all(
 
 <style>
   /* ============================================================
-     GENERAL
-     ============================================================ */
-
-  .page {
-    min-height: calc(100vh - 76px);
-  }
-
-  .container {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding-left: 32px;
-    padding-right: 32px;
-  }
-
-
-  /* ============================================================
-     HERO
-     ============================================================ */
-
-  .eyebrow {
-    margin: 0 0 10px;
-
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.16em;
-
-    color: var(--muted);
-  }
-
-  .content {
-    padding-top: 56px;
-    padding-bottom: 80px;
-  }
-
-
-  /* ============================================================
-     SECTION HEADER
-     ============================================================ */
-
-  .section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-
-    margin-bottom: 20px;
-  }
-
-  h2 {
-    margin: 0;
-
-    font-size: 32px;
-    letter-spacing: -0.03em;
-  }
-
-  .season-selector {
-    border: 1px solid var(--border);
-    background: var(--surface);
-    border-radius: 6px;
-
-    padding: 10px 14px;
-
-    font-size: 14px;
-    font-weight: 700;
-
-    cursor: pointer;
-  }
-
-  .season-selector span {
-    margin-left: 12px;
-    color: var(--muted);
-  }
-
-
-  /* ============================================================
      STANDINGS
      ============================================================ */
 
   .standings-button {
-    display: inline-block;
     margin-top: 16px;
-    padding: 10px 16px;
-
-    background: var(--dark);
-    color: white;
-
-    border: 1px solid var(--dark);
-    border-radius: 6px;
-
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
   }
 
-  .standings-button:hover {
-    background: #333;
-    border-color: #333;
-  }
-
-
-  /* ============================================================
-     BUTTONS
-     ============================================================ */
-
-  .standings-button,
   .dashboard-button {
-    display: inline-block;
-
     margin-top: 20px;
-    padding: 10px 16px;
-
-    background: var(--dark);
-    color: white;
-
-    border: 1px solid var(--dark);
-    border-radius: 6px;
-
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-
-    transition:
-      background 0.2s ease,
-      border-color 0.2s ease,
-      transform 0.2s ease;
-  }
-
-  .standings-button:hover,
-  .dashboard-button:hover {
-    background: #333;
-    border-color: #333;
-    transform: translateY(-1px);
   }
 
 
@@ -353,7 +171,7 @@ const standingsRows = await Promise.all(
     font-weight: 800;
     letter-spacing: 0.14em;
 
-    color: #999;
+    color: var(--muted-2);
   }
 
   .dashboard-card h3 {
@@ -380,34 +198,9 @@ const standingsRows = await Promise.all(
      ============================================================ */
 
   @media (max-width: 800px) {
-    .container {
-      padding-left: 20px;
-      padding-right: 20px;
-    }
-
-    .content {
-      padding-top: 40px;
-      padding-bottom: 60px;
-    }
-
     .dashboard-grid {
       grid-template-columns: 1fr;
     }
   }
 
-
-  @media (max-width: 500px) {
-    .section-header {
-      align-items: start;
-      gap: 16px;
-    }
-
-    h2 {
-      font-size: 26px;
-    }
-
-    .season-selector {
-      flex-shrink: 0;
-    }
-  }
 </style>

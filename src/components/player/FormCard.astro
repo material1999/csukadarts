@@ -1,0 +1,199 @@
+---
+import PageSection from "../PageSection.astro";
+import { formatStanding } from "../../lib/format";
+
+interface Props {
+  stats: any;
+}
+
+const { stats } = Astro.props;
+---
+
+<PageSection id="form" spaced eyebrow="LAST 10 ROUNDS" title="Recent Form" />
+
+<div class="form-card">
+
+  <div class="form-row">
+
+  <div class="form-results">
+    {
+      stats.form.lastRounds.map((r: any) => (
+        <div
+          class:list={[
+            "form-round",
+            r.standing === 1 && "winner",
+            r.standing > 1 && r.standing <= 4 && "semi",
+          ]}
+        >
+          <span class="form-result">{formatStanding(r.standing)}</span>
+          <small>{r.season % 100}/{r.round}</small>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="form-summary">
+
+    <div>
+      <span>Trend</span>
+
+      <strong
+        class:list={["trend", stats.form.trend?.direction]}
+      >
+        {
+          stats.form.trend
+            ? { up: "▲ Rising", flat: "▶ Steady", down: "▼ Falling" }[
+                stats.form.trend.direction as string
+              ]
+            : "—"
+        }
+      </strong>
+    </div>
+
+    <div>
+      <span>Average position</span>
+
+      <strong>
+        {formatStanding(stats.form.averageStanding)}
+      </strong>
+    </div>
+
+    <div>
+      <span>Nights won</span>
+
+      <strong>
+        {
+          stats.form.lastRounds.filter(
+            (r: any) => r.standing === 1
+          ).length
+        }
+      </strong>
+    </div>
+
+    <div>
+      <span>Points</span>
+
+      <strong>
+        {
+          stats.form.lastRounds.reduce(
+            (sum: number, r: any) => sum + r.points,
+            0
+          )
+        }
+      </strong>
+    </div>
+
+  </div>
+
+  </div>
+
+</div>
+
+<style>
+  .form-card {
+    padding: 24px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .form-results {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .form-result {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .form-round {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .form-round small {
+    color: var(--muted);
+    font-size: 10px;
+  }
+
+  .form-result {
+    background: #ededed;
+    color: #888;
+  }
+
+  .form-round.semi .form-result {
+    background: #cfcfcf;
+    color: #222;
+  }
+
+  .form-round.winner .form-result {
+    background: #111;
+    color: white;
+  }
+
+  .trend.up {
+    color: #1a7f37;
+  }
+
+  .trend.down {
+    color: #c0392b;
+  }
+
+  .trend.flat {
+    color: var(--muted);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 24px 40px;
+  }
+
+  .form-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .form-summary div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .form-summary span {
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .form-summary strong {
+    font-size: 18px;
+  }
+
+  @media (max-width: 800px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 550px) {
+    .form-card {
+      padding: 18px;
+    }
+  }
+</style>

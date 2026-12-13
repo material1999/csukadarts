@@ -5,8 +5,16 @@
   --muted: #888888;
   --border: #e4e4e4;
 
+  --muted-2: #999999;
+  --surface-2: #f6f6f6;
+  --border-strong: #cccccc;
+
   --dark: #111111;
   --dark-hover: #222222;
+  --dark-soft: #333333;
+
+  --gutter: 32px;
+  --navbar-height: 76px;
 
   --max-width: 1400px;
   --radius: 8px;
@@ -43,4 +51,94 @@ button,
 input,
 select {
   font: inherit;
+}
+
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+main {
+  min-height: calc(100vh - var(--navbar-height));
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* Main content area below a page header */
+.content {
+  padding-top: 56px;
+  padding-bottom: 80px;
+}
+
+@media (max-width: 800px) {
+  :root {
+    --gutter: 20px;
+  }
+
+  .content {
+    padding-top: 40px;
+    padding-bottom: 60px;
+  }
+}
+
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+
+.eyebrow {
+  margin: 0 0 10px;
+
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+.btn {
+  display: inline-block;
+  padding: 10px 16px;
+
+  background: var(--dark);
+  color: white;
+
+  border: 1px solid var(--dark);
+  border-radius: 6px;
+
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--dark-soft);
+  border-color: var(--dark-soft);
+  transform: translateY(-1px);
 }

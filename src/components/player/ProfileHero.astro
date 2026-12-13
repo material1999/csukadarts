@@ -1,0 +1,239 @@
+---
+import { Image } from "astro:assets";
+import { getAvatar } from "../../lib/players";
+
+interface Props {
+  player: any;
+}
+
+const { player } = Astro.props;
+
+// "23g Target Bolide" -> weight "23g", name "Target Bolide"
+let dartsWeight = "";
+let dartsName = "";
+
+if (player.darts_used) {
+  const [weight, ...rest] = player.darts_used.split(" ");
+
+  dartsWeight = weight;
+  dartsName = rest.join(" ");
+}
+---
+
+<section class="profile-hero">
+  <div class="container">
+
+    <a href="/players" class="back-link">
+      ← All players
+    </a>
+
+    <div class="profile-header">
+
+      <div class="profile-avatar">
+        <Image
+          src={getAvatar(player.player_id)}
+          alt={player.player}
+          loading="eager"
+        />
+      </div>
+
+      <div class="profile-info">
+
+        <p class="profile-eyebrow">
+          {player.nickname || "PLAYER"}
+        </p>
+
+        <h1>{player.player}</h1>
+
+        <div class="profile-meta">
+          <span>{player.nationality}</span>
+          <span>·</span>
+          <span>{player.hometown}</span>
+          <span>·</span>
+          <span>{player.date_of_birth}</span>
+        </div>
+
+        {
+          player.darts_used && (
+            <div class="profile-darts">
+              <span class="darts-weight">{dartsWeight}</span>
+              <span>{dartsName}</span>
+            </div>
+          )
+        }
+
+        {
+          player.walk_on_music && (
+            <div class="walk-on">
+              <span class="walk-on-label">WALK-ON</span>
+              <span>{player.walk_on_music}</span>
+
+              <audio
+                controls
+                preload="none"
+                src={`/src/assets/players/walk_on/${player.player_id}.mp3`}
+              />
+            </div>
+          )
+        }
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .profile-hero {
+    background: var(--dark);
+    color: white;
+    padding: 32px 0 64px;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 40px;
+
+    color: var(--muted-2);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .back-link:hover {
+    color: white;
+  }
+
+  .profile-header {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .profile-avatar {
+    width: 280px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #222;
+    border-radius: var(--radius);
+  }
+
+  .profile-avatar img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .profile-eyebrow {
+    margin: 0 0 8px;
+
+    color: #888;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .profile-info h1 {
+    margin: 0;
+
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+  }
+
+  .profile-meta {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+
+    color: #aaa;
+    font-size: 15px;
+  }
+
+  .profile-darts {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    margin-top: 28px;
+
+    color: #ccc;
+    font-size: 14px;
+  }
+
+  .profile-darts .darts-weight {
+    color: white;
+    font-weight: 800;
+  }
+
+  .walk-on {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+
+    margin-top: 24px;
+
+    color: var(--muted-2);
+    font-size: 13px;
+  }
+
+  .walk-on-label {
+    color: #666;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+  }
+
+  .walk-on audio {
+    width: min(400px, 100%);
+    height: 36px;
+  }
+
+  @media (max-width: 1000px) {
+    .profile-header {
+      grid-template-columns: 220px 1fr;
+      gap: 32px;
+    }
+
+    .profile-avatar {
+      width: 220px;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .profile-hero {
+      padding: 24px 0 48px;
+    }
+
+    .profile-header {
+      grid-template-columns: 150px 1fr;
+      gap: 24px;
+    }
+
+    .profile-avatar {
+      width: 150px;
+    }
+
+    .profile-info h1 {
+      font-size: 42px;
+    }
+  }
+
+  @media (max-width: 550px) {
+    .profile-header {
+      grid-template-columns: 1fr;
+    }
+
+    .profile-avatar {
+      width: 180px;
+    }
+
+    .profile-info h1 {
+      font-size: 40px;
+    }
+  }
+</style>
