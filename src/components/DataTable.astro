@@ -282,9 +282,15 @@ const config = JSON.stringify({
     mount.addEventListener(
       "click",
       (event) => {
-        const th = (event.target as HTMLElement).closest(
-          "th.gridjs-th-sort"
-        );
+        const target = event.target as HTMLElement;
+        const th = target.closest("th.gridjs-th-sort");
+
+        // only the title and the arrows sort, not the empty space
+        // around them in the header cell
+        if (th && !target.closest(".gridjs-th-content, .gridjs-sort")) {
+          event.stopPropagation();
+          return;
+        }
 
         if (!th?.querySelector(".gridjs-sort-desc")) {
           return;
@@ -350,7 +356,17 @@ const config = JSON.stringify({
 
   .dt-container {
     background: var(--surface);
-    border: 1px solid var(--border);
+    /* The outline is drawn outside the box (not as a border), and its left
+       side is a background line inside the box instead: the hover bar
+       then covers it and sits flush against the edge, with no light line
+       showing beside it. */
+    box-shadow:
+      1px 0 0 var(--border),
+      0 1px 0 var(--border),
+      0 -1px 0 var(--border);
+    background-image: linear-gradient(var(--border), var(--border));
+    background-repeat: no-repeat;
+    background-size: 1px 100%;
     border-radius: var(--radius);
     overflow-x: auto;
   }
@@ -388,17 +404,36 @@ const config = JSON.stringify({
 
   .dt-td {
     transition:
-      background-color 0.15s ease,
-      box-shadow 0.15s ease;
+      background-color 0.15s ease;
   }
 
   .dt-tbody .dt-tr:hover .dt-td {
     background: var(--surface-2);
   }
 
-  /* dark accent bar on the left edge of the hovered row */
-  .dt-tbody .dt-tr:hover .dt-td:first-child {
-    box-shadow: inset 3px 0 0 var(--dark);
+  /* Dark accent bar on the left edge of the hovered row. It is drawn
+     as its own element, running from the line above the row to the line
+     below it: an inset box-shadow stops half a line short on both ends
+     with collapsed borders, so it looks shifted upwards. */
+  .dt-td:first-child {
+    position: relative;
+  }
+
+  .dt-tbody .dt-tr:hover .dt-td:first-child::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -1px;
+    bottom: -1px;
+    width: 3px;
+    background: var(--dark);
+    pointer-events: none;
+  }
+
+  /* the last row has no line below it, and reaching past the table would
+     make the box scroll (the table jumps) */
+  .dt-tbody .dt-tr:last-child .dt-td:first-child::before {
+    bottom: 0;
   }
 
   .dt-tbody .dt-tr:hover .dt-td[data-muted] {
@@ -470,7 +505,8 @@ const config = JSON.stringify({
 
   /* Sortable headers */
 
-  .dt-th.gridjs-th-sort {
+  .dt-th.gridjs-th-sort .gridjs-th-content,
+  .dt-th.gridjs-th-sort .gridjs-sort {
     cursor: pointer;
   }
 
@@ -659,7 +695,7 @@ const config = JSON.stringify({
 
   /* Scrollable box ("show all"): header stays visible */
 
-  .dt-container .dt-th {
+  .dt-container[style*="height"] .dt-th {
     background: var(--surface);
   }
 

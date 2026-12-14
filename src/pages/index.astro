@@ -68,8 +68,8 @@ const hasFalling = homeData.falling.length > 0;
 
 // same order as the sections below; sections that are not shown get no link
 const links = [
-  { id: "latest", label: "Latest Round" },
   { id: "standings", label: "Standings" },
+  { id: "latest", label: "Latest Round" },
   ...(roundsSoFar >= 2 ? [{ id: "title-race", label: "Title Race" }] : []),
   { id: "season", label: "Season" },
   ...(hasRising || hasFalling ? [{ id: "form", label: "Form" }] : []),
@@ -89,19 +89,21 @@ const links = [
     <SectionNav links={links} />
 
     <section class="content container">
+      <!-- STANDINGS -->
+      <PageSection id="standings" eyebrow="CURRENT SEASON" title="Standings">
+        <a slot="actions" href="/standings" class="btn">Full standings →</a>
+      </PageSection>
+
+      <div class="standings-feature">
+        <DataTable columns={standingsColumns} rows={standingsRows} />
+      </div>
+
       <!-- LATEST ROUND -->
-      <PageSection id="latest" eyebrow={`ROUND ${lastRound}`} title="Latest Round">
+      <PageSection id="latest" spaced eyebrow={`ROUND ${lastRound}`} title="Latest Round">
         <a slot="actions" href="/results" class="btn">Round details →</a>
       </PageSection>
 
       <LastRound round={homeData.latest_round} />
-
-      <!-- STANDINGS -->
-      <PageSection id="standings" spaced eyebrow="CURRENT SEASON" title="Standings">
-        <a slot="actions" href="/standings" class="btn">Full standings →</a>
-      </PageSection>
-
-      <DataTable columns={standingsColumns} rows={standingsRows} />
 
       <!-- TITLE RACE -->
       {
@@ -189,6 +191,16 @@ const links = [
 </Layout>
 
 <style>
+  /* the standings are the main thing on this page: a stronger frame */
+  .standings-feature :global(.dt-container) {
+    border-top: 3px solid var(--dark);
+    /* the same dark line on all sides (the dark hover bar merges with it) */
+    box-shadow:
+      0 0 0 1px var(--dark),
+      0 8px 24px rgba(0, 0, 0, 0.08);
+    background-image: none;
+  }
+
   .gap {
     margin-top: 16px;
   }
