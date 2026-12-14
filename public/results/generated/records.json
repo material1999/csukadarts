@@ -501,6 +501,52 @@
       "unit": "pts"
     },
     {
+      "label": "Bonus points",
+      "rows": [
+        {
+          "player_id": "mate_vass",
+          "value": 11,
+          "place": 1
+        },
+        {
+          "player_id": "balint_bakos",
+          "value": 8,
+          "place": 2
+        },
+        {
+          "player_id": "laci_ferenczi",
+          "value": 8,
+          "place": 2
+        },
+        {
+          "player_id": "tomi_csank",
+          "value": 7,
+          "place": 4
+        },
+        {
+          "player_id": "akos_szvetnik",
+          "value": 3,
+          "place": 5
+        },
+        {
+          "player_id": "armin_szucs",
+          "value": 3,
+          "place": 5
+        },
+        {
+          "player_id": "berci_pusztai",
+          "value": 3,
+          "place": 5
+        },
+        {
+          "player_id": "dani_gyulai_nagy",
+          "value": 3,
+          "place": 5
+        }
+      ],
+      "unit": "pts"
+    },
+    {
       "label": "Nights won",
       "rows": [
         {
@@ -611,6 +657,36 @@
       ]
     },
     {
+      "label": "Matches played",
+      "rows": [
+        {
+          "player_id": "laci_ferenczi",
+          "value": 276,
+          "place": 1
+        },
+        {
+          "player_id": "berci_pusztai",
+          "value": 275,
+          "place": 2
+        },
+        {
+          "player_id": "mate_vass",
+          "value": 274,
+          "place": 3
+        },
+        {
+          "player_id": "dani_gyulai_nagy",
+          "value": 257,
+          "place": 4
+        },
+        {
+          "player_id": "akos_szvetnik",
+          "value": 253,
+          "place": 5
+        }
+      ]
+    },
+    {
       "label": "Matches won",
       "rows": [
         {
@@ -671,6 +747,36 @@
       ]
     },
     {
+      "label": "Whitewashes",
+      "rows": [
+        {
+          "player_id": "mate_vass",
+          "value": 106,
+          "place": 1
+        },
+        {
+          "player_id": "berci_pusztai",
+          "value": 105,
+          "place": 2
+        },
+        {
+          "player_id": "laci_ferenczi",
+          "value": 104,
+          "place": 3
+        },
+        {
+          "player_id": "dani_gyulai_nagy",
+          "value": 64,
+          "place": 4
+        },
+        {
+          "player_id": "tomi_csank",
+          "value": 63,
+          "place": 5
+        }
+      ]
+    },
+    {
       "label": "180s",
       "rows": [
         {
@@ -701,7 +807,37 @@
       ]
     },
     {
-      "label": "Highest checkouts of a round",
+      "label": "Highest checkouts",
+      "rows": [
+        {
+          "player_id": "mate_vass",
+          "value": 143,
+          "place": 1
+        },
+        {
+          "player_id": "dani_gyulai_nagy",
+          "value": 131,
+          "place": 2
+        },
+        {
+          "player_id": "laci_ferenczi",
+          "value": 130,
+          "place": 3
+        },
+        {
+          "player_id": "tomi_csank",
+          "value": 125,
+          "place": 4
+        },
+        {
+          "player_id": "balint_bakos",
+          "value": 116,
+          "place": 5
+        }
+      ]
+    },
+    {
+      "label": "Rounds with the highest checkout",
       "rows": [
         {
           "player_id": "mate_vass",
@@ -732,36 +868,6 @@
           "player_id": "dani_gyulai_nagy",
           "value": 3,
           "place": 4
-        }
-      ]
-    },
-    {
-      "label": "Whitewashes",
-      "rows": [
-        {
-          "player_id": "mate_vass",
-          "value": 106,
-          "place": 1
-        },
-        {
-          "player_id": "berci_pusztai",
-          "value": 105,
-          "place": 2
-        },
-        {
-          "player_id": "laci_ferenczi",
-          "value": 104,
-          "place": 3
-        },
-        {
-          "player_id": "dani_gyulai_nagy",
-          "value": 64,
-          "place": 4
-        },
-        {
-          "player_id": "tomi_csank",
-          "value": 63,
-          "place": 5
         }
       ]
     }
