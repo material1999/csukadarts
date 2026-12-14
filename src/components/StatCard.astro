@@ -4,12 +4,15 @@
  *
  *   <StatCard label="Matches" value={274} detail="181W · 93L" />
  *
+ * `value` can also be a list (e.g. the players tied for a record): they
+ * are shown one per line.
+ *
  * Put several in a <StatGrid>. With `href` the whole card is a link
  * (and gets a hover effect, since it is clickable).
  */
 interface Props {
   label: string;
-  value: string | number;
+  value: string | number | string[];
   detail?: string;
   href?: string;
 }
@@ -17,13 +20,19 @@ interface Props {
 const { label, value, detail, href } = Astro.props;
 
 const Tag = href ? "a" : "div";
+
+// several values (a tie) are listed one per line
+const lines = Array.isArray(value) ? value : [value];
+const multi = lines.length > 1;
 ---
 
 <Tag class:list={["stat-card", href && "linked"]} href={href}>
   <span class="stat-label">{label}</span>
 
   <div class="stat-body">
-    <strong>{value}</strong>
+    <strong class:list={[multi && "multi"]}>
+      {lines.map((line) => <span>{line}</span>)}
+    </strong>
 
     {detail && <span class="stat-detail">{detail}</span>}
   </div>
@@ -83,6 +92,14 @@ const Tag = href ? "a" : "div";
     font-size: 32px;
     line-height: 1;
     letter-spacing: -0.04em;
+  }
+
+  /* a tie: names one below the other, a bit smaller so they fit */
+  strong.multi {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 24px;
   }
 
   .stat-detail {

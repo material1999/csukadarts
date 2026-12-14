@@ -1222,6 +1222,93 @@
       88,
       108
     ],
+    "highest_checkout_by": [
+      [
+        "dani_gyulai_nagy"
+      ],
+      [
+        "berci_pusztai"
+      ],
+      [
+        "akos_szvetnik"
+      ],
+      [
+        "balint_bakos"
+      ],
+      [
+        "berci_pusztai"
+      ],
+      [
+        "balint_bakos"
+      ],
+      [
+        "mate_vass"
+      ],
+      [
+        "akos_szvetnik"
+      ],
+      [
+        "mate_vass"
+      ],
+      [
+        "balint_bakos"
+      ],
+      [
+        "dani_gyulai_nagy"
+      ],
+      [
+        "geri_vass"
+      ],
+      [
+        "balazs_papai"
+      ],
+      [
+        "tomi_csank"
+      ],
+      [
+        "berci_pusztai"
+      ],
+      [
+        "balint_bakos"
+      ],
+      [
+        "mate_vass"
+      ],
+      [
+        "tomi_csank"
+      ],
+      [
+        "dani_pusztai"
+      ],
+      [
+        "mate_vass"
+      ],
+      [
+        "laci_ferenczi"
+      ],
+      [
+        "tomi_csank"
+      ],
+      [
+        "dani_gyulai_nagy"
+      ],
+      [
+        "tomi_csank"
+      ],
+      [
+        "laci_ferenczi"
+      ],
+      [
+        "mate_vass"
+      ],
+      [
+        "tomi_csank"
+      ],
+      [
+        "akos_szvetnik",
+        "armin_szucs"
+      ]
+    ],
     "oneeighties": [
       0,
       0,
@@ -1251,6 +1338,55 @@
       0,
       1,
       1
+    ],
+    "oneeighties_by": [
+      {},
+      {},
+      {},
+      {
+        "balint_bakos": 1
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+        "balint_bakos": 1
+      },
+      {},
+      {
+        "laci_ferenczi": 1
+      },
+      {},
+      {},
+      {
+        "laci_ferenczi": 1
+      },
+      {},
+      {
+        "armin_szucs": 1
+      },
+      {},
+      {
+        "laci_ferenczi": 1
+      },
+      {},
+      {
+        "mate_vass": 1,
+        "tomi_csank": 1
+      },
+      {},
+      {},
+      {},
+      {
+        "mate_vass": 1
+      },
+      {
+        "mate_vass": 1
+      }
     ]
   }
 }

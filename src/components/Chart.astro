@@ -10,8 +10,11 @@
  *     yReverse yPrefix="#" yMin={1}
  *   />
  *
- * datasets: [{ label, data, color?, dashed?, pointStyle?, negativeColor? }]
- *   (null in data = gap in a line)
+ * datasets: [{ label, data, color?, dashed?, pointStyle?, negativeColor?, notes?,
+ *               tooltipValues? }]
+ *   (null in data = gap in a line; notes = extra tooltip line(s) for each
+ *   point, e.g. who set a record;
+ *   tooltipValues = text shown in the tooltip instead of the plotted value)
  * type:     "line" | "bar"
  * yReverse: 1 at the top (positions)
  * yPrefix:  text before the y tick labels, e.g. "#"
@@ -26,6 +29,10 @@ interface Dataset {
   pointStyle?: string;
   /** bars below zero get this colour */
   negativeColor?: string;
+  /** extra tooltip line per data point */
+  notes?: (string | string[] | null)[];
+  /** shown in the tooltip instead of the plotted value, per data point */
+  tooltipValues?: (string | number | null)[];
 }
 
 interface Props {
@@ -102,6 +109,8 @@ const config = JSON.stringify({
               ? {
                   label: d.label,
                   data: d.data,
+                  notes: d.notes,
+                  tooltipValues: d.tooltipValues,
                   borderColor: color,
                   backgroundColor: color,
                   borderWidth: 2,
@@ -117,6 +126,8 @@ const config = JSON.stringify({
               : {
                   label: d.label,
                   data: d.data,
+                  notes: d.notes,
+                  tooltipValues: d.tooltipValues,
                   backgroundColor: d.negativeColor
                     ? (ctx: any) =>
                         ctx.raw < 0 ? d.negativeColor : color
@@ -152,8 +163,15 @@ const config = JSON.stringify({
               padding: 10,
               cornerRadius: 6,
               callbacks: {
-                label: (item: any) =>
-                  `${item.dataset.label}: ${c.yPrefix}${item.formattedValue}`,
+                label: (item: any) => {
+                  const shown = item.dataset.tooltipValues?.[item.dataIndex];
+
+                  return `${item.dataset.label}: ${
+                    shown ?? `${c.yPrefix}${item.formattedValue}`
+                  }`;
+                },
+                afterLabel: (item: any) =>
+                  item.dataset.notes?.[item.dataIndex] ?? "",
               },
             },
           },

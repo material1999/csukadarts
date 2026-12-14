@@ -19,6 +19,18 @@ const race = charts.race.map((series: any, index: number) => ({
   pointStyle: POINTS[index % POINTS.length],
 }));
 
+// who made the highest checkout of each round (more than one if shared)
+const checkoutBy = (charts.highest_checkout_by ?? []).map((ids: string[]) =>
+  ids.map(getPlayerName).join(" · ")
+);
+
+// who hit the 180s of each round: ["Laci Ferenczi 2x", "Máté Vass 1x"], most first
+const scorers = (charts.oneeighties_by ?? []).map((counts: Record<string, number>) =>
+  Object.entries(counts)
+    .sort((a, b) => b[1] - a[1])
+    .map(([id, count]) => `${getPlayerName(id)} ${count}x`)
+);
+
 const podiumLabels = charts.podium.map((row: any) => getPlayerName(row.player_id));
 
 const podium = [
@@ -71,7 +83,7 @@ const podium = [
 
     <Chart
       labels={charts.labels}
-      datasets={[{ label: "Highest checkout", color: "#111111", data: charts.highest_checkout }]}
+      datasets={[{ label: "Highest checkout", color: "#111111", data: charts.highest_checkout, notes: checkoutBy }]}
       legend={false}
       height={280}
       xTitle="Round (all seasons in order)"
@@ -84,7 +96,7 @@ const podium = [
     <Chart
       type="bar"
       labels={charts.labels}
-      datasets={[{ label: "180s", color: "#111111", data: charts.oneeighties }]}
+      datasets={[{ label: "180s", color: "#111111", data: charts.oneeighties, notes: scorers }]}
       legend={false}
       height={280}
       xTitle="Round (all seasons in order)"

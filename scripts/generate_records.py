@@ -642,7 +642,9 @@ charts = {
     "podium": podium_chart,
     "players": [d["info"]["number_of_players"] for _, _, d in rounds],
     "highest_checkout": [d["info"]["highest_checkout"] for _, _, d in rounds],
+    "highest_checkout_by": [d["info"]["highest_checkout_by"] for _, _, d in rounds],
     "oneeighties": [d["info"]["180s"] for _, _, d in rounds],
+    "oneeighties_by": [d["info"]["180s_by"] for _, _, d in rounds],
 }
 
 records = {

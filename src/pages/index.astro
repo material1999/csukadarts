@@ -40,6 +40,14 @@ const hl = allTime.highlights;
 const names = (record: any) =>
   record ? record.player_ids.map(getPlayerName).join(" · ") : "—";
 
+// one entry per player, so a tie is shown as a list (see StatCard)
+const nameList = (record: any): string[] =>
+  record ? record.player_ids.map(getPlayerName) : ["—"];
+
+// " each" after a figure that several players share
+const each = (record: any) =>
+  record && record.player_ids.length > 1 ? " each" : "";
+
 const standingsColumns = [
   { id: "position", name: "#", width: "60px", muted: true, prefix: "#" },
   { id: "player", name: "Player", type: "player" },
@@ -159,13 +167,13 @@ const links = [
         <StatGrid>
           <StatCard
             label="Most points"
-            value={names(hl.most_points)}
-            detail={hl.most_points && `${hl.most_points.count} pts all-time`}
+            value={nameList(hl.most_points)}
+            detail={hl.most_points && `${hl.most_points.count} pts${each(hl.most_points)} all-time`}
           />
           <StatCard
             label="Most nights won"
-            value={names(hl.most_nights_won)}
-            detail={hl.most_nights_won && `${hl.most_nights_won.count} nights`}
+            value={nameList(hl.most_nights_won)}
+            detail={hl.most_nights_won && `${hl.most_nights_won.count} nights${each(hl.most_nights_won)}`}
           />
           <StatCard
             label="Highest checkout"
@@ -174,8 +182,8 @@ const links = [
           />
           <StatCard
             label="Most 180s"
-            value={names(hl.most_180s)}
-            detail={hl.most_180s && `${hl.most_180s.count}x in tournament rounds`}
+            value={hl.most_180s ? `${hl.most_180s.count}x` : "—"}
+            detail={hl.most_180s && names(hl.most_180s)}
           />
         </StatGrid>
       </div>

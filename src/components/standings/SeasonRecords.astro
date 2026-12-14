@@ -10,8 +10,13 @@ interface Props {
 const { season } = Astro.props;
 const h = season.highlights;
 
-const names = (record: any) =>
-  record ? record.player_ids.map(getPlayerName).join(" · ") : "—";
+// one entry per player, so a tie is shown as a list (see StatCard)
+const nameList = (record: any): string[] =>
+  record ? record.player_ids.map(getPlayerName) : ["—"];
+
+// " each" after a figure that several players share
+const each = (record: any) =>
+  record && record.player_ids.length > 1 ? " each" : "";
 
 const climb = h.biggest_climb;
 ---
@@ -19,13 +24,13 @@ const climb = h.biggest_climb;
 <StatGrid>
   <StatCard
     label="Most rounds won"
-    value={names(h.rounds_won)}
-    detail={h.rounds_won && `${h.rounds_won.count} round wins`}
+    value={nameList(h.rounds_won)}
+    detail={h.rounds_won && `${h.rounds_won.count} round wins${each(h.rounds_won)}`}
   />
   <StatCard
     label="Longest at the top"
-    value={names(h.longest_at_top)}
-    detail={h.longest_at_top && `${h.longest_at_top.count} rounds as leader`}
+    value={nameList(h.longest_at_top)}
+    detail={h.longest_at_top && `${h.longest_at_top.count} rounds as leader${each(h.longest_at_top)}`}
   />
   <StatCard
     label="Best single round"
@@ -43,25 +48,25 @@ const climb = h.biggest_climb;
   />
   <StatCard
     label="Most matches won"
-    value={names(h.most_matches_won)}
-    detail={h.most_matches_won && `${h.most_matches_won.count} wins`}
+    value={nameList(h.most_matches_won)}
+    detail={h.most_matches_won && `${h.most_matches_won.count} wins${each(h.most_matches_won)}`}
   />
   <StatCard
     label="Most finals"
-    value={names(h.most_finals)}
-    detail={h.most_finals && `${h.most_finals.count} finals reached`}
+    value={nameList(h.most_finals)}
+    detail={h.most_finals && `${h.most_finals.count} finals reached${each(h.most_finals)}`}
   />
   <StatCard
     label="Most 180s"
-    value={names(h.most_180s)}
-    detail={h.most_180s ? `${h.most_180s.count}x in tournament rounds` : "none this season"}
+    value={nameList(h.most_180s)}
+    detail={h.most_180s ? `${h.most_180s.count}x${each(h.most_180s)} in tournament rounds` : "none this season"}
   />
   <StatCard
     label="Best leg difference"
-    value={names(h.best_leg_difference)}
+    value={nameList(h.best_leg_difference)}
     detail={
       h.best_leg_difference &&
-      `${h.best_leg_difference.count > 0 ? "+" : ""}${h.best_leg_difference.count} legs`
+      `${h.best_leg_difference.count > 0 ? "+" : ""}${h.best_leg_difference.count} legs${each(h.best_leg_difference)}`
     }
   />
 </StatGrid>

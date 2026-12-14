@@ -13,7 +13,7 @@ const bonuses = stats.bonuses;
 
 const total180s = bonuses?.["180s"] ?? 0;
 
-// bonus points per round, for every round the player took part in
+// 180s and highest checkouts per round (bars: the bonus points they gave), for every round the player took part in
 const rounds: any[] = stats.rounds.all;
 const history: any[] = bonuses?.history ?? [];
 
@@ -53,7 +53,7 @@ const labels = rounds.map((r) => `${r.season % 100}/${r.round}`);
 {
   (bonuses?.total ?? 0) > 0 && (
     <div class="timeline">
-      <p class="eyebrow">BONUS POINTS PER ROUND</p>
+      <p class="eyebrow">180s AND HIGHEST CHECKOUTS PER ROUND</p>
 
       <Chart
         type="bar"
@@ -65,11 +65,19 @@ const labels = rounds.map((r) => `${r.season % 100}/${r.round}`);
             label: "180s",
             color: "#111111",
             data: rounds.map((r) => pointsIn(r, "oneEightyPoints")),
+            // the bar is the points gained, the tooltip tells how many 180s
+            tooltipValues: rounds.map((r) => `${pointsIn(r, "180s")}x`),
           },
           {
-            label: "Checkouts",
+            label: "Checkout",
             color: "#a9a9a9",
             data: rounds.map((r) => pointsIn(r, "checkoutPoints")),
+            // the bar is the point earned, the tooltip tells the checkout
+            tooltipValues: rounds.map((r) =>
+              pointsIn(r, "checkoutPoints") > 0
+                ? pointsIn(r, "highestCheckout")
+                : "–"
+            ),
           },
         ]}
       />

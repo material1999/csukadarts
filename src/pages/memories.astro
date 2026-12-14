@@ -12,7 +12,7 @@ import Albums from "../components/memories/Albums.astro";
 import { photosIn } from "../lib/memories";
 
 // team/header.* is the big photo at the top, every other photo in team/
-// is a team picture (newest file name first) under "Teams Through the Years"
+// is a team picture (newest file name first) under "Players Through the Years"
 const team = await photosIn("team");
 const isHeader = (p: { path: string }) => /^team\/header\.[^.]+$/i.test(p.path);
 const hero = team.find(isHeader);
@@ -46,7 +46,7 @@ const links = [
     {
       olderTeams.length > 0 && (
         <>
-          <PageSection id="teams" spaced eyebrow="THE TEAM" title="Teams Through the Years" />
+          <PageSection id="teams" spaced eyebrow="THE TEAM" title="Players Through the Years" />
           <TeamYears photos={olderTeams} />
         </>
       )
