@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
 import PageSection from "../components/PageSection.astro";
+import SectionNav from "../components/SectionNav.astro";
 import DataTable from "../components/DataTable.astro";
 import StatGrid from "../components/StatGrid.astro";
 import StatCard from "../components/StatCard.astro";
@@ -61,6 +62,21 @@ const standingsRows = await Promise.all(
     },
   }))
 );
+
+const hasRising = homeData.rising.length > 0;
+const hasFalling = homeData.falling.length > 0;
+
+// same order as the sections below; sections that are not shown get no link
+const links = [
+  { id: "latest", label: "Latest Round" },
+  { id: "standings", label: "Standings" },
+  ...(roundsSoFar >= 2 ? [{ id: "title-race", label: "Title Race" }] : []),
+  { id: "season", label: "Season" },
+  ...(hasRising || hasFalling ? [{ id: "form", label: "Form" }] : []),
+  { id: "rounds", label: "Recent Rounds" },
+  { id: "hall-of-fame", label: "Hall of Fame" },
+  { id: "players", label: "Players" },
+];
 ---
 
 <Layout>
@@ -70,16 +86,18 @@ const standingsRows = await Promise.all(
       subtitle={`After ${roundsSoFar} round${roundsSoFar === 1 ? "" : "s"} · ${getPlayerName(standings[0].player_id)} leads with ${standings[0].total_points} points`}
     />
 
+    <SectionNav links={links} />
+
     <section class="content container">
       <!-- LATEST ROUND -->
-      <PageSection eyebrow={`ROUND ${lastRound}`} title="Latest Round">
+      <PageSection id="latest" eyebrow={`ROUND ${lastRound}`} title="Latest Round">
         <a slot="actions" href="/results" class="btn">Round details →</a>
       </PageSection>
 
       <LastRound round={homeData.latest_round} />
 
       <!-- STANDINGS -->
-      <PageSection spaced eyebrow="CURRENT SEASON" title="Standings">
+      <PageSection id="standings" spaced eyebrow="CURRENT SEASON" title="Standings">
         <a slot="actions" href="/standings" class="btn">Full standings →</a>
       </PageSection>
 
@@ -89,14 +107,14 @@ const standingsRows = await Promise.all(
       {
         roundsSoFar >= 2 && (
           <>
-            <PageSection spaced eyebrow="CURRENT SEASON" title="Title Race" />
+            <PageSection id="title-race" spaced eyebrow="CURRENT SEASON" title="Title Race" />
             <TitleRace season={season} />
           </>
         )
       }
 
       <!-- SEASON AT A GLANCE -->
-      <PageSection spaced eyebrow="CURRENT SEASON" title="Season at a Glance">
+      <PageSection id="season" spaced eyebrow="CURRENT SEASON" title="Season at a Glance">
         <a slot="actions" href="/standings#records" class="btn">Season records →</a>
       </PageSection>
 
@@ -106,7 +124,7 @@ const standingsRows = await Promise.all(
       {
         homeData.rising.length > 0 && (
           <>
-            <PageSection spaced eyebrow="FORM GUIDE" title="On the Rise" />
+            <PageSection id="form" spaced eyebrow="FORM GUIDE" title="On the Rise" />
             <FormGuide rising={homeData.rising} />
           </>
         )
@@ -115,21 +133,21 @@ const standingsRows = await Promise.all(
       {
         homeData.falling.length > 0 && (
           <>
-            <PageSection spaced eyebrow="FORM GUIDE" title="Out of Form" />
+            <PageSection id={hasRising ? undefined : "form"} spaced eyebrow="FORM GUIDE" title="Out of Form" />
             <FormGuide rising={homeData.falling} direction="down" />
           </>
         )
       }
 
       <!-- RECENT ROUNDS -->
-      <PageSection spaced eyebrow="RESULTS" title="Recent Rounds">
+      <PageSection id="rounds" spaced eyebrow="RESULTS" title="Recent Rounds">
         <a slot="actions" href="/results" class="btn">All results →</a>
       </PageSection>
 
       <RoundByRound season={recentSeason} year={String(currentSeason)} />
 
       <!-- HALL OF FAME -->
-      <PageSection spaced eyebrow="ALL SEASONS" title="Hall of Fame">
+      <PageSection id="hall-of-fame" spaced eyebrow="ALL SEASONS" title="Hall of Fame">
         <a slot="actions" href="/standings/all-time" class="btn">All-time standings →</a>
       </PageSection>
 
@@ -161,7 +179,7 @@ const standingsRows = await Promise.all(
       </div>
 
       <!-- PLAYERS -->
-      <PageSection spaced eyebrow="THE FIELD" title="Players of the Season">
+      <PageSection id="players" spaced eyebrow="THE FIELD" title="Players of the Season">
         <a slot="actions" href="/players" class="btn">All players →</a>
       </PageSection>
 

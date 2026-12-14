@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
 import PageSection from "../components/PageSection.astro";
+import SectionNav from "../components/SectionNav.astro";
 import PairPicker from "../components/headtohead/PairPicker.astro";
 import Highlights from "../components/headtohead/Highlights.astro";
 import Matrix from "../components/headtohead/Matrix.astro";
@@ -9,6 +10,12 @@ import { loadHeadToHead } from "../lib/players";
 
 const data = loadHeadToHead();
 const keys = Object.keys(data.pairs);
+
+const links = [
+  { id: "compare", label: "Compare" },
+  { id: "highlights", label: "Highlights" },
+  { id: "grid", label: "Results Grid" },
+];
 ---
 
 <Layout title="Head to Head | Csuka Utca Invitational Masters">
@@ -18,15 +25,18 @@ const keys = Object.keys(data.pairs);
     subtitle={`${data.highlights.pairs} rivalries across ${data.players.length} players. Pick any two for their full history.`}
   />
 
+  <SectionNav links={links} />
+
   <section class="content container">
+    <PageSection id="compare" eyebrow="PLAYERS" title="Compare Two Players" />
     <PairPicker players={data.players} keys={keys} />
 
     <div class="gap">
-      <PageSection eyebrow="RIVALRIES" title="Highlights" />
+      <PageSection id="highlights" eyebrow="RIVALRIES" title="Highlights" />
     </div>
     <Highlights highlights={data.highlights} />
 
-    <PageSection spaced eyebrow="EVERYONE AGAINST EVERYONE" title="Results Grid" />
+    <PageSection id="grid" spaced eyebrow="EVERYONE AGAINST EVERYONE" title="Results Grid" />
     <Matrix players={data.players} matrix={data.matrix} />
   </section>
 </Layout>

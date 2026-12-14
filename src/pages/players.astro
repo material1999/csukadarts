@@ -2,10 +2,42 @@
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
 import PageSection from "../components/PageSection.astro";
+import SectionNav from "../components/SectionNav.astro";
 import { Image } from "astro:assets";
 import { loadPlayersByFamilyName, getAvatar } from "../lib/players";
 
 const players = loadPlayersByFamilyName();
+
+// Letter of a player = first letter of the family name. The Hungarian
+// digraphs (Cs, Gy, Sz, ...) count as one letter, accents (Á, Ö, Ő, ...)
+// are letters of their own.
+const DIGRAPHS = ["Dzs", "Cs", "Dz", "Gy", "Ly", "Ny", "Sz", "Ty", "Zs"];
+
+function letterOf(name: string): string {
+  const family = name.trim().split(/\s+/).slice(1).join(" ") || name;
+  const upper = family.toLocaleUpperCase("hu");
+  const digraph = DIGRAPHS.find((d) => upper.startsWith(d.toLocaleUpperCase("hu")));
+
+  return digraph ?? upper[0];
+}
+
+// ids are the letters' code points, so Ö and Ő never clash
+const letterId = (letter: string) =>
+  "letter-" + [...letter].map((c) => c.codePointAt(0)!.toString(16)).join("-");
+
+const cards = players.map((player) => ({ player, letter: letterOf(player.player) }));
+
+// the first card of each letter is where its link jumps to
+const firstOfLetter = new Map<string, string>();
+for (const { player, letter } of cards) {
+  if (!firstOfLetter.has(letter)) firstOfLetter.set(letter, player.player_id);
+}
+
+// letters that have a player, in the order of the (Hungarian) list
+const links = [...firstOfLetter.keys()].map((letter) => ({
+  id: letterId(letter),
+  label: letter,
+}));
 ---
 
 <Layout title="Players | Csuka Utca Invitational Masters">
@@ -15,6 +47,8 @@ const players = loadPlayersByFamilyName();
       title="Players"
       subtitle="Meet the players of the Csuka Utca Invitational Masters."
     />
+
+    <SectionNav links={links} />
 
     <section class="content container">
       <PageSection eyebrow="THE PLAYERS" title="Player Directory">
@@ -34,9 +68,11 @@ const players = loadPlayersByFamilyName();
 
       <div class="players-grid">
         {
-          players.map((player, index) => (
+          cards.map(({ player, letter }, index) => (
             <a
               class="player-card"
+              id={firstOfLetter.get(letter) === player.player_id ? letterId(letter) : undefined}
+              data-letter={letter}
               href={`/players/${player.player_id}`}
             >
               <div class="player-avatar">
@@ -90,8 +126,27 @@ const players = loadPlayersByFamilyName();
 
 <script>
   const searchInput = document.querySelector("#player-search");
-  const playerCards = document.querySelectorAll(".player-card");
+  const playerCards = document.querySelectorAll<HTMLAnchorElement>(".player-card");
   const playerCount = document.querySelector("#player-count");
+  const letterLinks = document.querySelectorAll<HTMLAnchorElement>(".section-nav a");
+
+  // jump to the first player of the letter that is currently shown
+  // (the search can hide the card the link points to)
+  letterLinks.forEach((link) => {
+    const id = link.getAttribute("href")?.slice(1);
+    link.dataset.letter = document.getElementById(id ?? "")?.dataset.letter ?? "";
+
+    link.addEventListener("click", (event) => {
+      const target = [...playerCards].find(
+        (card) => card.dataset.letter === link.dataset.letter && card.style.display !== "none"
+      );
+
+      if (!target) return;
+
+      event.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
 
   searchInput?.addEventListener("input", () => {
     const query = searchInput.value.trim().toLowerCase();
@@ -114,6 +169,15 @@ const players = loadPlayersByFamilyName();
       if (matches) {
         visibleCount++;
       }
+    });
+
+    // a letter link only makes sense while a player with that letter is shown
+    letterLinks.forEach((link) => {
+      const shown = [...playerCards].some(
+        (card) => card.dataset.letter === link.dataset.letter && card.style.display !== "none"
+      );
+
+      link.hidden = !shown;
     });
 
     if (playerCount) {
@@ -175,6 +239,9 @@ const players = loadPlayersByFamilyName();
 
   .player-card {
     position: relative;
+
+    /* room for the sticky letter bar when jumping to a card */
+    scroll-margin-top: 72px;
 
     display: flex;
     flex-direction: column;
