@@ -489,6 +489,25 @@ def leaderboard(label, values, unit=None):
     return out
 
 
+def entries_board(label, entries):
+    """entries: [(player_id, value)]. Like leaderboard(), but a player may
+    appear more than once (one row per entry)."""
+    ranked = sorted(entries, key=lambda x: (-x[1], x[0]))
+
+    rows, place = [], 0
+
+    for index, (pid, value) in enumerate(ranked):
+        if index == 0 or value != ranked[index - 1][1]:
+            place = index + 1
+
+        if place > TOP:
+            break
+
+        rows.append({"player_id": pid, "value": value, "place": place})
+
+    return {"label": label, "rows": rows}
+
+
 def count_for(field):
     return {pid: row[field] for pid, row in by_id.items()}
 
@@ -498,34 +517,38 @@ checkout_counts = {
     for pid, p in players.items()
 }
 
-# each player's best checkout (the checkout itself). Only the highest checkout
-# of a round is noted in bonus_points.csv, so this is the best of those.
-best_checkout = {
-    pid: max((e["highestCheckout"] or 0 for e in p["bonuses"]["history"]), default=0)
+# every single highest checkout of a round, one entry each: a player can
+# appear several times (only the highest checkout of a round is noted in
+# bonus_points.csv, so smaller checkouts are not in the data)
+checkout_entries = [
+    (pid, e["highestCheckout"])
     for pid, p in players.items()
-}
+    for e in p["bonuses"]["history"]
+    if e["highestCheckout"]
+]
 
 podium_counts = {
     pid: p["podium"]["first"] + p["podium"]["second"] + p["podium"]["third"]
     for pid, p in players.items()
 }
 
-# three per row on the page: results / matches played and won / dominance / bonus skills
+# three per row on the page: points and titles / progress through a night /
+# matches / bonus skills
 leaderboards = [
     leaderboard("Total points", count_for("total_points"), "pts"),
     leaderboard("Bonus points", count_for("bonus_points"), "pts"),
     leaderboard("Nights won", count_for("nights_won")),
     leaderboard("Podium finishes", podium_counts),
+    leaderboard(
+        "Reached knockout",
+        {pid: p["knockoutRounds"]["reached"] for pid, p in players.items()},
+    ),
     leaderboard("Finals played", count_for("finals")),
     leaderboard("Matches played", count_for("matches_played")),
     leaderboard("Matches won", count_for("matches_won")),
     leaderboard("Leg difference", count_for("leg_difference")),
-    leaderboard(
-        "Whitewashes",
-        {pid: p["whitewashes"]["count"] for pid, p in players.items()},
-    ),
     leaderboard("180s", {pid: p["bonuses"]["180s"] for pid, p in players.items()}),
-    leaderboard("Highest checkouts", best_checkout),
+    entries_board("Highest checkouts", checkout_entries),
     leaderboard("Rounds with the highest checkout", checkout_counts),
 ]
 
