@@ -22,20 +22,20 @@ const count = (n: number) => `${n} of ${k.nights} nights`;
 const night = (r: any) =>
   r ? `${r.season} · Round ${r.round} · ${r.points} pts` : undefined;
 
-// "Won the night" = nights won and "Runner-up" = second places
+// two rows of four: how far the player gets, then a typical and the extreme nights
 const cards = [
   { label: "Reached knockout", value: pct(k.reached), detail: count(k.reached) },
-  { label: "Lost in semi-final", value: pct(k.lostInSemi), detail: count(k.lostInSemi) },
-  { label: "Runner-up", value: pct(k.runnerUp), detail: count(k.runnerUp) },
   { label: "Won the night", value: pct(k.won), detail: count(k.won) },
-  { label: "Third places", value: podium.third, detail: pct(podium.third) + " of nights" },
-  { label: "Best night", value: formatStanding(rounds.best?.standing), detail: night(rounds.best) },
-  { label: "Worst night", value: formatStanding(rounds.worst?.standing), detail: night(rounds.worst) },
+  { label: "Runner-up", value: pct(k.runnerUp), detail: count(k.runnerUp) },
+  { label: "Third places", value: pct(podium.third), detail: count(podium.third) },
+  { label: "Lost in semi-final", value: pct(k.lostInSemi), detail: count(k.lostInSemi) },
   {
     label: "Average position",
     value: formatStanding(rounds.averageStanding),
     detail: `${formatValue(rounds.averagePoints)} pts per night`,
   },
+  { label: "Best night", value: formatStanding(rounds.best?.standing), detail: night(rounds.best) },
+  { label: "Worst night", value: formatStanding(rounds.worst?.standing), detail: night(rounds.worst) },
 ];
 
 ---
