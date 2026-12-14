@@ -1,5 +1,6 @@
 ---
 import Navbar from "../components/Navbar.astro";
+import BackToTop from "../components/BackToTop.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -30,5 +31,7 @@ const { title = "Csuka Utca Invitational Masters" } = Astro.props;
     <main>
       <slot />
     </main>
+
+    <BackToTop />
   </body>
 </html>
