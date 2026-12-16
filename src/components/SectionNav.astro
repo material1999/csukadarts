@@ -47,21 +47,35 @@ const { links } = Astro.props;
     display: none;
   }
 
+  /* an invisible, zero-width link, so the bar keeps its exact height
+     when every link is hidden (players search) */
+  .section-nav-inner::before {
+    content: "\00a0";
+    width: 0;
+    margin-right: -6px; /* cancels the gap */
+  }
+
+  .section-nav-inner::before,
   a {
     flex-shrink: 0;
 
     padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 700;
 
     border-radius: 6px;
 
     color: var(--muted);
-    font-size: 12px;
-    font-weight: 700;
     text-decoration: none;
 
     transition:
       color 0.2s ease,
       background 0.2s ease;
+  }
+
+  .section-nav-inner::before {
+    padding-left: 0;
+    padding-right: 0;
   }
 
   a:hover {
