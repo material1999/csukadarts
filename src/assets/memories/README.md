@@ -13,9 +13,6 @@ team/                  header.jpg is the big photo at the top of the page.
 winners/               one portrait per round winner, named
                        <season>-round-<n>.jpg   e.g. 2025-round-8.jpg
                        (no photo -> the winner's avatar is shown)
-seasons/2024/          the season's photos (an album per season;
-seasons/2025/          create a folder for a new season, e.g. seasons/2027/)
-seasons/2026/
 then-and-now/started/  how it started (paper, few boards)
 then-and-now/now/      how it is now (many boards, light rings, the website)
 ```
@@ -35,5 +32,5 @@ with an empty `youtube` shows an empty "Video coming soon" slot.
 
 ## Captions
 
-Optional: `"captions": { "seasons/2025/2025-03-22-prize.jpg": "The prize" }`
+Optional: `"captions": { "then-and-now/now/new_1.jpg": "The boards today" }`
 in `memories.json` shows a caption on hover and in the full-size view.

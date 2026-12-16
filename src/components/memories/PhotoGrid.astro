@@ -33,13 +33,15 @@ const { photos, empty = "Photos coming soon", group } = Astro.props;
           data-caption={photo.caption ?? ""}
           aria-label={photo.alt}
         >
-          <img
-            src={photo.thumb}
-            width={photo.thumbWidth}
-            height={photo.thumbHeight}
-            alt={photo.alt}
-            loading="lazy"
-          />
+          <span class="frame">
+            <img
+              src={photo.thumb}
+              width={photo.thumbWidth}
+              height={photo.thumbHeight}
+              alt={photo.alt}
+              loading="lazy"
+            />
+          </span>
           {photo.caption && <span class="caption">{photo.caption}</span>}
         </button>
       ))}
@@ -155,6 +157,14 @@ const { photos, empty = "Photos coming soon", group } = Astro.props;
   /* no lift: moving the box under the cursor made the hover flicker at its edge */
   .item:hover {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Keeps the corners round while the photo zooms. A clip-path, not a
+     transform on the tile: transforms inside CSS columns make tiles flicker. */
+  .frame {
+    display: block;
+    overflow: hidden;
+    clip-path: inset(0 round calc(var(--radius) - 1px));
   }
 
   .item img {

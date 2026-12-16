@@ -102,6 +102,11 @@ const seasons = await Promise.all(
     border-radius: var(--radius);
 
     overflow: hidden;
+
+    /* keep the corners round while the photo inside is zooming: without
+       its own layer the browser briefly clips it with square corners */
+    isolation: isolate;
+    transform: translateZ(0);
   }
 
   .photo {

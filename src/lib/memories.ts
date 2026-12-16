@@ -16,7 +16,7 @@ export interface Photo {
   full: string;
   alt: string;
   caption?: string;
-  /** path inside the memories folder, e.g. seasons/2025/a.jpg */
+  /** path inside the memories folder, e.g. winners/2025-round-8.jpg */
   path: string;
 }
 
@@ -51,7 +51,7 @@ async function toPhoto(path: string, image: ImageMetadata): Promise<Photo> {
   };
 }
 
-/** All photos directly inside a folder (e.g. "seasons/2025"), by file name. */
+/** All photos directly inside a folder (e.g. "winners"), by file name. */
 export async function photosIn(folder: string): Promise<Photo[]> {
   return Promise.all(
     entries
@@ -69,16 +69,4 @@ export async function photoNamed(folder: string, name: string): Promise<Photo | 
   );
 
   return entry ? toPhoto(entry.path, entry.image) : undefined;
-}
-
-/** The seasons that have a folder in seasons/ (plus the ones given). */
-export function seasonFolders(extra: string[] = []): string[] {
-  const found = new Set<string>(extra);
-
-  for (const e of entries) {
-    const match = e.path.match(/^seasons\/([^/]+)\//);
-    if (match) found.add(match[1]);
-  }
-
-  return [...found].sort().reverse();
 }

@@ -8,7 +8,6 @@ import TeamYears from "../components/memories/TeamYears.astro";
 import ThenNow from "../components/memories/ThenNow.astro";
 import Winners from "../components/memories/Winners.astro";
 import Videos from "../components/memories/Videos.astro";
-import Albums from "../components/memories/Albums.astro";
 import { photosIn } from "../lib/memories";
 
 // team/header.* is the big photo at the top, every other photo in team/
@@ -25,7 +24,6 @@ const links = [
   { id: "then-now", label: "Then & Now" },
   { id: "winners", label: "Champions" },
   { id: "videos", label: "Videos" },
-  { id: "albums", label: "Photo Albums" },
 ];
 ---
 
@@ -60,9 +58,6 @@ const links = [
 
     <PageSection id="videos" spaced eyebrow="WATCH" title="Videos" />
     <Videos />
-
-    <PageSection id="albums" spaced eyebrow="PHOTOS" title="Photo Albums" />
-    <Albums />
   </section>
 </Layout>
 
