@@ -31,8 +31,8 @@ const href = (s: string, r: string) =>
     ? "/results"
     : `/results/${s}/${r}`;
 
-// the first round of a season when switching seasons
-const firstOf = (s: string) => String(roundsOf(s)[0]);
+// the last round of a season when switching seasons
+const lastOf = (s: string) => String(roundsOf(s).at(-1));
 ---
 
 <div class="picker">
@@ -40,7 +40,7 @@ const firstOf = (s: string) => String(roundsOf(s)[0]);
     label="Season"
     items={[...seasons].reverse().map((s) => ({
       label: s,
-      href: href(s, s === season ? round : firstOf(s)),
+      href: href(s, s === season ? round : lastOf(s)),
       active: s === season,
     }))}
   />
@@ -48,7 +48,7 @@ const firstOf = (s: string) => String(roundsOf(s)[0]);
   <Segmented
     label="Round"
     small
-    items={roundsOf(season).map((r) => ({
+    items={roundsOf(season).reverse().map((r) => ({
       label: String(r),
       href: href(season, String(r)),
       active: String(r) === round,
