@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import PageSection from "../components/PageSection.astro";
 import SectionNav from "../components/SectionNav.astro";
-import MemoriesHero from "../components/memories/MemoriesHero.astro";
+import PageHero from "../components/PageHero.astro";
 import Story from "../components/memories/Story.astro";
 import TeamYears from "../components/memories/TeamYears.astro";
 import ThenNow from "../components/memories/ThenNow.astro";
@@ -10,11 +10,10 @@ import Winners from "../components/memories/Winners.astro";
 import Videos from "../components/memories/Videos.astro";
 import { photosIn } from "../lib/memories";
 
-// team/header.* is the big photo at the top, every other photo in team/
-// is a team picture (newest file name first) under "Players Through the Years"
+// team/header.* is the home page's header photo, every other photo in
+// team/ is a team picture (newest file name first) under "Players Through the Years"
 const team = await photosIn("team");
 const isHeader = (p: { path: string }) => /^team\/header\.[^.]+$/i.test(p.path);
-const hero = team.find(isHeader);
 const olderTeams = team.filter((p) => !isHeader(p)).reverse();
 
 // same order as the sections below
@@ -28,8 +27,8 @@ const links = [
 ---
 
 <Layout title="Memories | Csuka Utca Invitational Masters">
-  <MemoriesHero
-    photo={hero}
+  <PageHero
+    compact
     title="Memories"
     subtitle="The nights we played, the people who showed up and how it grew."
   />

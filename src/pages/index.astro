@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import PageHero from "../components/PageHero.astro";
+import PhotoHero from "../components/home/PhotoHero.astro";
+import { photosIn } from "../lib/memories";
 import PageSection from "../components/PageSection.astro";
 import SectionNav from "../components/SectionNav.astro";
 import DataTable from "../components/DataTable.astro";
@@ -20,6 +21,11 @@ import {
   getPlayerName,
   getAvatarUrl,
 } from "../lib/players";
+
+// the team photo behind the header (memories/team/header.*)
+const heroPhoto = (await photosIn("team")).find((p) =>
+  /^team\/header\.[^.]+$/i.test(p.path)
+);
 
 const homeData = loadHome();
 
@@ -89,7 +95,8 @@ const links = [
 
 <Layout>
   <div class="page">
-    <PageHero
+    <PhotoHero
+      photo={heroPhoto}
       title={`${currentSeason} Season`}
       subtitle={`After ${roundsSoFar} round${roundsSoFar === 1 ? "" : "s"} · ${getPlayerName(standings[0].player_id)} leads with ${standings[0].total_points} points`}
     />
