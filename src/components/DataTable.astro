@@ -21,9 +21,15 @@
  *                                                  `sort` is used when sorting,
  *                                                  `href` turns the value into a link
  *   badge   { text, tone?: "win" | "loss" }
+ *   rank    { value, move?, detail?, sort? }  position, with an arrow for places
+ *                                             gained (move > 0) or lost and a
+ *                                             small line below
  *
  * Sorting: click a header for ascending, again for descending, and a
  * third time to go back to the original order.
+ *
+ * stickyFirstTwo: the first two columns (position and player) stay in
+ *           place when the table is scrolled sideways.
  *
  * pageSize: show only this many rows per page, with page controls
  *           and a "Show all" button (all rows in a scrollable box of the
@@ -32,7 +38,7 @@
 interface Column {
   id: string;
   name: string;
-  type?: "text" | "player" | "stack" | "badge";
+  type?: "text" | "player" | "stack" | "badge" | "rank";
   align?: "left" | "center" | "right";
   bold?: boolean;
   muted?: boolean;
@@ -47,6 +53,7 @@ interface Props {
   search?: boolean;
   pageSize?: number;
   maxHeight?: number;
+  stickyFirstTwo?: boolean;
 }
 
 const {
@@ -55,6 +62,7 @@ const {
   search = false,
   pageSize,
   maxHeight = 480,
+  stickyFirstTwo = false,
 } = Astro.props;
 
 const config = JSON.stringify({
@@ -63,6 +71,7 @@ const config = JSON.stringify({
   search,
   pageSize,
   maxHeight,
+  stickyFirstTwo,
 });
 ---
 
@@ -74,7 +83,7 @@ const config = JSON.stringify({
   type Column = {
     id: string;
     name: string;
-    type?: "text" | "player" | "stack" | "badge";
+    type?: "text" | "player" | "stack" | "badge" | "rank";
     align?: "left" | "center" | "right";
     bold?: boolean;
     muted?: boolean;
@@ -89,6 +98,7 @@ const config = JSON.stringify({
     search: boolean;
     pageSize?: number;
     maxHeight: number;
+    stickyFirstTwo?: boolean;
   };
 
   // value used for sorting a cell
@@ -140,6 +150,27 @@ const config = JSON.stringify({
             cell.href
               ? h("a", { class: "dt-link", href: cell.href }, cell.value)
               : h("span", {}, cell.value),
+            cell.detail
+              ? h("small", { class: "dt-detail" }, cell.detail)
+              : null,
+          ]);
+
+      case "rank":
+        return (cell: any) =>
+          h("span", { class: "dt-stack" }, [
+            h("span", { class: "dt-rank" }, [
+              h("span", {}, `${column.prefix ?? ""}${cell.value}`),
+              cell.move
+                ? h(
+                    "span",
+                    {
+                      class: `dt-move ${cell.move > 0 ? "up" : "down"}`,
+                      "aria-label": `${cell.move > 0 ? "up" : "down"} ${Math.abs(cell.move)}`,
+                    },
+                    `${cell.move > 0 ? "▲" : "▼"}${Math.abs(cell.move)}`
+                  )
+                : null,
+            ]),
             cell.detail
               ? h("small", { class: "dt-detail" }, cell.detail)
               : null,
@@ -247,6 +278,19 @@ const config = JSON.stringify({
     });
 
     grid.render(mount);
+
+    // the second sticky column starts where the first one ends
+    if (config.stickyFirstTwo) {
+      mount.classList.add("dt-sticky");
+
+      new ResizeObserver(() => {
+        const first = mount.querySelector<HTMLElement>(".dt-th");
+
+        if (first?.offsetWidth) {
+          mount.style.setProperty("--dt-second-left", `${first.offsetWidth}px`);
+        }
+      }).observe(mount);
+    }
 
     // Grid.js adds hover tooltips ("Sort column ascending", "Page 2" ...)
     // that we don't want. aria-labels stay, so screen readers still work.
@@ -586,6 +630,33 @@ const config = JSON.stringify({
     font-weight: 500;
   }
 
+  /* Position with the places gained / lost */
+
+  /* in a centred column the position sits in the middle of its line */
+  .dt-td[data-align="center"] .dt-rank {
+    justify-content: center;
+  }
+
+  .dt-rank {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .dt-move {
+    font-size: 10px;
+    font-weight: 800;
+  }
+
+  .dt-move.up {
+    color: var(--text);
+  }
+
+  .dt-move.down {
+    color: var(--muted);
+  }
+
   /* Win / loss badge */
 
   .dt-badge {
@@ -698,6 +769,68 @@ const config = JSON.stringify({
     color: var(--text);
     background: var(--surface);
     border-color: #bbb;
+  }
+
+  /* Position and player stay in place while scrolling sideways. Separate
+     borders, so that the lines of these cells move along with them. */
+
+  .dt-sticky .dt-table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .dt-sticky .dt-th:nth-child(-n + 2),
+  .dt-sticky .dt-td:nth-child(-n + 2) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--surface);
+  }
+
+  /* the outline of the table, which these cells would otherwise cover */
+  .dt-sticky .dt-th:first-child,
+  .dt-sticky .dt-td:first-child {
+    box-shadow: inset 1px 0 0 var(--border);
+  }
+
+  .dt-sticky .dt-th:nth-child(2),
+  .dt-sticky .dt-td:nth-child(2) {
+    left: var(--dt-second-left, 90px);
+    box-shadow: 1px 0 0 var(--border);
+  }
+
+  /* little room on phones: no pictures, narrower cells */
+  @media (max-width: 700px) {
+    .dt-sticky .dt-th:nth-child(-n + 2),
+    .dt-sticky .dt-td:nth-child(-n + 2) {
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+
+    .dt-sticky .dt-th:first-child,
+    .dt-sticky .dt-td:first-child {
+      width: 58px !important;
+      min-width: 0 !important;
+    }
+
+    /* long names take two lines instead of a wider column */
+    .dt-sticky .dt-player-text {
+      min-width: 88px;
+      max-width: 110px;
+    }
+
+    .dt-sticky .dt-player,
+    .dt-sticky .dt-player-text {
+      white-space: normal;
+    }
+
+    .dt-sticky .dt-rank {
+      gap: 3px;
+    }
+
+    .dt-sticky .dt-avatar {
+      display: none;
+    }
   }
 
   /* Scrollable box ("show all"): the header stays visible. Its lines

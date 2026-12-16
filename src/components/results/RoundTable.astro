@@ -15,24 +15,21 @@ const seasonAfter: Record<string, any> = Object.fromEntries(
   round.season_after.map((row: any) => [row.player_id, row])
 );
 
-const moveCell = (move: number | null | undefined) =>
-  !move
-    ? { text: "–", tone: "", sort: 0 }
-    : move > 0
-      ? { text: `▲ ${move}`, tone: "win", sort: move }
-      : { text: `▼ ${-move}`, tone: "loss", sort: move };
+// the season leader's points after this round
+const leaderPoints = Math.max(...round.season_after.map((row: any) => row.total_points));
 
 const columns = [
   { id: "position", name: "#", width: "60px", muted: true, prefix: "#", sortable: true },
   { id: "player", name: "Player", type: "player", sortable: true },
-  { id: "total", name: "Points", align: "center", bold: true, sortable: true },
-  { id: "bonus", name: "Bonus", align: "center", sortable: true },
+  { id: "total", name: "Points", type: "stack", align: "center", bold: true, sortable: true },
   { id: "matches", name: "Matches", type: "stack", align: "center", sortable: true },
   { id: "winRate", name: "Win Rate", align: "center", sortable: true },
   { id: "legs", name: "Legs", type: "stack", align: "center", sortable: true },
+  { id: "legWinRate", name: "Leg Win Rate", align: "center", sortable: true },
   { id: "legDiff", name: "Leg Diff", type: "stack", align: "center", sortable: true },
-  { id: "season", name: "Season Pos.", align: "center", sortable: true },
-  { id: "move", name: "Move", type: "badge", sortable: true },
+  // season position after the round, with an arrow for places gained / lost
+  // and the points missing to the season leader
+  { id: "season", name: "Season Pos.", type: "rank", align: "center", sortable: true },
 ];
 
 const rows = await Promise.all(
@@ -47,8 +44,12 @@ const rows = await Promise.all(
         avatar: await getAvatarUrl(row.player_id),
         href: `/players/${row.player_id}`,
       },
-      total: row.total_points,
-      bonus: row.bonus_points ? `+${row.bonus_points}` : "–",
+      // points of the night, and how many of them are bonus points
+      total: {
+        value: row.total_points,
+        detail: row.bonus_points ? `${row.bonus_points} bonus` : null,
+        sort: row.total_points,
+      },
       matches: {
         value: row.matches_played,
         detail: `${row.matches_won}W · ${row.matches_lost}L`,
@@ -60,12 +61,25 @@ const rows = await Promise.all(
         value: row.legs_played,
         detail: `${row.legs_won}W · ${row.legs_lost}L`,
       },
+      legWinRate: formatPercent(
+        row.legs_played ? (row.legs_won / row.legs_played) * 100 : null
+      ),
       legDiff: { value: signed(row.leg_difference), sort: row.leg_difference },
-      season: season ? `#${season["#"]}` : "–",
-      move: moveCell(season?.move),
+      season: season
+        ? {
+            value: `#${season["#"]}`,
+            sort: season["#"],
+            move: season.move,
+            // nothing under the season leader
+            detail:
+              season.total_points === leaderPoints
+                ? null
+                : `${leaderPoints - season.total_points} pts behind`,
+          }
+        : { value: "–", sort: Number.MAX_SAFE_INTEGER },
     };
   })
 );
 ---
 
-<DataTable columns={columns} rows={rows} maxHeight={640} />
+<DataTable columns={columns} rows={rows} maxHeight={640} stickyFirstTwo />

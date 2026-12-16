@@ -13,19 +13,14 @@ const { rows: standings, allTime = false } = Astro.props;
 
 const signed = (value: number) => (value > 0 ? `+${value}` : String(value));
 
-// places gained / lost since the previous round
-const moveCell = (move: number | null) =>
-  !move
-    ? { text: "–", tone: "", sort: 0 }
-    : move > 0
-      ? { text: `▲ ${move}`, tone: "win", sort: move }
-      : { text: `▼ ${-move}`, tone: "loss", sort: move };
+// the points of the leader, to show how far behind the others are
+const best = Math.max(...standings.map((row: any) => row.total_points));
 
 const allColumns = [
-  { id: "position", name: "#", width: "60px", muted: true, prefix: "#", sortable: true },
+  // with an arrow for places gained / lost since the previous round
+  { id: "position", name: "#", type: "rank", width: "90px", muted: true, prefix: "#", sortable: true },
   { id: "player", name: "Player", type: "player", sortable: true },
-  { id: "points", name: "Points", align: "center", bold: true, sortable: true },
-  { id: "move", name: "Move", type: "badge", sortable: true },
+  { id: "points", name: "Points", type: "stack", align: "center", bold: true, sortable: true },
   { id: "seasons", name: "Seasons", align: "center", sortable: true },
   { id: "rounds", name: "Rounds", align: "center", sortable: true },
   { id: "nights", name: "Nights Won", align: "center", sortable: true },
@@ -36,23 +31,29 @@ const allColumns = [
   { id: "legs", name: "Legs", type: "stack", align: "center", sortable: true },
   { id: "legWinRate", name: "Leg Win Rate", align: "center", sortable: true },
   { id: "legDiff", name: "Leg Diff", type: "stack", align: "center", sortable: true },
-  { id: "bonus", name: "Bonus", align: "center", sortable: true },
 ];
 
-const columns = allColumns.filter((column) =>
-  allTime ? column.id !== "move" : column.id !== "seasons"
+const columns = allColumns.filter(
+  (column) => allTime || column.id !== "seasons"
 );
 
 const rows = await Promise.all(
   standings.map(async (row: any) => ({
-    position: row["#"],
+    position: {
+      value: row["#"],
+      sort: row["#"],
+      // the all-time table has no "previous round"
+      move: allTime ? null : row.move,
+    },
     player: {
       id: row.player_id,
       name: getPlayerName(row.player_id),
       avatar: await getAvatarUrl(row.player_id),
       href: `/players/${row.player_id}`,
+      // nothing under the leader
+      detail:
+        row.total_points === best ? null : `${best - row.total_points} pts behind`,
     },
-    move: moveCell(row.move),
     seasons: row.seasons_played,
     rounds: row.rounds_played,
     nights: row.nights_won,
@@ -69,10 +70,14 @@ const rows = await Promise.all(
     },
     legWinRate: formatPercent(row.leg_win_rate),
     legDiff: { value: signed(row.leg_difference), sort: row.leg_difference },
-    bonus: row.bonus_points,
-    points: row.total_points,
+    // total points, and how many of them are bonus points
+    points: {
+      value: row.total_points,
+      detail: row.bonus_points ? `${row.bonus_points} bonus` : null,
+      sort: row.total_points,
+    },
   }))
 );
 ---
 
-<DataTable columns={columns} rows={rows} maxHeight={640} />
+<DataTable columns={columns} rows={rows} maxHeight={640} stickyFirstTwo />
