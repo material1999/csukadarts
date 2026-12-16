@@ -57,11 +57,11 @@ const each = (record: any) =>
 const standingsColumns = [
   { id: "position", name: "#", width: "60px", muted: true, prefix: "#" },
   { id: "player", name: "Player", type: "player" },
+  { id: "total_points", name: "Points", align: "center", bold: true },
   { id: "nights_won", name: "Nights Won", align: "center" },
   { id: "matches_won", name: "Matches Won", align: "center" },
   { id: "leg_difference", name: "Leg Difference", align: "center" },
   { id: "legs_won", name: "Legs Won", align: "center" },
-  { id: "total_points", name: "Points", align: "right", bold: true },
 ];
 
 const standingsRows = await Promise.all(
