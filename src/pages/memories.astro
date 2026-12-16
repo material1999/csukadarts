@@ -11,7 +11,7 @@ import Videos from "../components/memories/Videos.astro";
 import { photosIn } from "../lib/memories";
 
 // team/header.* is the home page's header photo, every other photo in
-// team/ is a team picture (newest file name first) under "Players Through the Years"
+// team/ is a team picture (newest file name first) under "Group Photos"
 const team = await photosIn("team");
 const isHeader = (p: { path: string }) => /^team\/header\.[^.]+$/i.test(p.path);
 const olderTeams = team.filter((p) => !isHeader(p)).reverse();
@@ -19,7 +19,7 @@ const olderTeams = team.filter((p) => !isHeader(p)).reverse();
 // same order as the sections below
 const links = [
   { id: "story", label: "Our Story" },
-  ...(olderTeams.length > 0 ? [{ id: "teams", label: "The Teams" }] : []),
+  ...(olderTeams.length > 0 ? [{ id: "teams", label: "The Crew" }] : []),
   { id: "then-now", label: "Then & Now" },
   { id: "winners", label: "Champions" },
   { id: "videos", label: "Videos" },
@@ -43,7 +43,7 @@ const links = [
     {
       olderTeams.length > 0 && (
         <>
-          <PageSection id="teams" spaced eyebrow="THE TEAM" title="Players Through the Years" />
+          <PageSection id="teams" spaced eyebrow="THE CREW" title="Group Photos" />
           <TeamYears photos={olderTeams} />
         </>
       )
