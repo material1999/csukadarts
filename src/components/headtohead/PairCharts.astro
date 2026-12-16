@@ -26,6 +26,10 @@ pair.meetings.forEach((m: any) => {
 
 const meetingLabels = pair.meetings.map((_: any, i: number) => String(i + 1));
 const seasonLabels = pair.seasons.map((s: any) => String(s.season));
+
+// the season chart shows the newest seasons; a button brings in the rest
+const SHOWN = 5;
+const firstShown = Math.max(seasonLabels.length - SHOWN, 0);
 ---
 
 <div class="charts">
@@ -42,19 +46,54 @@ const seasonLabels = pair.seasons.map((s: any) => String(s.season));
     />
   </div>
 
-  <div>
+  <div class="per-season">
     <p class="eyebrow">WINS PER SEASON</p>
 
     <Chart
       type="bar"
       labels={seasonLabels}
+      xMin={firstShown || undefined}
       datasets={[
         { label: me, color: "#111111", data: pair.seasons.map((s: any) => s.wins) },
         { label: opponent, color: "#c9c9c9", data: pair.seasons.map((s: any) => s.losses) },
       ]}
     />
+
+    {
+      firstShown > 0 && (
+        <button
+          type="button"
+          class="dt-toggle season-toggle"
+          data-first={firstShown}
+          data-total={seasonLabels.length}
+        >
+          Show all {seasonLabels.length} seasons ↓
+        </button>
+      )
+    }
   </div>
 </div>
+
+<script>
+  import Chart from "chart.js/auto";
+
+  const button = document.querySelector<HTMLButtonElement>(".season-toggle");
+  let showAll = false;
+
+  button?.addEventListener("click", () => {
+    const canvas = document.querySelector<HTMLCanvasElement>(".per-season canvas");
+    const chart = canvas && Chart.getChart(canvas);
+    if (!chart) return;
+
+    showAll = !showAll;
+    chart.options.scales!.x!.min = showAll ? 0 : Number(button.dataset.first);
+    chart.update();
+
+    button.textContent = showAll
+      ? "Show less ↑"
+      : `Show all ${button.dataset.total} seasons ↓`;
+  });
+</script>
 
 <style>
   .charts {

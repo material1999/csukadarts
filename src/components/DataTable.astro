@@ -26,7 +26,8 @@
  * third time to go back to the original order.
  *
  * pageSize: show only this many rows per page, with page controls
- *           and a "Show all" button (a scrollable box of maxHeight px).
+ *           and a "Show all" button (all rows in a scrollable box of the
+ *           same height as the table had; maxHeight if that is unknown).
  */
 interface Column {
   id: string;
@@ -189,6 +190,12 @@ const config = JSON.stringify({
     // meanwhile), so there is no flash when switching.
     const previous = element.querySelector(".dt-mount");
 
+    // "show all" scrolls inside a box as tall as the table was before,
+    // so the page does not move
+    const boxHeight =
+      previous?.querySelector(".dt-container")?.getBoundingClientRect()
+        .height || maxHeight;
+
     const mount = document.createElement("div");
     mount.className = "dt-mount";
 
@@ -210,7 +217,7 @@ const config = JSON.stringify({
               summary: true,
             }
           : false,
-      height: showAll ? `${maxHeight}px` : undefined,
+      height: showAll ? `${boxHeight}px` : undefined,
       fixedHeader: showAll,
       language: {
         pagination: {
@@ -693,13 +700,21 @@ const config = JSON.stringify({
     border-color: #bbb;
   }
 
-  /* Scrollable box ("show all"): header stays visible */
+  /* Scrollable box ("show all"): the header stays visible. Its lines
+     are shadows: collapsed borders do not move with a sticky cell. */
 
-  .dt-container[style*="height"] .dt-th {
+  .dt-th.gridjs-th-fixed {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+
     background: var(--surface);
+    box-shadow: inset 0 -1px 0 var(--border);
   }
 
-  .dt-container[style*="height"] {
-    overflow-y: auto;
+  .dt-th.gridjs-th-fixed:first-child {
+    box-shadow:
+      inset 1px 0 0 var(--border),
+      inset 0 -1px 0 var(--border);
   }
 </style>

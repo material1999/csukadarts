@@ -14,8 +14,12 @@ const maxRound = Math.max(...rounds.map((r) => r.round));
 const labels = Array.from({ length: maxRound }, (_, i) => String(i + 1));
 
 // newest season is dark and solid, older ones get lighter
-const COLORS = ["#111111", "#6f6f6f", "#a9a9a9", "#c9c9c9"];
-const POINTS = ["circle", "rect", "triangle", "rectRot"];
+const COLORS = ["#111111", "#6f6f6f", "#a9a9a9", "#c9c9c9", "#dddddd"];
+const POINTS = ["circle", "rect", "triangle", "rectRot", "star"];
+
+// the charts show the newest seasons; a button brings in the older ones
+const SHOWN = 5;
+const olderCount = Math.max(seasons.length - SHOWN, 0);
 
 const series = (field: "seasonStanding" | "seasonPoints" | "standing") =>
   seasons.map((season, index) => {
@@ -26,6 +30,7 @@ const series = (field: "seasonStanding" | "seasonPoints" | "standing") =>
       color: COLORS[Math.min(age, COLORS.length - 1)],
       pointStyle: POINTS[Math.min(age, POINTS.length - 1)],
       dashed: age > 0,
+      older: age >= SHOWN,
       // null = the player did not play that round
       data: labels.map((_, i) => {
         const round = rounds.find(
@@ -75,6 +80,41 @@ const series = (field: "seasonStanding" | "seasonPoints" | "standing") =>
   </div>
 
 </div>
+
+{
+  olderCount > 0 && (
+    <button type="button" class="dt-toggle progress-toggle" data-total={seasons.length}>
+      Show all {seasons.length} seasons ↓
+    </button>
+  )
+}
+
+<script>
+  import Chart from "chart.js/auto";
+
+  const button = document.querySelector<HTMLButtonElement>(".progress-toggle");
+  let showAll = false;
+
+  button?.addEventListener("click", () => {
+    showAll = !showAll;
+
+    document
+      .querySelectorAll<HTMLCanvasElement>(".progress-grid canvas")
+      .forEach((canvas) => {
+        const chart = Chart.getChart(canvas);
+        if (!chart) return;
+
+        chart.data.datasets.forEach((dataset: any, index: number) => {
+          if (dataset.older) chart.setDatasetVisibility(index, showAll);
+        });
+        chart.update();
+      });
+
+    button.textContent = showAll
+      ? "Show less ↑"
+      : `Show all ${button.dataset.total} seasons ↓`;
+  });
+</script>
 
 <style>
   .progress-grid {

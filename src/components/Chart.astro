@@ -11,15 +11,17 @@
  *   />
  *
  * datasets: [{ label, data, color?, dashed?, pointStyle?, negativeColor?, notes?,
- *               tooltipValues? }]
+ *               tooltipValues?, older? }]
  *   (null in data = gap in a line; notes = extra tooltip line(s) for each
  *   point, e.g. who set a record;
- *   tooltipValues = text shown in the tooltip instead of the plotted value)
+ *   tooltipValues = text shown in the tooltip instead of the plotted value;
+ *   older = hidden at first, and not in the legend while hidden)
  * type:     "line" | "bar"
  * yReverse: 1 at the top (positions)
  * yPrefix:  text before the y tick labels, e.g. "#"
  * yMin/yMax, stacked (bars), legend (default true)
  * allLabels: print every x label (turned 45° so long names fit)
+ * xMin: index of the first x label shown (the page can change it)
  */
 interface Dataset {
   label: string;
@@ -33,6 +35,8 @@ interface Dataset {
   notes?: (string | string[] | null)[];
   /** shown in the tooltip instead of the plotted value, per data point */
   tooltipValues?: (string | number | null)[];
+  /** hidden until shown by the page (see SeasonProgress) */
+  older?: boolean;
 }
 
 interface Props {
@@ -48,6 +52,7 @@ interface Props {
   legend?: boolean;
   xTitle?: string;
   allLabels?: boolean;
+  xMin?: number;
 }
 
 const {
@@ -63,6 +68,7 @@ const {
   legend = true,
   xTitle,
   allLabels = false,
+  xMin,
 } = Astro.props;
 
 const config = JSON.stringify({
@@ -77,6 +83,7 @@ const config = JSON.stringify({
   legend,
   xTitle,
   allLabels,
+  xMin,
 });
 ---
 
@@ -111,6 +118,8 @@ const config = JSON.stringify({
                   data: d.data,
                   notes: d.notes,
                   tooltipValues: d.tooltipValues,
+                  older: d.older,
+                  hidden: d.older,
                   borderColor: color,
                   backgroundColor: color,
                   borderWidth: 2,
@@ -128,6 +137,8 @@ const config = JSON.stringify({
                   data: d.data,
                   notes: d.notes,
                   tooltipValues: d.tooltipValues,
+                  older: d.older,
+                  hidden: d.older,
                   backgroundColor: d.negativeColor
                     ? (ctx: any) =>
                         ctx.raw < 0 ? d.negativeColor : color
@@ -154,6 +165,9 @@ const config = JSON.stringify({
                 boxHeight: 8,
                 color: MUTED,
                 font: { family: FONT, size: 11, weight: 600 },
+                // older series that are not shown get no legend entry
+                filter: (item: any, data: any) =>
+                  !(data.datasets[item.datasetIndex].older && item.hidden),
               },
             },
             tooltip: {
@@ -178,6 +192,7 @@ const config = JSON.stringify({
           scales: {
             x: {
               stacked: c.stacked,
+              min: c.xMin,
               grid: { display: false },
               ticks: {
                 color: MUTED,
