@@ -1,6 +1,52 @@
 {
   "night": [
     {
+      "label": "Hat tricks",
+      "value": 1,
+      "holders": [
+        {
+          "player_ids": [
+            "laci_ferenczi"
+          ],
+          "season": "2025",
+          "round": 10
+        }
+      ],
+      "total": 1,
+      "unit": "night",
+      "note": "Won the night, hit a 180 and had the highest checkout."
+    },
+    {
+      "label": "Perfect nights",
+      "value": 3,
+      "holders": [
+        {
+          "player_ids": [
+            "mate_vass"
+          ],
+          "season": "2026",
+          "round": 7
+        },
+        {
+          "player_ids": [
+            "laci_ferenczi"
+          ],
+          "season": "2025",
+          "round": 4
+        },
+        {
+          "player_ids": [
+            "berci_pusztai"
+          ],
+          "season": "2024",
+          "round": 10
+        }
+      ],
+      "total": 3,
+      "unit": "nights",
+      "note": "Nights with every match won."
+    },
+    {
       "label": "Most points in a night",
       "value": 13,
       "holders": [
@@ -17,8 +63,8 @@
       "note": "Placement points plus bonus points."
     },
     {
-      "label": "Best leg difference in a night",
-      "value": 19,
+      "label": "Most matches won in a night",
+      "value": 12,
       "holders": [
         {
           "player_ids": [
@@ -29,7 +75,8 @@
         }
       ],
       "total": 1,
-      "note": "Legs won minus legs lost in one night."
+      "unit": "wins",
+      "note": "Group and knockout matches together."
     },
     {
       "label": "Most legs won in a night",
@@ -55,8 +102,8 @@
       "note": "Across all matches of the night."
     },
     {
-      "label": "Most matches won in a night",
-      "value": 12,
+      "label": "Best leg difference in a night",
+      "value": 19,
       "holders": [
         {
           "player_ids": [
@@ -67,8 +114,22 @@
         }
       ],
       "total": 1,
-      "unit": "wins",
-      "note": "Group and knockout matches together."
+      "note": "Legs won minus legs lost in one night."
+    },
+    {
+      "label": "Highest checkout",
+      "value": 143,
+      "holders": [
+        {
+          "player_ids": [
+            "mate_vass"
+          ],
+          "season": "2025",
+          "round": 9
+        }
+      ],
+      "total": 1,
+      "note": "The highest checkout noted in any round."
     },
     {
       "label": "Most bonus points in a night",
@@ -94,6 +155,30 @@
       "note": "From 180s and highest checkouts."
     },
     {
+      "label": "Most 180s in a round",
+      "value": 2,
+      "holders": [
+        {
+          "player_ids": [
+            "tomi_csank"
+          ],
+          "season": "2026",
+          "round": 2,
+          "detail": "1x"
+        },
+        {
+          "player_ids": [
+            "mate_vass"
+          ],
+          "season": "2026",
+          "round": 2,
+          "detail": "1x"
+        }
+      ],
+      "total": 2,
+      "note": "Thrown by all players of the round."
+    },
+    {
       "label": "Biggest round",
       "value": 12,
       "holders": [
@@ -113,6 +198,25 @@
       "note": "Players taking part in one round."
     },
     {
+      "label": "Most matches in a round",
+      "value": 69,
+      "holders": [
+        {
+          "player_ids": [],
+          "season": "2026",
+          "round": 5
+        },
+        {
+          "player_ids": [],
+          "season": "2025",
+          "round": 8
+        }
+      ],
+      "total": 4,
+      "unit": "matches",
+      "note": "All matches of the round together."
+    },
+    {
       "label": "Most legs in a round",
       "value": 177,
       "holders": [
@@ -125,34 +229,6 @@
       "total": 1,
       "unit": "legs",
       "note": "All matches of the round together."
-    },
-    {
-      "label": "Most 180s in a round",
-      "value": 2,
-      "holders": [
-        {
-          "player_ids": [],
-          "season": "2026",
-          "round": 2
-        }
-      ],
-      "total": 1,
-      "note": "Thrown by all players of the round."
-    },
-    {
-      "label": "Highest checkout",
-      "value": 143,
-      "holders": [
-        {
-          "player_ids": [
-            "mate_vass"
-          ],
-          "season": "2025",
-          "round": 9
-        }
-      ],
-      "total": 1,
-      "note": "The highest checkout noted in any round."
     }
   ],
   "streaks": [

@@ -49,14 +49,15 @@ rounds = [
 ]
 
 
-def record(label, value, holders, unit=None, note=None):
-    """A record with its holders (all ties, newest first, capped)."""
+def record(label, value, holders, unit=None, note=None, cap=MAX_HOLDERS):
+    """A record with its holders (all ties, newest first, capped; cap=None
+    lists them all)."""
     holders = holders[::-1]
 
     out = {
         "label": label,
         "value": value,
-        "holders": holders[:MAX_HOLDERS],
+        "holders": holders[:cap],
         "total": len(holders),
     }
 
@@ -117,6 +118,40 @@ def night_record(label, key, unit=None, note=None):
     )
 
 
+def nights_record(label, rows, cap=MAX_HOLDERS):
+    """A card that counts the nights where something happened."""
+    return record(
+        label,
+        len(rows),
+        [{"player_ids": [r["player_id"]], "season": r["season"],
+          "round": r["round"]} for r in rows],
+        "night" if len(rows) == 1 else "nights",
+        cap=cap,
+    )
+
+
+# every match of the night won
+perfect_nights = [
+    r for r in player_nights if r["matches_won"] and not r["matches_lost"]
+]
+
+# won the night, hit a 180 and had the highest checkout (shared counts too)
+round_info = {(season, round_no): d["info"] for season, round_no, d in rounds}
+
+
+def is_hat_trick(row):
+    info = round_info[(row["season"], row["round"])]
+    pid = row["player_id"]
+
+    return (
+        info["podium"]["winner"] == pid
+        and info["180s_by"].get(pid, 0) > 0
+        and pid in info["highest_checkout_by"]
+    )
+
+
+hat_tricks = [r for r in player_nights if is_hat_trick(r)]
+
 night = [
     night_record("Most points in a night", lambda r: r["total_points"], "pts",
                  "Placement points plus bonus points."),
@@ -149,9 +184,32 @@ def round_record(label, key, unit=None):
 
 rounds_info = [
     round_record("Biggest round", lambda r: r["number_of_players"], "players"),
+    round_record("Most matches in a round", lambda r: r["matches_played"], "matches"),
     round_record("Most legs in a round", lambda r: r["legs_played"], "legs"),
-    round_record("Most 180s in a round", lambda r: r["180s"]),
 ]
+
+# the most 180s of a round, listing who threw them
+found = best(
+    [{"season": s, "round": n, **d["info"]} for s, n, d in rounds],
+    lambda r: r["180s"],
+)
+
+if found:
+    value, rows = found
+    rounds_info.append(
+        record(
+            "Most 180s in a round",
+            value,
+            [
+                {"player_ids": [pid], "season": r["season"],
+                 "round": r["round"], "detail": f"{count}x"}
+                for r in rows
+                # fewest first: record() turns the list around
+                for pid, count in sorted(r["180s_by"].items(), key=lambda x: x[1])
+            ],
+            cap=None,
+        )
+    )
 
 # the highest checkout of a night, ever (every highest checkout is noted
 # in bonus_points.csv; 180s are not checkouts)
@@ -176,7 +234,22 @@ if found:
     )
 
 night += [r for r in rounds_info if r]
-night = [r for r in night if r]
+night += [
+    nights_record("Hat tricks", hat_tricks),
+    nights_record("Perfect nights", perfect_nights, cap=None),
+]
+
+# three per row on the page: special nights / matches and legs /
+# checkout, bonus and 180s / the size of the round
+NIGHT_ORDER = [
+    "Hat tricks", "Perfect nights", "Most points in a night",
+    "Most matches won in a night", "Most legs won in a night", "Best leg difference in a night",
+    "Highest checkout", "Most bonus points in a night", "Most 180s in a round",
+    "Biggest round", "Most matches in a round", "Most legs in a round",
+]
+night = sorted(
+    (r for r in night if r), key=lambda r: NIGHT_ORDER.index(r["label"])
+)
 
 # -------------------------
 # Streaks (consecutive rounds; a round a player missed ends the run)
@@ -559,6 +632,9 @@ NOTES = {
     "Best leg difference in a night": "Legs won minus legs lost in one night.",
     "Most legs won in a night": "Across all matches of the night.",
     "Most matches won in a night": "Group and knockout matches together.",
+    "Most matches in a round": "All matches of the round together.",
+    "Hat tricks": "Won the night, hit a 180 and had the highest checkout.",
+    "Perfect nights": "Nights with every match won.",
     "Biggest round": "Players taking part in one round.",
     "Most legs in a round": "All matches of the round together.",
     "Most 180s in a round": "Thrown by all players of the round.",
