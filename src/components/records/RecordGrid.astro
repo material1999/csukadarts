@@ -65,11 +65,19 @@ const cards = await Promise.all(
         {card.total > card.holders.length ? (
           <p class="many">
             {card.total} in total, last was{" "}
-            {card.holders[0].players.length > 0 && (
+            {card.holders[0].versus && card.holders[0].players.length === 2 && (
+              <>
+                <a href={card.holders[0].link(card.holders[0].players[0].id)} class="inline">
+                  {card.holders[0].players[0].name} vs {card.holders[0].players[1].name}
+                </a>
+                {", "}
+              </>
+            )}
+            {!card.holders[0].versus && card.holders[0].players.length > 0 && (
               <>
                 {card.holders[0].players.map((p: any, index: number) => (
                   <>
-                    {index > 0 && (card.holders[0].versus ? " vs " : ", ")}
+                    {index > 0 && ", "}
                     <a href={card.holders[0].link(p.id)} class="inline">{p.name}</a>
                   </>
                 ))}
@@ -96,14 +104,19 @@ const cards = await Promise.all(
 
               <span class="who">
                 <span class="names">
-                  {holder.players.map((p: any, index: number) => (
-                    <>
-                      {index > 0 && (
-                        <span class="sep">{holder.versus ? " vs " : ", "}</span>
-                      )}
-                      <a href={holder.link(p.id)} class="name">{p.name}</a>
-                    </>
-                  ))}
+                  {holder.versus && holder.players.length === 2 ? (
+                    // one link for "A vs B", so the underline runs through "vs" too
+                    <a href={holder.link(holder.players[0].id)} class="name whole">
+                      {holder.players[0].name} <span class="sep">vs</span> {holder.players[1].name}
+                    </a>
+                  ) : (
+                    holder.players.map((p: any, index: number) => (
+                      <>
+                        {index > 0 && <span class="sep">, </span>}
+                        <a href={holder.link(p.id)} class="name">{p.name}</a>
+                      </>
+                    ))
+                  )}
                 </span>
 
                 {(holder.detail || holder.context) && (
