@@ -21,8 +21,8 @@ const links = [
   { id: "story", label: "Our Story" },
   ...(olderTeams.length > 0 ? [{ id: "teams", label: "The Crew" }] : []),
   { id: "then-now", label: "Then & Now" },
-  { id: "winners", label: "Champions" },
   { id: "videos", label: "Videos" },
+  { id: "winners", label: "Champions" },
 ];
 ---
 
@@ -49,14 +49,14 @@ const links = [
       )
     }
 
-    <PageSection id="then-now" spaced eyebrow="THEN & NOW" title="How It Started, How It Is Going" />
+    <PageSection id="then-now" spaced eyebrow="THE JOURNEY" title="Then & Now" />
     <ThenNow />
-
-    <PageSection id="winners" spaced eyebrow="THE CHAMPIONS" title="Winners of Every Night" />
-    <Winners />
 
     <PageSection id="videos" spaced eyebrow="WATCH" title="Videos" />
     <Videos />
+
+    <PageSection id="winners" spaced eyebrow="THE CHAMPIONS" title="Winners of Every Night" />
+    <Winners />
   </section>
 </Layout>
 

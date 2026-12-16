@@ -1,0 +1,171 @@
+---
+/**
+ * Segmented control: links joined in one bar, for a single choice
+ * (season, round). It scrolls sideways when it does not fit.
+ *
+ *   <Segmented label="Season" items={[{ label: "2026", href: "/", active: true }]} />
+ *
+ * small: narrow equal segments, for numbers.
+ *
+ * On click the black background slides to the chosen segment before the
+ * page opens. Without JavaScript the active segment is simply black.
+ */
+interface Props {
+  label: string;
+  items: { label: string; href: string; active?: boolean }[];
+  small?: boolean;
+}
+
+const { label, items, small = false } = Astro.props;
+---
+
+<nav class:list={["segmented", small && "small"]} aria-label={label}>
+  <span class="thumb" aria-hidden="true"></span>
+  {
+    items.map((item) => (
+      <a
+        href={item.href}
+        class:list={[item.active && "active"]}
+        aria-current={item.active ? "page" : undefined}
+      >
+        {item.label}
+      </a>
+    ))
+  }
+</nav>
+
+<script>
+  const SLIDE_MS = 250; // matches the .thumb transition
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+  document.querySelectorAll<HTMLElement>(".segmented").forEach((bar) => {
+    const thumb = bar.querySelector<HTMLElement>(".thumb")!;
+    const links = [...bar.querySelectorAll<HTMLAnchorElement>("a")];
+    const current = bar.querySelector<HTMLAnchorElement>("a.active");
+    if (!current) return;
+
+    const activate = (link: HTMLAnchorElement) => {
+      links.forEach((a) => a.classList.toggle("active", a === link));
+      thumb.style.width = `${link.offsetWidth}px`;
+      thumb.style.transform = `translateX(${link.offsetLeft}px)`;
+    };
+
+    activate(current);
+    bar.classList.add("ready");
+
+    // on a narrow screen the chosen segment may be out of sight
+    bar.scrollLeft =
+      current.offsetLeft - (bar.clientWidth - current.offsetWidth) / 2;
+
+    // segment widths change when the font loads or the window resizes
+    new ResizeObserver(() =>
+      activate(bar.querySelector<HTMLAnchorElement>("a.active")!)
+    ).observe(current);
+
+    // coming back with the browser's Back button: show this page's segment
+    addEventListener("pageshow", () => activate(current));
+
+    links.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        // new tab / window clicks and "no motion" behave as normal links
+        const modified =
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+        if (modified || calm.matches || link === current) return;
+
+        event.preventDefault();
+        bar.classList.add("sliding");
+        activate(link);
+        setTimeout(() => {
+          bar.classList.remove("sliding");
+          location.href = link.href;
+        }, SLIDE_MS);
+      });
+    });
+  });
+</script>
+
+<style>
+  .segmented {
+    /* so offsetLeft of a segment is measured from the bar */
+    position: relative;
+
+    display: inline-flex;
+    max-width: 100%;
+    padding: 4px;
+    gap: 2px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .segmented::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* the black background that slides between the segments */
+  .thumb {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+
+    background: var(--dark);
+    border-radius: 999px;
+
+    visibility: hidden;
+  }
+
+  .ready .thumb {
+    visibility: visible;
+  }
+
+  /* only animate a click, not the first placement or a resize */
+  .sliding .thumb {
+    transition:
+      transform 0.25s ease,
+      width 0.25s ease;
+  }
+
+  a {
+    position: relative; /* above the thumb */
+    flex-shrink: 0;
+    padding: 8px 20px;
+
+    border-radius: 999px;
+
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+      color 0.2s ease,
+      background 0.2s ease;
+  }
+
+  .small a {
+    min-width: 40px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  a:not(.active):hover {
+    color: var(--text);
+    background: var(--surface-2);
+  }
+
+  a.active {
+    background: var(--dark);
+    color: white;
+  }
+
+  /* with the thumb in place it provides the black */
+  .ready a.active {
+    background: transparent;
+  }
+</style>
