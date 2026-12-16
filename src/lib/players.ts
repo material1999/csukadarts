@@ -147,6 +147,18 @@ const avatars = import.meta.glob("../assets/players/avatar/*.jpg", {
   import: "default",
 }) as Record<string, ImageMetadata>;
 
+// imported through Vite, so the files are part of the build (a /src/ path
+// only works on the dev server)
+const walkOns = import.meta.glob("../assets/players/walk_on/*.mp3", {
+  eager: true,
+  query: "?url",
+  import: "default",
+}) as Record<string, string>;
+
+/** Address of a player's walk-on music, if there is a file. */
+export const getWalkOnUrl = (id: string): string | undefined =>
+  walkOns[`../assets/players/walk_on/${id}.mp3`];
+
 /** Avatar image of a player (default.jpg if there is none). */
 export const getAvatar = (id: string): ImageMetadata =>
   avatars[`../assets/players/avatar/${id}.jpg`] ??

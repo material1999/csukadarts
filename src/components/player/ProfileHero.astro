@@ -1,12 +1,14 @@
 ---
 import { Image } from "astro:assets";
-import { getAvatar } from "../../lib/players";
+import { getAvatar, getWalkOnUrl } from "../../lib/players";
 
 interface Props {
   player: any;
 }
 
 const { player } = Astro.props;
+
+const walkOn = getWalkOnUrl(player.player_id);
 
 // "23g Target Bolide" -> weight "23g", name "Target Bolide"
 let dartsWeight = "";
@@ -68,11 +70,7 @@ if (player.darts_used) {
               <span class="walk-on-label">WALK-ON</span>
               <span>{player.walk_on_music}</span>
 
-              <audio
-                controls
-                preload="none"
-                src={`/src/assets/players/walk_on/${player.player_id}.mp3`}
-              />
+              {walkOn && <audio controls preload="none" src={walkOn} />}
             </div>
           )
         }
