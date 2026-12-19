@@ -11,6 +11,9 @@ GENERATED_DIR = RESULTS_DIR / "generated"
 
 MATCHES_FILE = RESULTS_DIR / "matches.csv"
 BONUS_FILE = RESULTS_DIR / "bonus_points.csv"
+# Only written by the tournament app, when the ranking rules can't
+# separate players and the order was decided at the board.
+TIEBREAK_FILE = RESULTS_DIR / "tiebreaks.csv"
 
 OUTPUT_FILES = {
     "home": GENERATED_DIR / "home.json",
@@ -98,7 +101,21 @@ def prepare_data(matches, bonus_points):
     return matches, bonus_points
 
 
-def calculate_round_group(season, round, matches):
+def load_tiebreaks(season, round):
+    """{player_id: rank} decided by hand for one round."""
+    if not TIEBREAK_FILE.exists():
+        return {}
+
+    rows = pd.read_csv(TIEBREAK_FILE, sep=";")
+    rows = rows[(rows["season"] == season) & (rows["round"] == round)]
+
+    return dict(zip(rows["player_id"], rows["rank"]))
+
+
+def calculate_round_group(season, round, matches, tiebreaks=None):
+
+    if tiebreaks is None:
+        tiebreaks = load_tiebreaks(season, round)
 
     group_matches = matches[
         (matches["season"] == season) &
@@ -106,10 +123,10 @@ def calculate_round_group(season, round, matches):
         (matches["phase"] == "group")
     ].copy()
 
-    players = set(
-        group_matches["player1_id"]
-    ) | set(
-        group_matches["player2_id"]
+    # sorted, so that a full tie is ordered the same way on every run
+    players = sorted(
+        set(group_matches["player1_id"]) |
+        set(group_matches["player2_id"])
     )
 
     results = {
@@ -231,12 +248,18 @@ def calculate_round_group(season, round, matches):
         )
 
         # H2H order
+        # Manual order, used only when everything else is level
+        tied_group["tiebreak"] = tied_group["player_id"].map(
+            lambda p: tiebreaks.get(p, 0)
+        )
+
         tied_group = tied_group.sort_values(
             [
                 "h2h_matches_won",
                 "h2h_leg_difference",
+                "tiebreak",
             ],
-            ascending=[False, False]
+            ascending=[False, False, True]
         )
 
         final_groups.append(tied_group)
@@ -251,6 +274,7 @@ def calculate_round_group(season, round, matches):
         columns=[
             "h2h_matches_won",
             "h2h_leg_difference",
+            "tiebreak",
         ],
         errors="ignore"
     )

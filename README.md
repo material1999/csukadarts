@@ -12,6 +12,11 @@ Built with Astro; statistics are generated from CSV files with Python and pandas
 The site rebuilds and goes live once the build finishes. If the build fails,
 the previous version stays online; check the build log in Cloudflare.
 
+## Running a round
+
+The local app in [tournament/](tournament/README.md) schedules a round, records
+the results and writes the two files above.
+
 ## Local preview
 
 ```sh

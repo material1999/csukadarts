@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}New round{% endblock %}
+{% block content %}
+<h1>New round</h1>
+<form method="post" action="/new">
+  <section>
+    <h2>Players</h2>
+    <div class="checks">
+      {% for id, player in names.items() %}
+      <label><input type="checkbox" name="players" value="{{ id }}"> {{ player }}</label>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section>
+    <h2>Setup</h2>
+    <div class="fields">
+      <label>Date <input type="date" name="date" value="{{ today }}" required></label>
+      <label>Round number <input type="number" name="number" value="{{ number }}" min="1" required></label>
+      <label>Boards <input type="number" name="boards" value="2" min="1" max="8" required></label>
+      <label>Group: first to <input type="number" name="group_legs" value="2" min="1" required></label>
+      <label>Semi-finals: first to <input type="number" name="semi_legs" value="3" min="1" required></label>
+      <label>Final: first to <input type="number" name="final_legs" value="4" min="1" required></label>
+    </div>
+    <label><input type="checkbox" name="markers" checked> Assign a marker to every match (needs 3 players per board)</label><br>
+    <label><input type="checkbox" name="bronze"> Play a bronze match</label>
+  </section>
+
+  <button class="primary">Create schedule</button>
+</form>
+{% endblock %}

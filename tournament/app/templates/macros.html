@@ -1,0 +1,29 @@
+{% macro group_table(table, name, qualify=true) %}
+<div class="scroll">
+<table>
+  <thead>
+    <tr><th>#</th><th class="left">Player</th><th title="Points (1 per win)">Pts</th><th>P</th><th>W</th><th>L</th><th>Legs</th><th>+/−</th></tr>
+  </thead>
+  <tbody>
+    {% for row in table %}
+    <tr class="{{ 'qualify' if qualify and row['#'] <= 4 }} {{ 'out' if row.active is defined and not row.active }}">
+      <td>{{ row['#'] }}</td>
+      <td class="left">{{ name(row.player_id) }}{% if row.active is defined and not row.active %} (left){% endif %}</td>
+      <td><b>{{ row.matches_won }}</b></td>
+      <td>{{ row.matches_played }}</td>
+      <td>{{ row.matches_won }}</td>
+      <td>{{ row.matches_lost }}</td>
+      <td>{{ row.legs_won }}–{{ row.legs_lost }}</td>
+      <td>{{ '%+d' % row.leg_difference if row.leg_difference else 0 }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endmacro %}
+
+{% macro delete_exported(round) %}
+<form method="post" action="/round/{{ round.id }}/delete">
+  <button class="danger" data-confirm="Delete this round from this computer's database? The exported files stay. Changes made since the last export are lost, and you can't export this round again.">Delete from local database</button>
+</form>
+{% endmacro %}

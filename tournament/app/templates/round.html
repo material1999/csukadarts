@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% from "macros.html" import group_table, delete_exported %}
+{% block title %}{{ round.season }} Round {{ round.number }}{% endblock %}
+
+{% macro score_buttons(m) %}
+  {% set target = {"group": round.group_legs, "semi": round.semi_legs, "bronze": round.semi_legs, "final": round.final_legs}[m.phase] %}
+  <form method="post" action="/round/{{ round.id }}/match/{{ m.id }}/result" class="scores">
+    {% for loser in range(target) %}<button name="score" value="{{ target }}-{{ loser }}" title="{{ name(m.p1) }} wins">{{ target }}–{{ loser }}</button>{% endfor %}
+    <span></span>
+    {% for loser in range(target - 1, -1, -1) %}<button name="score" value="{{ loser }}-{{ target }}" title="{{ name(m.p2) }} wins">{{ loser }}–{{ target }}</button>{% endfor %}
+  </form>
+{% endmacro %}
+
+{% macro marker_select(m) %}
+  {% if round.markers %}
+  <form method="post" action="/round/{{ round.id }}/match/{{ m.id }}/marker" class="marker">
+    <label>Marker
+      <select name="marker" onchange="this.form.requestSubmit()">
+        <option value="">–</option>
+        {% for p in players if p not in (m.p1, m.p2) %}
+        <option value="{{ p }}" {{ "selected" if p == m.marker }}>{{ name(p) }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </form>
+  {% endif %}
+{% endmacro %}
+
+{% block content %}
+<div class="title">
+  <h1>{{ round.season }} · Round {{ round.number }}</h1>
+  <span>{{ round.date }} · group matches {{ played }}/{{ total }}</span>
+</div>
+
+{% if boards_used < round.boards %}
+<p class="note">Only {{ boards_used }} of {{ round.boards }} boards can run at once with {{ active|length }} players{{ " and markers" if round.markers }}.</p>
+{% endif %}
+
+{% for tie in ties if group_done and not tie.resolved %}
+<section class="alert">
+  <h2>Level on everything: who ranks higher?</h2>
+  <form method="post" action="/round/{{ round.id }}/tie">
+    {% for p in tie.players %}
+    <label>{{ name(p) }}
+      <select name="rank_{{ p }}" required>
+        <option value="">place…</option>
+        {% for i in range(tie.players|length) %}<option value="{{ i + 1 }}">{{ tie.position + i }}.</option>{% endfor %}
+      </select>
+    </label>
+    {% endfor %}
+    <button class="primary">Save order</button>
+  </form>
+</section>
+{% endfor %}
+
+{% for row in table if not row.active and row['#'] <= 6 %}
+<p class="note">{{ name(row.player_id) }} left but is in the top 6 of the group. Check the website's points for this round after export.</p>
+{% endfor %}
+
+{% if finished %}
+<section class="alert">
+  <h2>Round finished</h2>
+  {% set final = knockout|selectattr("phase", "equalto", "final")|first %}
+  <p>Winner: <b>{{ name(final.p1 if final.s1 > final.s2 else final.p2) }}</b></p>
+  <form method="post" action="/round/{{ round.id }}/export">
+    <button class="primary">{{ "Export again" if exported else "Export to website files" }}</button>
+  </form>
+  {% if exported %}{{ delete_exported(round) }}{% endif %}
+</section>
+{% endif %}
+
+{% if queue %}
+<div class="boards">
+  {% for entry in queue %}
+  {% set m = entry.match %}
+  <section class="board {{ 'waiting' if entry.waiting_for }}">
+    <h2>Board {{ entry.board }}
+      <span class="tag">{{ m.phase }}</span>
+      {% if entry.waiting_for %}<span class="tag">waiting for {% for p in entry.waiting_for %}{{ name(p) }}{{ ", " if not loop.last }}{% endfor %}</span>{% endif %}
+    </h2>
+    <div class="versus"><b>{{ name(m.p1) }}</b><span>vs</span><b>{{ name(m.p2) }}</b></div>
+    {{ marker_select(m) }}
+    {{ score_buttons(m) }}
+    {% if entry.next %}
+    <p class="muted">Next: {{ name(entry.next.p1) }} vs {{ name(entry.next.p2) }}{% if entry.next.marker %} · marker {{ name(entry.next.marker) }}{% endif %}</p>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="columns">
+  <section>
+    <h2>Group standings</h2>
+    {{ group_table(table, name) }}
+  </section>
+
+  <section>
+    <h2>Round bonuses</h2>
+    <h3>180s</h3>
+    <form method="post" action="/round/{{ round.id }}/180" class="chips">
+      {% for p in players %}
+      <span>
+        <button name="player" value="{{ p }}" title="Add a 180">{{ name(p) }}{% if bonus.one80s.get(p) %} <b>× {{ bonus.one80s[p] }}</b>{% endif %}</button>
+        {% if bonus.one80s.get(p) %}<button name="undo" value="{{ p }}" title="Remove one 180" aria-label="Remove one 180 of {{ name(p) }}">−</button>{% endif %}
+      </span>
+      {% endfor %}
+    </form>
+
+    <h3>Highest checkout:
+      {% if bonus.highest %}{{ bonus.highest }} ({% for p in bonus.holders %}{{ name(p) }}{{ ", " if not loop.last }}{% endfor %}){% else %}–{% endif %}
+    </h3>
+    <form method="post" action="/round/{{ round.id }}/checkout" class="fields">
+      <select name="player" required aria-label="Player">
+        <option value="">player…</option>
+        {% for p in players %}<option value="{{ p }}">{{ name(p) }}</option>{% endfor %}
+      </select>
+      <input type="number" name="value" min="2" max="170" placeholder="checkout" required aria-label="Checkout">
+      <button>Add</button>
+    </form>
+    {% if bonus.checkouts %}
+    <ul class="plain">
+      {% for c in bonus.checkouts|reverse %}
+      <li>{{ c.value }} · {{ name(c.player_id) }}
+        <form method="post" action="/round/{{ round.id }}/checkout/{{ c.id }}/delete"><button aria-label="Remove checkout">−</button></form>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+</div>
+
+{% if knockout %}
+<section>
+  <h2>Knockout</h2>
+  <ul class="matches">
+    {% for m in knockout %}
+    <li>
+      <span class="tag">{{ m.phase }}</span>
+      <span class="{{ 'won' if m.s1 is not none and m.s1 > m.s2 }}">{{ name(m.p1) }}</span>
+      <b>{{ "vs" if m.s1 is none else m.s1 ~ "–" ~ m.s2 }}</b>
+      <span class="{{ 'won' if m.s1 is not none and m.s2 > m.s1 }}">{{ name(m.p2) }}</span>
+      <span class="muted">{% if m.marker %}marker {{ name(m.marker) }}{% endif %}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section>
+  <h2>Schedule and results</h2>
+  <ul class="matches">
+    {% for m in matches %}
+    <li>
+      <span class="tag">{{ m.phase if m.phase != "group" else "#" ~ m.turn }} · B{{ m.board }}</span>
+      <span class="{{ 'won' if m.s1 is not none and m.s1 > m.s2 }}">{{ name(m.p1) }}</span>
+      <b>{{ "vs" if m.s1 is none else m.s1 ~ "–" ~ m.s2 }}</b>
+      <span class="{{ 'won' if m.s1 is not none and m.s2 > m.s1 }}">{{ name(m.p2) }}</span>
+      <span class="muted">{% if m.marker %}marker {{ name(m.marker) }}{% endif %}</span>
+      <details>
+        <summary>{{ "enter" if m.s1 is none else "edit" }}</summary>
+        {{ score_buttons(m) }}
+        {% if m.s1 is none %}
+          {{ marker_select(m) }}
+        {% else %}
+          <form method="post" action="/round/{{ round.id }}/match/{{ m.id }}/clear"><button>Clear result</button></form>
+        {% endif %}
+      </details>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section>
+  <h2>Manage round</h2>
+  {% if not knockout %}
+  <form method="post" action="/round/{{ round.id }}/players" class="fields">
+    <select name="add" required aria-label="Late player">
+      <option value="">late player…</option>
+      {% for id, player in names.items() if id not in active %}<option value="{{ id }}">{{ player }}</option>{% endfor %}
+    </select>
+    <button data-confirm="Add this player and reschedule the unplayed matches?">Add</button>
+  </form>
+  <form method="post" action="/round/{{ round.id }}/players" class="fields">
+    <select name="remove" required aria-label="Leaving player">
+      <option value="">player leaving…</option>
+      {% for p in active %}<option value="{{ p }}">{{ name(p) }}</option>{% endfor %}
+    </select>
+    <button data-confirm="Remove this player's unplayed matches and reschedule?">Remove</button>
+  </form>
+  {% endif %}
+  <form method="post" action="/round/{{ round.id }}/delete">
+    <button class="danger" data-confirm="Delete this round and all its results from this computer? This can't be undone.">Delete round</button>
+  </form>
+</section>
+{% endblock %}

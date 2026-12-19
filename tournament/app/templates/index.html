@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Rounds{% endblock %}
+{% block content %}
+<div class="title">
+  <h1>Rounds</h1>
+  <a class="button primary" href="/new">New round</a>
+</div>
+
+{% if rounds %}
+<section>
+  <h2>On this computer</h2>
+  <ul class="rounds">
+    {% for r in rounds %}
+    <li><a href="/round/{{ r.id }}">
+      <b>{{ r.season }} · Round {{ r.number }}</b>
+      <span>{{ r.date }} · {{ "finished" if r.finished else "in progress" }}</span>
+    </a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% for season, list in past.items() %}
+<section>
+  <h2>{{ season }} season</h2>
+  <ul class="rounds">
+    {% for number, date in list %}
+    <li><a href="/history/{{ season }}/{{ number }}"><b>Round {{ number }}</b><span>{{ date }}</span></a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% endblock %}
