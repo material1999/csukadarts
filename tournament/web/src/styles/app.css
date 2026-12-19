@@ -89,22 +89,12 @@ input[type="checkbox"] { accent-color: var(--dark); }
 
 /* ---- standings (table styles come from DataTable.astro) ---- */
 .qualify .dt-td:first-child { box-shadow: inset 3px 0 0 var(--dark); }
-.left-round { opacity: 0.5; }
 /* players don't link anywhere here, so their pictures don't grow on hover */
 .data-table .dt-player:hover .dt-avatar { transform: none; }
 
 /* ---- bonuses ---- */
 .bonus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { display: inline-flex; gap: 4px; }
-.chip button, .plain button, .edit { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
-.chip button:first-child { padding-left: 6px; }
-.chip button:hover, .plain button:hover, .edit:hover { border-color: var(--dark); }
-.chip.has button:first-child { background: var(--dark); border-color: var(--dark); color: white; }
-.highest { font-size: 40px; letter-spacing: -0.04em; }
 #highest { margin-bottom: 12px; }
-.plain { list-style: none; margin: 0; padding: 0; }
-.plain li { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: 14px; }
 
 /* ---- knockout cards (as on the results page) ---- */
 .knockout { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
@@ -121,6 +111,8 @@ input[type="checkbox"] { accent-color: var(--dark); }
 .knockout .won .score { background: var(--dark); color: white; }
 
 /* ---- winner ---- */
+.edit { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.edit:hover { border-color: var(--dark); }
 .winner { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-bottom: 16px; padding: 24px; background: var(--dark); color: white; border-radius: var(--radius); }
 .winner h2 { margin: 0; font-size: 32px; letter-spacing: -0.03em; }
 .winner .btn { margin-left: auto; }
@@ -196,8 +188,69 @@ input[role="switch"]:checked::after { transform: translateX(18px); }
 .board .board-tools { flex-wrap: nowrap; }
 .board .start-on { flex-wrap: nowrap; gap: 5px; }
 .board .start-on .btn { min-width: 34px; padding-inline: 8px; }
-.chip button:disabled { cursor: default; }
-.chip:not(.has) button:disabled:hover { border-color: var(--border); }
 #checkout[hidden] { display: none; }
 /* clear of the back link and the round selectors above it */
 .winner { margin-top: 32px; }
+
+/* ---- 180s and checkouts ---- */
+/* photo, name and counter under each other, so they can never run into one another */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.tiles > .empty, .tiles > .checkout-best { grid-column: 1 / -1; }
+.tile { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; padding: 12px 8px; border: 1px solid var(--border); border-radius: var(--radius); text-align: center; }
+.tile.has { border-color: var(--dark); }
+.tile .who { width: 100%; height: 2.6em; overflow: hidden; overflow-wrap: anywhere; font-size: 13px; font-weight: 700; line-height: 1.3; }
+.bonus-avatar { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; object-fit: cover; }
+.count { min-width: 20px; text-align: center; font-size: 18px; font-weight: 800; }
+.tile:not(.has) .count { color: var(--muted); }
+.counter { display: inline-flex; align-items: center; gap: 4px; }
+.counter button { width: 30px; height: 30px; padding: 0; background: var(--surface-2); border: 1px solid var(--border); border-radius: 50%; font-size: 17px; font-weight: 700; line-height: 1; cursor: pointer; }
+.counter button:hover:not(:disabled) { background: var(--dark); border-color: var(--dark); color: white; }
+.counter button:disabled { opacity: 0.3; cursor: default; }
+.checkout-best { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin: 4px 0 16px; padding: 20px 24px; background: var(--dark); color: white; border-radius: var(--radius); }
+.checkout-best strong { font-size: 48px; line-height: 1; letter-spacing: -0.04em; }
+.checkout-best .holders { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+.checkout-best .holders > span { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+.checkout-best.none { background: var(--surface-2); color: var(--muted); font-size: 14px; }
+#checkout { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; margin: 4px 0 20px; }
+#checkout select { grid-column: 1 / -1; }
+#checkout .btn { height: 48px; padding: 0 22px; border-radius: var(--radius); }
+
+/* ---- large fields (checkout and manage round) ---- */
+.control:is(select, input) { box-sizing: border-box; width: 100%; min-width: 0; height: 48px; padding: 0 16px; background-color: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); font-size: 14px; font-weight: 400; }
+select.control { appearance: none; padding-right: 44px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; background-size: 16px; }
+.control:is(select, input):hover { border-color: var(--border-strong); }
+.control:is(select, input):focus-visible { outline: none; border-color: var(--dark); }
+
+/* ---- manage round ---- */
+.manage { padding: 24px; }
+#players-block { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+#players-block[hidden] { display: none; }
+.manage-field .eyebrow { display: block; margin-bottom: 10px; }
+.manage-field > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+.manage .btn { height: 48px; padding: 0 22px; border-radius: var(--radius); }
+.manage-delete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.manage-delete p { flex: 1; min-width: 240px; margin: 0; color: var(--muted); font-size: 14px; }
+
+.checkout-list { list-style: none; margin: 0; padding: 0; }
+.checkout-list li { display: flex; align-items: center; gap: 14px; padding: 12px 2px; border-bottom: 1px solid var(--border); font-size: 14px; }
+.checkout-list li:last-child { border-bottom: 0; }
+.checkout-list b { min-width: 36px; font-size: 18px; }
+.checkout-list button { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 32px; height: 32px; margin-left: auto; padding: 0; color: var(--muted); background: var(--surface-2); border: 1px solid var(--border); border-radius: 50%; cursor: pointer; }
+.checkout-list button:hover { color: #a40000; background: #fdecec; border-color: #a40000; }
+#highest:has(+ #checkout[hidden]) .checkout-best, #highest:last-child .checkout-best { margin-bottom: 0; }
+/* without the form (finished rounds) the block fills the card, centred between top and bottom */
+.bonus-grid .panel:has(#highest):not(:has(#checkout:not([hidden]))) { display: flex; flex-direction: column; }
+.bonus-grid .panel:not(:has(#checkout:not([hidden]))) #highest { display: flex; flex: 1; flex-direction: column; margin: 0; }
+.bonus-grid .panel:not(:has(#checkout:not([hidden]))) .checkout-best { flex: 1; align-content: center; margin: 10px 0 0; }
+.bonus-grid .panel:has(.tiles > .checkout-best:only-child) { display: flex; flex-direction: column; }
+.tiles:has(> .checkout-best:only-child) { display: flex; flex: 1; flex-direction: column; }
+/* edit and delete, side by side at the end of a match */
+.row-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+.row-actions .remove { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; color: var(--muted); background: var(--surface-2); border: 1px solid var(--border); border-radius: 50%; cursor: pointer; }
+.row-actions .remove:hover { color: #a40000; background: #fdecec; border-color: #a40000; }
+@media (max-width: 800px) { .match-list .row-actions { grid-column: 1 / -1; justify-content: flex-start; } }
+/* above the counters the 180 box sits where the checkout box does (the grid gap makes up the rest below) */
+.bonus-grid .panel:not(:has(#checkout:not([hidden]))) .tiles > .checkout-best:not(:only-child) { margin: 0 0 8px; }
+/* nothing chosen yet: as faint as an empty field's placeholder */
+.control::placeholder, select.control:has(option[value=""]:checked) { color: var(--muted); opacity: 1; }
+select.control option { color: var(--dark); }

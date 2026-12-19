@@ -40,7 +40,8 @@ app in `app/` serves it and holds the round logic.
 - Any unplayed match can be started on any board, or its result entered, from
   the **Matches** list (**Start / Enter**). A match in play is never
   bumped: taken boards and busy players can't be picked. **Not playing** puts a started match back.
-- Adding or removing a late or leaving player (**Manage Round**) reschedules the unplayed matches. Matches in play
+- Adding or removing a late or leaving player (**Manage Round**) reschedules the unplayed matches. A player who leaves has all their results
+  deleted and drops out of the standings. Matches in play
   stay (group stage only).
 
 ## Deleting a round

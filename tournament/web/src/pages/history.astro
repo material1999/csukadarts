@@ -6,7 +6,7 @@ import SectionNav from "../../../../src/components/SectionNav.astro";
 
 const links = [
   { id: "result", label: "Result" },
-  { id: "standings", label: "Standings" },
+  { id: "standings", label: "Group" },
   { id: "finals", label: "Knockout" },
   { id: "bonuses", label: "180s & Checkouts" },
   { id: "schedule", label: "Matches" },
@@ -43,12 +43,11 @@ const links = [
     <div class="bonus-grid">
       <div class="panel">
         <p class="eyebrow">180s</p>
-        <div id="one80s" class="chips"></div>
+        <div id="one80s" class="tiles"></div>
       </div>
       <div class="panel">
         <p class="eyebrow">HIGHEST CHECKOUT</p>
         <div id="highest"></div>
-        <ul id="checkouts" class="plain"></ul>
       </div>
     </div>
 
@@ -57,16 +56,18 @@ const links = [
 
     <div id="manage-block" hidden>
       <PageSection id="manage" eyebrow="SETTINGS" title="Manage Round" spaced />
-      <div class="panel">
+      <div class="panel manage">
+        <div class="manage-delete">
         <p>Removes the results file and takes this round's bonus points and 180s out of the website files. Commit and push afterwards to update the website.</p>
         <button id="delete" class="btn danger">Delete round and its files</button>
+        </div>
       </div>
     </div>
   </div>
 </App>
 
 <script>
-  import { $, api, esc, hero, groupTable, fullTable, knockout, matchLine, slider, winnerBanner, one80Chips, highestCheckout } from "../lib/ui";
+  import { $, api, esc, hero, groupTable, fullTable, knockout, matchLine, slider, winnerBanner, one80Tiles, highestCheckout } from "../lib/ui";
 
   const [season, number] = location.pathname.split("/").slice(-2).map(Number);
 
@@ -98,11 +99,8 @@ const links = [
 
     const best = Math.max(...round.checkouts.map((c: any) => c[1]), 0);
     const holders = [...new Set<string>(round.checkouts.filter((c: any) => c[1] === best).map((c: any) => c[0]))];
-    $("#one80s").innerHTML = one80Chips(round.table.map((row: any) => row.player_id), round.one80s, name, true);
+    $("#one80s").innerHTML = one80Tiles(round.table.map((row: any) => row.player_id), round.one80s, name, true);
     $("#highest").innerHTML = highestCheckout(best || null, holders, name);
-    $("#checkouts").innerHTML = round.checkouts
-      .map(([player, value]: [string, number]) => `<li><b>${value}</b> ${esc(name(player))}</li>`)
-      .join("");
 
     $("#knockout").innerHTML = knockout(round.matches, name);
     $("#table").innerHTML = groupTable(round.table, name);

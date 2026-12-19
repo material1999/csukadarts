@@ -163,8 +163,8 @@ def _family_name_key(name):
 
 
 def group_table(db, round_id):
-    """Standings from the matches played so far, everyone included."""
-    entries = round_players(db, round_id)
+    """Standings from the matches played so far, without those who left."""
+    entries = [r for r in round_players(db, round_id) if r["active"]]
     ties = {
         row["player_id"]: row["tie_rank"]
         for row in entries if row["tie_rank"] is not None
@@ -221,10 +221,8 @@ def group_table(db, round_id):
         ties.get(r["player_id"], 0),
         _family_name_key(names.get(r["player_id"], r["player_id"])),
     ))
-    active = {row["player_id"]: row["active"] for row in entries}
     for position, row in enumerate(table, start=1):
         row["#"] = position
-        row["active"] = active[row["player_id"]]
     return table
 
 
@@ -656,7 +654,7 @@ def sync(db, round_id):
         ):
             return
         top = [
-            r["player_id"] for r in group_table(db, round_id) if r["active"]
+            r["player_id"] for r in group_table(db, round_id)
         ][:4]
         _add_knockout(db, round_id, "semi",
                       [(top[0], top[3]), (top[1], top[2])])
@@ -703,7 +701,8 @@ def resolve_tie(db, round_id, ranks):
 def change_players(db, round_id, add=None, remove=None, seed=None):
     """
     Late arrival or dropout: unplayed matches are rescheduled. Matches in
-    play stay, unless the player who leaves is in them.
+    play stay, unless the player who leaves is in them. A leaver's results are
+    deleted too, so that it makes no difference who had already played them.
     """
     if any(m["phase"] != "group" for m in matches(db, round_id)):
         raise RoundError("Players can only change during the group stage.")
@@ -729,18 +728,18 @@ def change_players(db, round_id, add=None, remove=None, seed=None):
             raise RoundError("This player is not in the round.")
         if sum(r["active"] for r in entries.values()) <= 4:
             raise RoundError("A round needs at least 4 players.")
-        has_played = any(
-            m["s1"] is not None and remove in (m["p1"], m["p2"])
-            for m in matches(db, round_id)
-        )
-        if has_played:
-            db.execute(
-                "UPDATE round_players SET active = 0"
-                " WHERE round_id = ? AND player_id = ?", (round_id, remove))
-        else:
-            db.execute(
-                "DELETE FROM round_players"
-                " WHERE round_id = ? AND player_id = ?", (round_id, remove))
+        db.execute(
+            "DELETE FROM matches WHERE round_id = ? AND ? IN (p1, p2)",
+            (round_id, remove))
+        # their 180s and checkouts did happen, so they stay with the round
+        threw = db.execute(
+            "SELECT 1 FROM bonuses WHERE round_id = ? AND player_id = ?",
+            (round_id, remove)).fetchone()
+        db.execute(
+            "UPDATE round_players SET active = 0 WHERE round_id = ? AND player_id = ?"
+            if threw else
+            "DELETE FROM round_players WHERE round_id = ? AND player_id = ?",
+            (round_id, remove))
 
     # ties depend on who plays
     db.execute(
@@ -772,6 +771,10 @@ def remove_180(db, round_id, player_id):
 def add_checkout(db, round_id, player_id, value):
     if not 2 <= value <= 170:
         raise RoundError("A checkout is between 2 and 170.")
+    highest = bonuses(db, round_id)["highest"]
+    if highest and value < highest:
+        raise RoundError(
+            f"The highest checkout is already {highest}, so enter {highest} or more.")
     _add_bonus(db, round_id, player_id, value)
 
 

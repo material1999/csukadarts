@@ -8,7 +8,7 @@ const links = [
   { id: "result", label: "Result" },
   { id: "on-boards", label: "On the Boards" },
   { id: "up-next", label: "Suggested" },
-  { id: "standings", label: "Standings" },
+  { id: "standings", label: "Group" },
   { id: "finals", label: "Knockout" },
   { id: "bonuses", label: "180s & Checkouts" },
   { id: "schedule", label: "Matches" },
@@ -54,17 +54,17 @@ const links = [
     <div class="bonus-grid">
       <div class="panel">
         <p class="eyebrow">180s</p>
-        <div id="one80s" class="chips"></div>
+        <div id="one80s" class="tiles"></div>
       </div>
       <div class="panel">
         <p class="eyebrow">HIGHEST CHECKOUT</p>
         <div id="highest"></div>
-        <form id="checkout" class="fields">
-          <select name="player" required aria-label="Player"></select>
-          <input type="number" name="value" min="2" max="170" placeholder="Checkout" required aria-label="Checkout" />
-          <button class="btn">Add</button>
+        <form id="checkout">
+          <select name="player" class="control" required aria-label="Player"></select>
+          <input type="number" name="value" class="control" min="2" max="170" placeholder="Checkout" required aria-label="Checkout" />
+          <button class="btn">Add checkout</button>
         </form>
-        <ul id="checkouts" class="plain"></ul>
+        <ul id="checkouts" class="checkout-list"></ul>
       </div>
     </div>
 
@@ -72,20 +72,33 @@ const links = [
     <ul id="matches" class="match-list"></ul>
 
     <PageSection id="manage" eyebrow="SETTINGS" title="Manage Round" spaced />
-    <div class="panel">
-      <div id="players-block" class="fields">
-        <select id="late" aria-label="Late player"></select>
-        <button class="btn ghost" data-action="add-player">Add player</button>
-        <select id="leaving" aria-label="Leaving player"></select>
-        <button class="btn ghost" data-action="remove-player">Remove player</button>
+    <div class="panel manage">
+      <div id="players-block">
+        <div class="manage-field">
+          <label class="eyebrow" for="late">LATE PLAYER</label>
+          <div>
+            <select id="late" class="control"></select>
+            <button class="btn" data-action="add-player">Add player</button>
+          </div>
+        </div>
+        <div class="manage-field">
+          <label class="eyebrow" for="leaving">LEAVING PLAYER</label>
+          <div>
+            <select id="leaving" class="control"></select>
+            <button class="btn ghost" data-action="remove-player">Remove player</button>
+          </div>
+        </div>
       </div>
-      <button class="btn danger" data-action="delete">Delete round</button>
+      <div class="manage-delete">
+        <p>Deleting removes the round and every result in it.</p>
+        <button class="btn danger" data-action="delete">Delete round</button>
+      </div>
     </div>
   </div>
 </App>
 
 <script>
-  import { $, api, avatar, esc, hero, groupTable, fullTable, knockout, matchLine, winnerBanner, one80Chips, highestCheckout } from "../lib/ui";
+  import { $, api, avatar, esc, hero, groupTable, fullTable, knockout, matchLine, winnerBanner, one80Tiles, highestCheckout, checkoutRows } from "../lib/ui";
 
   const base = `/rounds/${location.pathname.split("/").pop()}`;
   let state: any;
@@ -132,10 +145,6 @@ const links = [
     let notices = "";
     if (state.boardsUsed < round.boards)
       notices += `<p class="note">Only ${state.boardsUsed} of ${round.boards} boards can run at once with ${state.active.length} players.</p>`;
-
-    for (const row of state.table)
-      if (!row.active && row["#"] <= 6)
-        notices += `<p class="note">${esc(name(row.player_id))} left but is in the top 6 of the group. Check the website's points for this round after export.</p>`;
 
     if (played === group.length)
       state.ties.forEach((tie: any, index: number) => {
@@ -227,14 +236,16 @@ const links = [
     // ---- bonuses ---------------------------------------------------
     // once the round is finished the bonuses are only shown
     const locked = state.finished;
-    $("#one80s").innerHTML = one80Chips(state.players, bonus.one80s, name, locked);
+    $("#one80s").innerHTML = one80Tiles(state.players, bonus.one80s, name, locked);
     $("#highest").innerHTML = highestCheckout(bonus.highest, bonus.holders, name);
     $("#checkout").hidden = locked;
+    // only an equal or better checkout counts
+    const input = $<HTMLInputElement>("#checkout input");
+    input.min = String(bonus.highest || 2);
+    input.placeholder = bonus.highest ? `${bonus.highest} or more` : "Checkout";
     $("#checkout select").innerHTML = options(state.players, "Player…");
-    $("#checkouts").innerHTML = [...bonus.checkouts].reverse().map((c: any) =>
-      `<li><b>${c.value}</b> ${esc(name(c.player_id))}
-        ${locked ? "" : `<button data-action="checkout-remove" data-id="${c.id}" aria-label="Remove checkout">−</button>`}</li>`
-    ).join("");
+    // once locked, the highest one above says it all
+    $("#checkouts").innerHTML = locked ? "" : checkoutRows([...bonus.checkouts].reverse(), name);
 
     // ---- knockout and all matches ----------------------------------
     $("#knockout-block").hidden = !ko.length;
@@ -257,11 +268,13 @@ const links = [
             }).join(" · ")}</span>`
           : `<span class="start-on">Start on board ${startButtons(key)}</span>`;
 
+      const remove = m.s1 === null ? "" : `
+        <button class="remove" data-action="clear" data-match="${key}" title="Delete result" aria-label="Delete the result of ${esc(name(m.p1))} vs ${esc(name(m.p2))}"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>`;
       const extra = `
-        <button class="edit" data-action="toggle" data-match="${key}">${open.has(key) ? "Close" : m.s1 !== null ? "Edit" : m.playing ? "Enter" : "Start / Enter"}</button>
-        ${open.has(key) ? `<div class="editor">${scoreButtons(m)}${m.s1 === null
-          ? `<div class="starts">${starts}</div>`
-          : `<button class="btn ghost" data-action="clear" data-match="${key}">Clear result</button>`}</div>` : ""}`;
+        <span class="row-actions">
+          <button class="edit" data-action="toggle" data-match="${key}">${open.has(key) ? "Close" : m.s1 !== null ? "Edit" : m.playing ? "Enter" : "Start / Enter"}</button>${remove}
+        </span>
+        ${open.has(key) ? `<div class="editor">${scoreButtons(m)}${m.s1 === null ? `<div class="starts">${starts}</div>` : ""}</div>` : ""}`;
       return `<li>${matchLine(m, name, tag, extra)}</li>`;
     }).join("");
 
@@ -307,7 +320,10 @@ const links = [
     if (action === "result") {
       open.delete(match!);
       send(`/matches/${match}/result`, "POST", { s1, s2 });
-    } else if (action === "clear") send(`/matches/${match}/clear`);
+    } else if (action === "clear") {
+      const m = state.matches.find((x: any) => String(x.id) === match);
+      if (confirm(`Delete the result ${name(m.p1)} ${m.s1}–${m.s2} ${name(m.p2)}?`)) send(`/matches/${match}/clear`);
+    }
     else if (action === "skip") send(`/matches/${match}/skip`);
     else if (action === "start") {
       open.delete(match!);
@@ -324,7 +340,11 @@ const links = [
     else if (action === "add-player" || action === "remove-player") {
       const add = action === "add-player";
       const chosen = $<HTMLSelectElement>(add ? "#late" : "#leaving").value;
-      if (chosen && confirm(`${add ? "Add" : "Remove"} ${name(chosen)} and reschedule? Matches in play stay${add ? "" : ", except theirs"}.`))
+      const results = state.matches.filter((m: any) => m.s1 !== null && [m.p1, m.p2].includes(chosen)).length;
+      const question = add
+        ? `Add ${name(chosen)} and reschedule? Matches in play stay.`
+        : `Remove ${name(chosen)}? ${results ? `Their ${results} result${results > 1 ? "s" : ""} will be deleted, so nobody gains or loses by having played them. ` : ""}The rest is rescheduled.`;
+      if (chosen && confirm(question))
         send("/players", "POST", add ? { add: chosen } : { remove: chosen });
     } else if (action === "delete")
       remove(state.exported
@@ -340,7 +360,7 @@ const links = [
     const form = event.target as HTMLFormElement;
     const data = Object.fromEntries(new FormData(form));
     if (form.id === "checkout") {
-      send("/checkouts", "POST", data);
+      send("/checkouts", "POST", data).then(() => form.reset());
     } else send("/tie", "POST", { ranks: data });
   });
 

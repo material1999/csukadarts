@@ -57,11 +57,10 @@ export function groupTable(table: any[], name: (id: string) => string) {
     .join("");
 
   const rows = table.map((row) => {
-    const left = row.active === 0;
     return `
-      <tr class="dt-tr ${row["#"] <= 4 ? "qualify" : ""} ${left ? "left-round" : ""}">
+      <tr class="dt-tr ${row["#"] <= 4 ? "qualify" : ""}">
         <td class="dt-td" data-muted>#${row["#"]}</td>
-        <td class="dt-td"><span class="dt-player">${avatar(row.player_id)}<span>${esc(name(row.player_id))}${left ? " (left)" : ""}</span></span></td>
+        <td class="dt-td"><span class="dt-player">${avatar(row.player_id)}<span>${esc(name(row.player_id))}</span></span></td>
         <td class="dt-td" data-align="center" data-bold>${row.matches_won}</td>
         <td class="dt-td" data-align="center">${row.matches_played}</td>
         <td class="dt-td" data-align="center">${row.matches_won}</td>
@@ -124,23 +123,46 @@ export function winnerBanner(id: string, name: (id: string) => string, extra = "
   </div>`;
 }
 
-/** One chip per player; a locked round only lists those who threw a 180. */
-export function one80Chips(players: string[], one80s: Record<string, number>, name: (id: string) => string, locked: boolean) {
-  const shown = players.filter((p) => !locked || one80s[p]);
-  if (!shown.length) return `<p class="empty">No 180s this round.</p>`;
-  return shown.map((p) => {
-    const count = one80s[p];
-    return `<span class="chip ${count ? "has" : ""}">
-      <button data-action="180" data-player="${esc(p)}" ${locked ? "disabled" : `title="Add a 180"`}>${avatar(p, "small-avatar")}${esc(name(p))}${count ? `<b>× ${count}</b>` : ""}</button>
-      ${count && !locked ? `<button data-action="180-undo" data-player="${esc(p)}" aria-label="Remove one 180 of ${esc(name(p))}">−</button>` : ""}
-    </span>`;
+/** A summary like the checkout's, then, until locked, a tile with a counter per player. */
+export function one80Tiles(players: string[], one80s: Record<string, number>, name: (id: string) => string, locked: boolean) {
+  const throwers = players.filter((p) => one80s[p]).sort((a, b) => one80s[b] - one80s[a]);
+  const summary = throwers.length
+    ? `<div class="checkout-best">
+      <strong>${throwers.reduce((sum, p) => sum + one80s[p], 0)}</strong>
+      <span class="holders">${throwers.map((p) => `<span>${avatar(p, "bonus-avatar")}${esc(name(p))} × ${one80s[p]}</span>`).join("")}</span>
+    </div>`
+    : `<div class="checkout-best none"><strong>–</strong><span>${locked ? "No 180s this round" : "No 180s yet"}</span></div>`;
+  if (locked) return summary;
+  return summary + players.map((p) => {
+    const count = one80s[p] ?? 0;
+    const who = `${avatar(p, "bonus-avatar")}<span class="who">${esc(name(p))}</span>`;
+    return `<div class="tile ${count ? "has" : ""}">
+      ${who}
+      <span class="counter">
+        <button data-action="180-undo" data-player="${esc(p)}" aria-label="Remove one 180 of ${esc(name(p))}" ${count ? "" : "disabled"}>−</button>
+        <span class="count">${count}</span>
+        <button data-action="180" data-player="${esc(p)}" aria-label="Add a 180 for ${esc(name(p))}">+</button>
+      </span>
+    </div>`;
   }).join("");
 }
 
 export function highestCheckout(value: number | null, holders: string[], name: (id: string) => string) {
-  return value
-    ? `<strong class="highest">${value}</strong> <span>${esc(holders.map(name).join(", "))}</span>`
-    : `<strong class="highest">–</strong>`;
+  if (!value)
+    return `<div class="checkout-best none"><strong>–</strong><span>No checkout entered yet</span></div>`;
+  return `<div class="checkout-best">
+    <strong>${value}</strong>
+    <span class="holders">${holders.map((id) => `<span>${avatar(id, "bonus-avatar")}${esc(name(id))}</span>`).join("")}</span>
+  </div>`;
+}
+
+/** Entered checkouts, each removable. */
+export function checkoutRows(entries: { id: number; player_id: string; value: number }[], name: (id: string) => string) {
+  return entries.map((c) => `
+    <li>
+      <b>${c.value}</b>${avatar(c.player_id, "small-avatar")}<span>${esc(name(c.player_id))}</span>
+      <button data-action="checkout-remove" data-id="${c.id}" aria-label="Remove checkout ${c.value} of ${esc(name(c.player_id))}"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </li>`).join("");
 }
 
 /** Semi-final, bronze and final cards, as on the results page. */

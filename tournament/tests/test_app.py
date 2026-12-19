@@ -373,6 +373,46 @@ class RoundTest(CopyOfRepo):
                     change(db, rid, *args)
             self.assertEqual(core.bonuses(db, rid), before)
 
+    def test_a_checkout_must_reach_the_highest(self):
+        with core.connect() as db:
+            rid = self.new_round(db, count=4)
+            a, b = self.ids[:2]
+            core.add_checkout(db, rid, a, 90)
+            with self.assertRaises(core.RoundError):
+                core.add_checkout(db, rid, b, 89)
+            core.add_checkout(db, rid, b, 90)
+            core.add_checkout(db, rid, b, 121)
+            self.assertEqual(
+                [c["value"] for c in core.bonuses(db, rid)["checkouts"]], [90, 90, 121])
+
+    def test_leaving_deletes_every_result(self):
+        with core.connect() as db:
+            rid = self.new_round(db, count=6)
+            leaver, stayer = self.ids[:2]
+            for m in core.matches(db, rid):
+                if leaver in (m["p1"], m["p2"]):
+                    core.set_result(db, rid, m["id"], *(
+                        (2, 0) if m["p1"] == leaver else (0, 2)))
+            core.add_180(db, rid, leaver)
+            core.change_players(db, rid, remove=leaver, seed=1)
+
+            self.assertEqual(len(core.matches(db, rid)), 10)
+            self.assertFalse([
+                m for m in core.matches(db, rid) if leaver in (m["p1"], m["p2"])])
+            table = core.group_table(db, rid)
+            self.assertNotIn(leaver, [r["player_id"] for r in table])
+            self.assertEqual({r["matches_played"] for r in table}, {0})
+            self.assertEqual(core.bonuses(db, rid)["one80s"], {leaver: 1})
+
+            for phase in ("group", "semi", "final"):
+                self.play(db, rid, phase)
+            self.assertNotIn(
+                leaver, [r["player_id"] for r in core.full_table(db, rid)])
+            core.export_round(db, rid)
+        data = repo.past_round(2030, 1)
+        self.assertNotIn(
+            leaver, [p for m in data["matches"] for p in (m["p1"], m["p2"])])
+
     def test_skip_suggests_another_match(self):
         with core.connect() as db:
             rid = self.new_round(db, count=9)
