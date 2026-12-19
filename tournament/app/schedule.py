@@ -2,7 +2,7 @@
 Group-stage scheduler.
 
 A schedule is a list of turns. A turn holds up to one match per board, and
-nobody appears twice in a turn (as player or marker).
+nobody appears twice in a turn.
 """
 
 import math
@@ -11,13 +11,9 @@ from collections import defaultdict
 from itertools import permutations
 
 
-def active_boards(player_count, boards, markers, self_marking=False):
-    """
-    Boards that can run at the same time. A board needs a marker as well as
-    two players, unless players may mark their own match.
-    """
-    per_board = 3 if markers and not self_marking else 2
-    return max(1, min(boards, player_count // per_board))
+def active_boards(player_count, boards):
+    """Boards that can run at the same time."""
+    return max(1, min(boards, player_count // 2))
 
 
 def _order_matches(pairs, limit, rng, attempts=200):
@@ -153,81 +149,22 @@ def _assign_boards(turns, limit, start, rng, steps=60000):
     return best
 
 
-def _assign_markers(turns, players, start, rng):
-    """One marker per match, from the players not playing in that turn."""
-    counts = {player: start.get(player, 0) for player in players}
-    chosen = [()] * len(turns)
-
-    def choose(index):
-        playing = {p for match in turns[index] for p in match}
-        free = [p for p in players if p not in playing]
-        rng.shuffle(free)
-        free.sort(key=lambda p: counts[p])
-        # the least used players mark
-        picked = free[:len(turns[index])]
-        rng.shuffle(picked)
-        chosen[index] = tuple(picked)
-        for player in picked:
-            counts[player] += 1
-
-    for index in range(len(turns)):
-        choose(index)
-
-    for _ in range(30):
-        for index in range(len(turns)):
-            for player in chosen[index]:
-                counts[player] -= 1
-            choose(index)
-
-    return chosen
-
-
-def generate(pairs, players, boards, markers=True,
-             board_start=None, marker_start=None, seed=None,
-             self_marking=False):
+def generate(pairs, players, boards, board_start=None, seed=None):
     """
-    Returns [[{"p1", "p2", "board", "marker"}, ...], ...] (one list per turn).
+    Returns [[{"p1", "p2", "board"}, ...], ...] (one list per turn).
     """
     if not pairs:
         return []
 
     rng = random.Random(seed)
-    limit = active_boards(len(players), boards, markers, self_marking)
-
-    slots = _assign_boards(
+    limit = active_boards(len(players), boards)
+    turns = _assign_boards(
         _order_matches(pairs, limit, rng), limit, board_start or {}, rng)
-    turns = [[match for match in turn if match] for turn in slots]
-    board_choice = [
-        [board for board, match in enumerate(turn, start=1) if match]
-        for turn in slots
-    ]
-    marker_choice = (
-        _assign_markers(turns, players, marker_start or {}, rng)
-        if markers else [()] * len(turns)
-    )
 
-    schedule = []
-    self_marked = defaultdict(int)
-    for turn, turn_boards, turn_markers in zip(turns, board_choice, marker_choice):
-        # with too few free players, share out who has to mark their own match
-        order = list(range(len(turn)))
-        if markers and len(turn_markers) < len(turn):
-            rng.shuffle(order)
-            order.sort(key=lambda i: -sum(self_marked[p] for p in turn[i]))
-            for i in order[len(turn_markers):]:
-                for player in turn[i]:
-                    self_marked[player] += 1
-        marker_of = dict(zip(order, turn_markers))
-
-        matches = [
-            {
-                "p1": a,
-                "p2": b,
-                "board": turn_boards[i],
-                "marker": marker_of.get(i),
-            }
-            for i, (a, b) in enumerate(turn)
+    return [
+        [
+            {"p1": match[0], "p2": match[1], "board": board}
+            for board, match in enumerate(turn, start=1) if match
         ]
-        schedule.append(matches)
-
-    return schedule
+        for turn in turns
+    ]

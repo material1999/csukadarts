@@ -41,14 +41,6 @@ import PageSection from "../../../../src/components/PageSection.astro";
             </div>
           </div>
         <label class="row">
-          <span>Markers<small>Someone else counts and writes</small></span>
-          <input type="checkbox" role="switch" name="markers" checked />
-        </label>
-        <label class="row">
-          <span>Self-marking<small>Fill all boards; players mark when nobody is free</small></span>
-          <input type="checkbox" role="switch" name="self_marking" checked />
-        </label>
-        <label class="row">
           <span>Bronze match<small>Play off for 3rd place</small></span>
           <input type="checkbox" role="switch" name="bronze" />
         </label>
@@ -121,9 +113,7 @@ import PageSection from "../../../../src/components/PageSection.astro";
   (form.elements.namedItem("number") as HTMLInputElement).value = state.nextNumber;
 
   form.addEventListener("change", () => {
-    // only matters when there are markers at all
     const input = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
-    input("self_marking").disabled = !input("markers").checked;
     $("#bronze-legs").hidden = !input("bronze").checked;
     $("#count").textContent = `${new FormData(form).getAll("players").length} SELECTED`;
   });

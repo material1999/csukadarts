@@ -140,7 +140,9 @@ def snapshot(db, round_id):
         "players": [r["player_id"] for r in entries],
         "active": active,
         "matches": core.matches(db, round_id),
-        "queue": core.queue(db, round_id),
+        "live": core.live(db, round_id),
+        "suggestions": core.suggestions(db, round_id),
+        "openBoards": core.open_boards(db, round_id),
         "table": core.group_table(db, round_id),
         "ties": [
             tie for tie in core.level_ties(db, round_id)
@@ -151,10 +153,7 @@ def snapshot(db, round_id):
         "exported": repo.round_date(
             round_row["season"], round_row["number"]
         ) == round_row["date"],
-        "boardsUsed": schedule.active_boards(
-            len(active), round_row["boards"], round_row["markers"],
-            round_row["self_marking"]
-        ),
+        "boardsUsed": schedule.active_boards(len(active), round_row["boards"]),
     }
 
 
@@ -181,8 +180,6 @@ async def create(request: Request):
             final_legs=int(data["final_legs"]),
             bronze=bool(data.get("bronze")),
             bronze_legs=int(data["bronze_legs"]) if data.get("bronze_legs") else None,
-            markers=bool(data.get("markers")),
-            self_marking=bool(data.get("self_marking")),
         )
     return {"id": round_id}
 
@@ -206,10 +203,20 @@ def clear(round_id: int, match_id: int):
     return act(round_id, core.clear_result, match_id)
 
 
-@app.post("/api/rounds/{round_id}/matches/{match_id}/marker")
-async def marker(request: Request, round_id: int, match_id: int):
+@app.post("/api/rounds/{round_id}/matches/{match_id}/start")
+async def start(request: Request, round_id: int, match_id: int):
     data = await request.json()
-    return act(round_id, core.set_marker, match_id, data.get("marker"))
+    return act(round_id, core.start_match, match_id, int(data["board"]))
+
+
+@app.post("/api/rounds/{round_id}/matches/{match_id}/stop")
+def stop(round_id: int, match_id: int):
+    return act(round_id, core.stop_match, match_id)
+
+
+@app.post("/api/rounds/{round_id}/matches/{match_id}/skip")
+def skip(round_id: int, match_id: int):
+    return act(round_id, core.skip_match, match_id)
 
 
 @app.post("/api/rounds/{round_id}/180")

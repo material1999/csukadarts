@@ -1,6 +1,6 @@
 # Tournament app
 
-Runs a round on your own computer: schedule, markers, live group table,
+Runs a round on your own computer: schedule, live group table,
 180s, checkouts, knockout and export to the website's CSV files. It isn't
 part of the website build and is only reachable from this computer.
 
@@ -30,18 +30,23 @@ app in `app/` serves it and holds the round logic.
 6. Optionally, **Delete from local database**. The exported round stays
    browsable, read from the files.
 
+## Running the matches
+
+- **Suggested Matches** favours those who have played the fewest matches. Pick
+  a board to start on (the recommended one is in black) and the match moves
+  **On the Boards**, where you enter its result. **Skip** suggests another.
+- Any unplayed match can be started on any board, or its result entered, from
+  the **Matches** list (**Start / Enter**). A match in play is never
+  bumped: taken boards and busy players can't be picked. **Not playing** puts a started match back.
+- **Late or leaving player** reschedules the unplayed matches. Matches in play
+  stay (group stage only).
+
 ## Deleting a round
 
 - **Delete from local database** (after export) keeps the website files.
 - **Delete round** removes it from the app and, if it was exported, also
   deletes its results file and takes its bonus points and 180s back out.
 - The newest round can be deleted the same way from its history page.
-
-## Markers
-
-Each match gets a scheduled marker who counts and writes. With **self-marking**
-on (the default) and fewer than 3 players per board, all boards still run and the players mark their
-own match where nobody is free.
 
 ## Good to know
 

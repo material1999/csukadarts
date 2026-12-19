@@ -19,18 +19,16 @@ class ScheduleTest(unittest.TestCase):
     def test_every_size(self):
         for count in range(4, 15):
             for boards in (1, 2, 3, 4):
-                for markers in (True, False):
-                    with self.subTest(players=count, boards=boards, markers=markers):
-                        self.check(count, boards, markers)
+                with self.subTest(players=count, boards=boards):
+                    self.check(count, boards)
 
-    def check(self, count, boards, markers):
+    def check(self, count, boards):
         players = [f"p{i}" for i in range(count)]
         turns = schedule.generate(
-            list(combinations(players, 2)), players, boards, markers, seed=1)
-        limit = schedule.active_boards(count, boards, markers)
+            list(combinations(players, 2)), players, boards, seed=1)
+        limit = schedule.active_boards(count, boards)
         played = Counter()
         board_use = {p: Counter() for p in players}
-        marking = Counter({p: 0 for p in players})
 
         for turn in turns:
             people = []
@@ -41,10 +39,6 @@ class ScheduleTest(unittest.TestCase):
                 played[frozenset((m["p1"], m["p2"]))] += 1
                 board_use[m["p1"]][m["board"]] += 1
                 board_use[m["p2"]][m["board"]] += 1
-                self.assertEqual(m["marker"] is not None, markers)
-                if markers:
-                    people.append(m["marker"])
-                    marking[m["marker"]] += 1
             self.assertEqual(len(people), len(set(people)))
 
         self.assertEqual(len(played), count * (count - 1) // 2)
@@ -54,27 +48,6 @@ class ScheduleTest(unittest.TestCase):
             # 4 players on 2 boards can't do better than 3-0 for someone
             allowed = 3 if count == 4 else 2
             self.assertLessEqual(max(per_board) - min(per_board), allowed, per_board)
-        if markers:
-            self.assertLessEqual(max(marking.values()) - min(marking.values()), 2)
-
-
-    def test_self_marking(self):
-        for count in range(4, 13):
-            for boards in (2, 3, 4):
-                with self.subTest(players=count, boards=boards):
-                    players = [f"p{i}" for i in range(count)]
-                    turns = schedule.generate(
-                        list(combinations(players, 2)), players, boards,
-                        seed=1, self_marking=True)
-                    self.assertEqual(
-                        max(map(len, turns)), min(boards, count // 2))
-                    for turn in turns:
-                        people = [p for m in turn for p in (m["p1"], m["p2"], m["marker"]) if p]
-                        self.assertEqual(len(people), len(set(people)))
-                        # every free player that can mark does
-                        self.assertEqual(
-                            sum(m["marker"] is not None for m in turn),
-                            min(len(turn), count - 2 * len(turn)))
 
 
 class CopyOfRepo(unittest.TestCase):
@@ -124,20 +97,22 @@ class RoundTest(CopyOfRepo):
                 core.set_result(db, rid, bronze["id"], 3, 0)
             core.set_result(db, rid, bronze["id"], 2, 1)
 
-    def test_self_marked_round_and_old_database(self):
-        # a database from before the setting existed gets the column
-        old = core.SCHEMA
-        for column in ("self_marking", "bronze_legs"):
-            old = old.replace(f"    {column} INTEGER NOT NULL DEFAULT 0,\n", "")
+    def test_database_from_the_version_with_markers(self):
+        old = core.SCHEMA.replace(
+            "    bronze INTEGER NOT NULL,\n",
+            "    bronze INTEGER NOT NULL,\n    markers INTEGER NOT NULL,\n"
+            "    self_marking INTEGER NOT NULL DEFAULT 0,\n",
+        ).replace("    s2 INTEGER,\n", "    s2 INTEGER,\n    marker TEXT,\n")
+        self.assertIn("marker TEXT", old)
         db = core.sqlite3.connect(core.database_path())
         db.executescript(old)
         db.close()
         with core.connect() as db:
-            rid = self.new_round(db, count=4, self_marking=True)
-            self.assertEqual({m["board"] for m in core.matches(db, rid)}, {1, 2})
+            rid = self.new_round(db, count=4)
             for phase in ("group", "semi", "final"):
                 self.play(db, rid, phase)
             self.assertTrue(core.finished(db, rid))
+            self.assertNotIn("marker", core.matches(db, rid)[0])
 
     def test_full_round_and_export(self):
         a, b, c = self.ids[:3]
@@ -239,17 +214,123 @@ class RoundTest(CopyOfRepo):
             core.clear_result(db, rid, final["id"])
             self.assertFalse(core.finished(db, rid))
 
-    def test_queue_never_uses_a_person_twice(self):
+    def start_all(self, db, rid):
+        for m in core.suggestions(db, rid):
+            core.start_match(db, rid, m["id"], m["board"])
+        return core.live(db, rid)
+
+    def assert_nobody_twice(self, matches):
+        people = [p for m in matches for p in (m["p1"], m["p2"])]
+        self.assertEqual(len(people), len(set(people)))
+
+    def test_suggest_start_and_finish_a_whole_round(self):
+        for count, boards in ((6, 3), (7, 3), (9, 3), (12, 2)):
+            with self.subTest(players=count), core.connect() as db:
+                rid = core.create_round(
+                    db, 2030, count, "2030-01-05", self.ids[:count], boards, seed=1)
+                self.assertFalse(core.live(db, rid))
+                self.assertEqual(
+                    len(core.suggestions(db, rid)), core.boards_used(db, rid))
+                while not core.finished(db, rid):
+                    on_boards = self.start_all(db, rid)
+                    self.assertTrue(on_boards)
+                    self.assert_nobody_twice(on_boards)
+                    done = on_boards[-1]
+                    legs = {"group": 2, "semi": 3, "final": 4}[done["phase"]]
+                    core.set_result(db, rid, done["id"], legs, 0)
+                    self.assert_nobody_twice(
+                        core.live(db, rid) + core.suggestions(db, rid))
+
+    def test_fewest_matches_are_suggested_first(self):
         with core.connect() as db:
             rid = self.new_round(db, count=9)
-            while entries := core.queue(db, rid):
-                ready = [e["match"] for e in entries if not e["waiting_for"]]
-                self.assertTrue(ready)
-                people = [p for m in ready for p in (m["p1"], m["p2"], m["marker"]) if p]
-                self.assertEqual(len(people), len(set(people)))
-                core.set_result(db, rid, ready[-1]["id"], 2, 0)
-                if all(m["s1"] is not None for m in core.matches(db, rid) if m["phase"] == "group"):
-                    break
+            while not all(m["s1"] is not None for m in core.matches(db, rid)
+                          if m["phase"] == "group"):
+                first = core.suggestions(db, rid)[0]
+                games = core._games(core.matches(db, rid))
+                left = [m for m in core.matches(db, rid)
+                        if m["phase"] == "group" and m["s1"] is None]
+                self.assertEqual(
+                    games[first["p1"]] + games[first["p2"]],
+                    min(games[m["p1"]] + games[m["p2"]] for m in left))
+                # any free board can be chosen, not just the recommended one
+                board = core.open_boards(db, rid)[-1]
+                core.start_match(db, rid, first["id"], board)
+                core.set_result(db, rid, first["id"], 2, 0)
+
+    def test_start_rules_and_stop(self):
+        with core.connect() as db:
+            rid = self.new_round(db, count=8)
+            first, second = core.suggestions(db, rid)[:2]
+            core.start_match(db, rid, first["id"], first["board"])
+            with self.assertRaises(core.RoundError):
+                core.start_match(db, rid, second["id"], first["board"])
+            with self.assertRaises(core.RoundError):
+                core.start_match(db, rid, first["id"], second["board"])
+            core.stop_match(db, rid, first["id"])
+            self.assertFalse(core.live(db, rid))
+
+    def test_matches_in_play_cannot_be_bumped(self):
+        with core.connect() as db:
+            rid = self.new_round(db, count=8)
+            first = core.suggestions(db, rid)[0]
+            core.start_match(db, rid, first["id"], 1)
+            others = [m for m in core.matches(db, rid) if m["id"] != first["id"]]
+            shares = next(
+                m for m in others if first["p1"] in (m["p1"], m["p2"]))
+            apart = next(
+                m for m in others
+                if not {first["p1"], first["p2"]} & {m["p1"], m["p2"]})
+            before = core.matches(db, rid)
+            for match_id, board in ((shares["id"], 2), (apart["id"], 1)):
+                with self.assertRaises(core.RoundError):
+                    core.start_match(db, rid, match_id, board)
+            self.assertEqual(core.matches(db, rid), before)
+            core.start_match(db, rid, apart["id"], 2)
+
+    def test_skip_suggests_another_match(self):
+        with core.connect() as db:
+            rid = self.new_round(db, count=9)
+            board = core.suggestions(db, rid)[0]["board"]
+            seen = []
+            for _ in range(5):
+                suggested = {m["board"]: m for m in core.suggestions(db, rid)}
+                seen.append(suggested[board]["id"])
+                core.skip_match(db, rid, seen[-1])
+                self.assert_nobody_twice(core.suggestions(db, rid))
+            self.assertEqual(len(set(seen)), len(seen))
+            self.assertEqual(len(core.matches(db, rid)), 36)
+
+    def test_skip_with_nobody_else_free(self):
+        with core.connect() as db:
+            rid = self.new_round(db)
+            core.change_players(db, rid, add=self.ids[6], seed=1)
+            core.change_players(db, rid, remove=self.ids[6], seed=1)
+            rid = core.create_round(
+                db, 2030, 2, "2030-01-05", self.ids[:4], 2, seed=1)
+            first, second = core.suggestions(db, rid)
+            core.start_match(db, rid, first["id"], first["board"])
+            before = core.matches(db, rid)
+            with self.assertRaises(core.RoundError):
+                core.skip_match(db, rid, second["id"])
+            self.assertEqual(core.matches(db, rid), before)
+
+    def test_matches_in_play_stay_when_players_change(self):
+        with core.connect() as db:
+            rid = self.new_round(db, count=9)
+            before = {m["id"]: m for m in self.start_all(db, rid)}
+            core.change_players(db, rid, add=self.ids[9], seed=2)
+            self.assertEqual({m["id"] for m in core.live(db, rid)}, set(before))
+
+            leaving = next(iter(before.values()))["p1"]
+            core.change_players(db, rid, remove=leaving, seed=3)
+            stayed = {i for i, m in before.items() if leaving not in (m["p1"], m["p2"])}
+            self.assertEqual({m["id"] for m in core.live(db, rid)}, stayed)
+            pairs = [frozenset((m["p1"], m["p2"])) for m in core.matches(db, rid)]
+            self.assertEqual(len(pairs), len(set(pairs)))
+            self.assertFalse([
+                m for m in core.matches(db, rid)
+                if m["s1"] is None and leaving in (m["p1"], m["p2"])])
 
 
 class WebTest(CopyOfRepo):
@@ -262,7 +343,7 @@ class WebTest(CopyOfRepo):
         return self.client.post("/api/rounds", json={
             "players": self.ids[:6], "date": "2030-01-05", "number": 1,
             "boards": 2, "group_legs": 2, "semi_legs": 3,
-            "final_legs": 4, "markers": True,
+            "final_legs": 4,
         }).json()["id"]
 
     def test_api(self):

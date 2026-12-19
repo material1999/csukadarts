@@ -101,7 +101,6 @@ export function knockout(matches: any[], name: (id: string) => string) {
         </div>`;
       return `<div class="match ${phase === "final" ? "final" : ""}">
         ${side(m.p1, m.s1, m.s2)}${side(m.p2, m.s2, m.s1)}
-        ${m.marker ? `<div class="card-note">Marker: ${esc(name(m.marker))}</div>` : ""}
       </div>`;
     });
 

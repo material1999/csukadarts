@@ -7,6 +7,7 @@ Every action is committed as soon as it is made.
 import datetime
 import os
 import sqlite3
+from collections import Counter
 from contextlib import contextmanager
 from itertools import combinations
 from pathlib import Path
@@ -24,8 +25,6 @@ CREATE TABLE IF NOT EXISTS rounds (
     semi_legs INTEGER NOT NULL,
     final_legs INTEGER NOT NULL,
     bronze INTEGER NOT NULL,
-    markers INTEGER NOT NULL,
-    self_marking INTEGER NOT NULL DEFAULT 0,
     bronze_legs INTEGER NOT NULL DEFAULT 0,
     UNIQUE (season, number)
 );
@@ -46,7 +45,8 @@ CREATE TABLE IF NOT EXISTS matches (
     p2 TEXT NOT NULL,
     s1 INTEGER,
     s2 INTEGER,
-    marker TEXT
+    skipped INTEGER NOT NULL DEFAULT 0,
+    playing INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS bonuses (
     id INTEGER PRIMARY KEY,
@@ -78,17 +78,32 @@ def connect():
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA foreign_keys = ON")
     db.executescript(SCHEMA)
-    # add the settings that older databases don't have yet
-    columns = [r["name"] for r in db.execute("PRAGMA table_info(rounds)")]
-    for column in ("self_marking", "bronze_legs"):
-        if column not in columns:
-            db.execute(
-                f"ALTER TABLE rounds ADD COLUMN {column} INTEGER NOT NULL DEFAULT 0")
+    _migrate(db)
     try:
         with db:
             yield db
     finally:
         db.close()
+
+
+def _migrate(db):
+    """Bring a database made by an earlier version up to date."""
+    def columns(table):
+        return [r["name"] for r in db.execute(f"PRAGMA table_info({table})")]
+
+    for table, column in (
+        ("rounds", "bronze_legs"), ("matches", "skipped"), ("matches", "playing")
+    ):
+        if column not in columns(table):
+            db.execute(
+                f"ALTER TABLE {table} ADD COLUMN {column} INTEGER NOT NULL DEFAULT 0")
+
+    # markers were removed
+    for table, column in (
+        ("rounds", "markers"), ("rounds", "self_marking"), ("matches", "marker")
+    ):
+        if column in columns(table):
+            db.execute(f"ALTER TABLE {table} DROP COLUMN {column}")
 
 
 # -------------------------
@@ -252,36 +267,91 @@ def bonuses(db, round_id):
     }
 
 
-def queue(db, round_id):
-    """
-    What is on each board: the first unplayed match of every board, marked
-    ready if nobody in it is needed on an earlier one.
-    """
-    pending = sorted(
-        (m for m in matches(db, round_id) if m["s1"] is None),
-        key=lambda m: (PHASE_ORDER[m["phase"]], m["turn"], m["board"]),
+def live(db, round_id):
+    """The matches being played right now, by board."""
+    return sorted(
+        (m for m in matches(db, round_id) if m["playing"]),
+        key=lambda m: m["board"],
     )
-    boards = {}
-    for match in pending:
-        boards.setdefault(match["board"], []).append(match)
 
-    busy, result = set(), []
-    for match in pending:
-        line = boards[match["board"]]
-        if line[0] is not match:
+
+def boards_used(db, round_id):
+    """How many boards can run at once with the players who are here."""
+    row = get_round(db, round_id)
+    active = sum(r["active"] for r in round_players(db, round_id))
+    return schedule.active_boards(active, row["boards"])
+
+
+def free_boards(db, round_id):
+    taken = {m["board"] for m in live(db, round_id)}
+    room = max(0, boards_used(db, round_id) - len(taken))
+    boards = range(1, get_round(db, round_id)["boards"] + 1)
+    return [board for board in boards if board not in taken][:room]
+
+
+def _playing(matches_):
+    return {p for m in matches_ for p in (m["p1"], m["p2"])}
+
+
+def open_boards(db, round_id):
+    """Every board with no match on it: a match can be started on any."""
+    taken = {m["board"] for m in live(db, round_id)}
+    boards = range(1, get_round(db, round_id)["boards"] + 1)
+    return [board for board in boards if board not in taken]
+
+
+def _games(matches_):
+    """{player_id: matches played or in play}."""
+    games = Counter()
+    for m in matches_:
+        if m["s1"] is not None or m["playing"]:
+            games.update((m["p1"], m["p2"]))
+    return games
+
+
+def suggestions(db, round_id):
+    """
+    What could start now, using only people who aren't playing: those who have
+    had the fewest matches come first. The board is only a recommendation
+    (the free one the two have used least). Nothing is stored until a match
+    starts.
+    """
+    all_matches = matches(db, round_id)
+    games = _games(all_matches)
+    used = Counter(
+        (player, m["board"])
+        for m in all_matches if m["s1"] is not None or m["playing"]
+        for player in (m["p1"], m["p2"])
+    )
+    waiting = sorted(
+        (m for m in all_matches if m["s1"] is None and not m["playing"]),
+        key=lambda m: (
+            m["skipped"],
+            PHASE_ORDER[m["phase"]],
+            games[m["p1"]] + games[m["p2"]],
+            max(games[m["p1"]], games[m["p2"]]),
+            m["turn"],
+        ),
+    )
+
+    busy = _playing(live(db, round_id))
+    boards = free_boards(db, round_id)
+    chosen = []
+    for match in waiting:
+        if not boards:
+            break
+        players = {match["p1"], match["p2"]}
+        if players & busy:
             continue
-        people = {match["p1"], match["p2"], match["marker"]} - {None}
-        waiting = sorted(people & busy)
-        if not waiting:
-            busy |= people
-        result.append({
-            "board": match["board"],
-            "match": match,
-            "waiting_for": waiting,
-            "next": line[1] if len(line) > 1 else None,
+        board = min(boards, key=lambda b: used[match["p1"], b] + used[match["p2"], b])
+        boards.remove(board)
+        busy |= players
+        chosen.append({
+            **match, "board": board,
+            "p1_played": games[match["p1"]], "p2_played": games[match["p2"]],
         })
 
-    return sorted(result, key=lambda entry: entry["board"])
+    return chosen
 
 
 def finished(db, round_id):
@@ -296,7 +366,7 @@ def finished(db, round_id):
 
 def create_round(db, season, number, date, player_ids, boards,
                  group_legs=2, semi_legs=3, final_legs=4,
-                 bronze=False, markers=True, seed=None, self_marking=False, bronze_legs=None):
+                 bronze=False, seed=None, bronze_legs=None):
     player_ids = list(dict.fromkeys(player_ids))
     known = repo.players()
     if bronze_legs is None:
@@ -324,11 +394,10 @@ def create_round(db, season, number, date, player_ids, boards,
 
     round_id = db.execute(
         "INSERT INTO rounds (season, number, date, boards, group_legs,"
-        " semi_legs, final_legs, bronze, markers, self_marking, bronze_legs)"
-        " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        " semi_legs, final_legs, bronze, bronze_legs)"
+        " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
         (season, number, date, boards, group_legs, semi_legs, final_legs,
-         int(bronze), int(markers), int(markers and self_marking),
-         bronze_legs),
+         int(bronze), bronze_legs),
     ).lastrowid
 
     db.executemany(
@@ -339,49 +408,46 @@ def create_round(db, season, number, date, player_ids, boards,
     return round_id
 
 
-def _schedule_group(db, round_id, seed=None):
-    """(Re)schedule every group match that has not been played."""
+def _schedule_group(db, round_id, seed=None, keep=()):
+    """
+    (Re)schedule every group match that has not been played, except those in
+    `keep`, which stay on their board.
+    """
     round_row = get_round(db, round_id)
-    db.execute(
-        "DELETE FROM matches WHERE round_id = ? AND s1 IS NULL", (round_id,)
-    )
+    for m in matches(db, round_id):
+        if m["s1"] is None and m["id"] not in keep:
+            db.execute("DELETE FROM matches WHERE id = ?", (m["id"],))
     active = [
         row["player_id"] for row in round_players(db, round_id) if row["active"]
     ]
     played = matches(db, round_id)
     done = {frozenset((m["p1"], m["p2"])) for m in played}
 
-    board_start, marker_start = {}, {}
+    board_start = {}
     for m in played:
         for player in (m["p1"], m["p2"]):
             counts = board_start.setdefault(player, {})
             counts[m["board"]] = counts.get(m["board"], 0) + 1
-        if m["marker"]:
-            marker_start[m["marker"]] = marker_start.get(m["marker"], 0) + 1
 
     turns = schedule.generate(
         [pair for pair in combinations(active, 2) if frozenset(pair) not in done],
         active,
         round_row["boards"],
-        markers=bool(round_row["markers"]),
-        self_marking=bool(round_row["self_marking"]),
         board_start=board_start,
-        marker_start=marker_start,
         seed=seed,
     )
 
     first = max((m["turn"] for m in played), default=0) + 1
     for turn, turn_matches in enumerate(turns, start=first):
         for m in turn_matches:
-            _insert(db, round_id, "group", turn, m["board"],
-                    m["p1"], m["p2"], m["marker"])
+            _insert(db, round_id, "group", turn, m["board"], m["p1"], m["p2"])
 
 
-def _insert(db, round_id, phase, turn, board, p1, p2, marker):
+def _insert(db, round_id, phase, turn, board, p1, p2):
     db.execute(
-        "INSERT INTO matches (round_id, phase, turn, board, p1, p2, marker)"
-        " VALUES (?, ?, ?, ?, ?, ?, ?)",
-        (round_id, phase, turn, board, p1, p2, marker),
+        "INSERT INTO matches (round_id, phase, turn, board, p1, p2)"
+        " VALUES (?, ?, ?, ?, ?, ?)",
+        (round_id, phase, turn, board, p1, p2),
     )
 
 
@@ -430,7 +496,7 @@ def set_result(db, round_id, match_id, s1, s2):
     _check_editable(db, round_id, phase)
     _drop_knockout_after(db, round_id, phase)
     db.execute(
-        "UPDATE matches SET s1 = ?, s2 = ? WHERE id = ?", (s1, s2, match_id)
+        "UPDATE matches SET s1 = ?, s2 = ?, playing = 0 WHERE id = ?", (s1, s2, match_id)
     )
     sync(db, round_id)
 
@@ -443,14 +509,53 @@ def clear_result(db, round_id, match_id):
     sync(db, round_id)
 
 
-def set_marker(db, round_id, match_id, marker):
+def start_match(db, round_id, match_id, board):
+    """
+    Put a match on a board: it is being played from now. A match in play is
+    never moved by this: the board and both players have to be free.
+    """
+    row = get_round(db, round_id)
     match = _get_match(db, round_id, match_id)
-    names = {row["player_id"] for row in round_players(db, round_id)}
-    if marker and (marker not in names or marker in (match["p1"], match["p2"])):
-        raise RoundError("The marker can't be one of the two players.")
+    if match["s1"] is not None or match["playing"]:
+        raise RoundError("This match can't be started. Reload the page.")
+
+    if not 1 <= board <= row["boards"]:
+        raise RoundError("There is no such board.")
+
+    on_boards = live(db, round_id)
+    if board in {m["board"] for m in on_boards}:
+        raise RoundError("That board is not free.")
+    if {match["p1"], match["p2"]} & _playing(on_boards):
+        raise RoundError("One of these players is busy on another board.")
+
     db.execute(
-        "UPDATE matches SET marker = ? WHERE id = ?", (marker or None, match_id)
-    )
+        "UPDATE matches SET playing = 1, board = ?, skipped = 0 WHERE id = ?",
+        (board, match_id))
+
+
+def stop_match(db, round_id, match_id):
+    """Started by mistake: back among the matches still to play."""
+    _get_match(db, round_id, match_id)
+    db.execute("UPDATE matches SET playing = 0 WHERE id = ?", (match_id,))
+
+
+def skip_match(db, round_id, match_id):
+    """
+    Suggest something else for this board. Skipped matches are offered last,
+    so skipping again goes through all the choices.
+    """
+    current = {m["id"] for m in suggestions(db, round_id)}
+    if match_id not in current:
+        raise RoundError("That match is no longer suggested. Reload the page.")
+    old = _get_match(db, round_id, match_id)["skipped"]
+
+    db.execute(
+        "UPDATE matches SET skipped = 1 + (SELECT MAX(skipped) FROM matches"
+        " WHERE round_id = ?) WHERE id = ?", (round_id, match_id))
+    if not {m["id"] for m in suggestions(db, round_id)} - current:
+        db.execute("UPDATE matches SET skipped = ? WHERE id = ?", (old, match_id))
+        raise RoundError(
+            "No other match can start right now, as everyone else is playing.")
 
 
 def sync(db, round_id):
@@ -485,38 +590,14 @@ def sync(db, round_id):
 
 
 def _add_knockout(db, round_id, phase, pairs):
-    round_row = get_round(db, round_id)
-    existing = matches(db, round_id)
-    turn = max(m["turn"] for m in existing) + 1
-    active = [
-        row["player_id"] for row in round_players(db, round_id) if row["active"]
-    ]
-    duty = {player: 0 for player in active}
-    for m in existing:
-        if m["marker"] in duty:
-            duty[m["marker"]] += 1
-
-    playing = {player for pair in pairs for player in pair}
-    together = (
-        len(pairs) > 1 and round_row["boards"] >= len(pairs)
-        and (not round_row["markers"] or round_row["self_marking"]
-             or len(set(active) - playing) >= len(pairs))
-    )
-
-    used = set()
+    """Both semi-finals run side by side if there are two boards."""
+    turn = max(m["turn"] for m in matches(db, round_id)) + 1
+    together = get_round(db, round_id)["boards"] >= len(pairs)
     for index, (p1, p2) in enumerate(pairs):
-        marker = None
-        if round_row["markers"]:
-            unavailable = playing | used if together else {p1, p2}
-            free = [p for p in active if p not in unavailable]
-            if free:
-                marker = min(free, key=lambda p: duty[p])
-                duty[marker] += 1
-                used.add(marker)
         _insert(db, round_id, phase,
                 turn if together else turn + index,
                 index + 1 if together else 1,
-                p1, p2, marker)
+                p1, p2)
 
 
 def resolve_tie(db, round_id, ranks):
@@ -537,11 +618,17 @@ def resolve_tie(db, round_id, ranks):
 
 
 def change_players(db, round_id, add=None, remove=None, seed=None):
-    """Late arrival or dropout: only unplayed matches are rescheduled."""
+    """
+    Late arrival or dropout: unplayed matches are rescheduled. Matches in
+    play stay, unless the player who leaves is in them.
+    """
     if any(m["phase"] != "group" for m in matches(db, round_id)):
         raise RoundError("Players can only change during the group stage.")
 
     entries = {r["player_id"]: r for r in round_players(db, round_id)}
+    keep = {
+        m["id"] for m in live(db, round_id) if remove not in (m["p1"], m["p2"])
+    }
 
     if add:
         if add not in repo.players():
@@ -571,17 +658,12 @@ def change_players(db, round_id, add=None, remove=None, seed=None):
             db.execute(
                 "DELETE FROM round_players"
                 " WHERE round_id = ? AND player_id = ?", (round_id, remove))
-        # a played match keeps its result, but not the leaver as marker
-        db.execute(
-            "UPDATE matches SET marker = NULL"
-            " WHERE round_id = ? AND marker = ? AND s1 IS NULL",
-            (round_id, remove))
 
     # ties depend on who plays
     db.execute(
         "UPDATE round_players SET tie_rank = NULL WHERE round_id = ?", (round_id,)
     )
-    _schedule_group(db, round_id, seed)
+    _schedule_group(db, round_id, seed, keep)
     sync(db, round_id)
 
 
