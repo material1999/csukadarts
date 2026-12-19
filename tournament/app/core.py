@@ -7,6 +7,7 @@ Every action is committed as soon as it is made.
 import datetime
 import os
 import sqlite3
+import unicodedata
 from collections import Counter
 from contextlib import contextmanager
 from itertools import combinations
@@ -149,6 +150,18 @@ def next_number(db, season):
     return max(used, default=0) + 1
 
 
+def _family_name_key(name):
+    """Family name, then first name, ignoring accents."""
+    first, _, family = name.strip().partition(" ")
+    return tuple(
+        "".join(
+            c for c in unicodedata.normalize("NFKD", part.casefold())
+            if not unicodedata.combining(c)
+        )
+        for part in (family.strip(), first)
+    )
+
+
 def group_table(db, round_id):
     """Standings from the matches played so far, everyone included."""
     entries = round_players(db, round_id)
@@ -182,9 +195,31 @@ def group_table(db, round_id):
                 "leg_difference": 0,
             })
 
-    # stable sort: the head-to-head order from above is kept
+    # the same criteria as above, then family name for those still level
+    def record(r):
+        return (r["matches_won"], r["leg_difference"], r["legs_won"])
+
+    def head_to_head(row):
+        level = {r["player_id"] for r in table if record(r) == record(row)}
+        won = difference = 0
+        for m in played:
+            if m["player1_id"] in level and m["player2_id"] in level:
+                for player, own, other in (
+                    ("player1_id", "player1_score", "player2_score"),
+                    ("player2_id", "player2_score", "player1_score"),
+                ):
+                    if m[player] == row["player_id"]:
+                        won += m[own] > m[other]
+                        difference += m[own] - m[other]
+        return won, difference
+
+    names = repo.players()
+    head = {r["player_id"]: head_to_head(r) for r in table}
     table.sort(key=lambda r: (
-        -r["matches_won"], -r["leg_difference"], -r["legs_won"]
+        *(-value for value in record(r)),
+        *(-value for value in head[r["player_id"]]),
+        ties.get(r["player_id"], 0),
+        _family_name_key(names.get(r["player_id"], r["player_id"])),
     ))
     active = {row["player_id"]: row["active"] for row in entries}
     for position, row in enumerate(table, start=1):
@@ -311,10 +346,12 @@ def _games(matches_):
 
 def suggestions(db, round_id):
     """
-    What could start now, using only people who aren't playing: those who have
-    had the fewest matches come first. The board is only a recommendation
-    (the free one the two have used least). Nothing is stored until a match
-    starts.
+    One match per board of the round, if there are that many, using only people
+    who aren't playing: those who have had the fewest matches come first.
+    Matches that could all run side by side are picked first; any room left is
+    filled with alternatives. The board is only a recommendation (the free one
+    the two have used least), None while all are taken. Nothing is stored until
+    a match starts.
     """
     all_matches = matches(db, round_id)
     games = _games(all_matches)
@@ -335,29 +372,75 @@ def suggestions(db, round_id):
     )
 
     busy = _playing(live(db, round_id))
-    boards = free_boards(db, round_id)
-    chosen = []
-    for match in waiting:
-        if not boards:
-            break
-        players = {match["p1"], match["p2"]}
-        if players & busy:
-            continue
-        board = min(boards, key=lambda b: used[match["p1"], b] + used[match["p2"], b])
-        boards.remove(board)
-        busy |= players
-        chosen.append({
+    startable = [m for m in waiting if not {m["p1"], m["p2"]} & busy]
+    count = get_round(db, round_id)["boards"]
+
+    chosen, taken = [], set()
+    for match in startable:
+        if len(chosen) < count and not {match["p1"], match["p2"]} & taken:
+            chosen.append(match)
+            taken |= {match["p1"], match["p2"]}
+    chosen += [m for m in startable if m not in chosen][:count - len(chosen)]
+
+    free = free_boards(db, round_id)
+    unused = list(free)
+    result = []
+    for match in chosen:
+        options = unused or free
+        board = min(
+            options,
+            key=lambda b: used[match["p1"], b] + used[match["p2"], b],
+            default=None,
+        )
+        if board in unused:
+            unused.remove(board)
+        result.append({
             **match, "board": board,
             "p1_played": games[match["p1"]], "p2_played": games[match["p2"]],
         })
 
-    return chosen
+    return result
 
 
 def finished(db, round_id):
     all_matches = matches(db, round_id)
     final = [m for m in all_matches if m["phase"] == "final"]
     return bool(final) and all(m["s1"] is not None for m in all_matches)
+
+
+def full_table(db, round_id):
+    """The finished round as the website will show it, None until then."""
+    if not finished(db, round_id):
+        return None
+
+    row = get_round(db, round_id)
+    season, number = row["season"], row["number"]
+    day = datetime.date.fromisoformat(row["date"])
+    bonus = bonuses(db, round_id)
+    ties = {
+        r["player_id"]: r["tie_rank"]
+        for r in round_players(db, round_id) if r["tie_rank"] is not None
+    }
+
+    def bonus_row(player, value):
+        return {"season": season, "round": number, "player_id": player, "bonus": value}
+
+    return repo.full_table(season, number, {
+        "matches": [
+            {
+                "year": day.year, "month": day.month, "day": day.day,
+                "round": number, "phase": m["phase"],
+                "player1_id": m["p1"], "player1_score": m["s1"],
+                "player2_id": m["p2"], "player2_score": m["s2"],
+            }
+            for m in matches(db, round_id)
+        ],
+        "bonus": [bonus_row(p, bonus["highest"]) for p in bonus["holders"]] + [
+            bonus_row(p, 180)
+            for p, count in bonus["one80s"].items() for _ in range(count)
+        ],
+        "ties": ties,
+    })
 
 
 # -------------------------
@@ -552,7 +635,7 @@ def skip_match(db, round_id, match_id):
     db.execute(
         "UPDATE matches SET skipped = 1 + (SELECT MAX(skipped) FROM matches"
         " WHERE round_id = ?) WHERE id = ?", (round_id, match_id))
-    if not {m["id"] for m in suggestions(db, round_id)} - current:
+    if match_id in {m["id"] for m in suggestions(db, round_id)}:
         db.execute("UPDATE matches SET skipped = ? WHERE id = ?", (old, match_id))
         raise RoundError(
             "No other match can start right now, as everyone else is playing.")
@@ -667,11 +750,18 @@ def change_players(db, round_id, add=None, remove=None, seed=None):
     sync(db, round_id)
 
 
+def _require_unfinished(db, round_id):
+    if finished(db, round_id):
+        raise RoundError(
+            "The round is finished, so 180s and checkouts can't be changed.")
+
+
 def add_180(db, round_id, player_id):
     _add_bonus(db, round_id, player_id, 180)
 
 
 def remove_180(db, round_id, player_id):
+    _require_unfinished(db, round_id)
     db.execute(
         "DELETE FROM bonuses WHERE id = (SELECT MAX(id) FROM bonuses"
         " WHERE round_id = ? AND player_id = ? AND value = 180)",
@@ -686,6 +776,7 @@ def add_checkout(db, round_id, player_id, value):
 
 
 def remove_checkout(db, round_id, bonus_id):
+    _require_unfinished(db, round_id)
     db.execute(
         "DELETE FROM bonuses WHERE id = ? AND round_id = ? AND value < 180",
         (bonus_id, round_id),
@@ -693,6 +784,7 @@ def remove_checkout(db, round_id, bonus_id):
 
 
 def _add_bonus(db, round_id, player_id, value):
+    _require_unfinished(db, round_id)
     if player_id not in {r["player_id"] for r in round_players(db, round_id)}:
         raise RoundError("Choose a player from this round.")
     db.execute(

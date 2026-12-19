@@ -2,35 +2,55 @@
 import App from "../layouts/App.astro";
 import PageHero from "../../../../src/components/PageHero.astro";
 import PageSection from "../../../../src/components/PageSection.astro";
+import SectionNav from "../../../../src/components/SectionNav.astro";
+
+const links = [
+  { id: "result", label: "Result" },
+  { id: "on-boards", label: "On the Boards" },
+  { id: "up-next", label: "Suggested" },
+  { id: "standings", label: "Standings" },
+  { id: "finals", label: "Knockout" },
+  { id: "bonuses", label: "180s & Checkouts" },
+  { id: "schedule", label: "Matches" },
+  { id: "manage", label: "Manage Round" },
+];
 ---
 
 <App title="Round">
-  <PageHero compact title="Round" subtitle=" " />
+  <PageHero compact title="Round" subtitle={"\u00a0"} />
+  <SectionNav links={links} />
 
   <div class="content container" id="round" hidden>
     <a href="/" class="back">← All rounds</a>
 
     <div id="notices"></div>
 
+    <div id="result-block" hidden>
+      <PageSection id="result" eyebrow="FINAL RESULT" title="Round Standings" spaced />
+      <div id="full"></div>
+    </div>
+
     <div id="boards-block">
-      <PageSection eyebrow="NOW PLAYING" title="On the Boards">
-        <span slot="actions" class="board-actions">
-          <a href="#manage" id="change-players" class="btn ghost">Late or leaving player</a>
-          <span id="progress" class="eyebrow"></span>
-        </span>
+      <PageSection id="on-boards" eyebrow="NOW PLAYING" title="On the Boards">
+        <span slot="actions" id="progress" class="eyebrow"></span>
       </PageSection>
       <div id="boards" class="boards"></div>
     </div>
 
     <div id="next-block">
-      <PageSection eyebrow="UP NEXT" title="Suggested Matches" spaced />
+      <PageSection id="up-next" eyebrow="UP NEXT" title="Suggested Matches" spaced />
       <div id="suggestions" class="boards"></div>
     </div>
 
-    <PageSection eyebrow="GROUP STAGE" title="Standings" spaced />
+    <PageSection id="standings" eyebrow="GROUP STAGE" title="Standings" spaced />
     <div id="table"></div>
 
-    <PageSection eyebrow="ROUND BONUSES" title="180s & Checkouts" spaced />
+    <div id="knockout-block">
+      <PageSection id="finals" eyebrow="KNOCKOUT" title="Semi-finals & Final" spaced />
+      <div id="knockout"></div>
+    </div>
+
+    <PageSection id="bonuses" eyebrow="ROUND BONUSES" title="180s & Checkouts" spaced />
     <div class="bonus-grid">
       <div class="panel">
         <p class="eyebrow">180s</p>
@@ -48,12 +68,7 @@ import PageSection from "../../../../src/components/PageSection.astro";
       </div>
     </div>
 
-    <div id="knockout-block">
-      <PageSection eyebrow="KNOCKOUT" title="Semi-finals & Final" spaced />
-      <div id="knockout"></div>
-    </div>
-
-    <PageSection eyebrow="SCHEDULE" title="Matches" spaced />
+    <PageSection id="schedule" eyebrow="SCHEDULE" title="Matches" spaced />
     <ul id="matches" class="match-list"></ul>
 
     <PageSection id="manage" eyebrow="SETTINGS" title="Manage Round" spaced />
@@ -70,7 +85,7 @@ import PageSection from "../../../../src/components/PageSection.astro";
 </App>
 
 <script>
-  import { $, api, avatar, esc, hero, groupTable, knockout, matchLine } from "../lib/ui";
+  import { $, api, avatar, esc, hero, groupTable, fullTable, knockout, matchLine, winnerBanner, one80Chips, highestCheckout } from "../lib/ui";
 
   const base = `/rounds/${location.pathname.split("/").pop()}`;
   let state: any;
@@ -98,8 +113,8 @@ import PageSection from "../../../../src/components/PageSection.astro";
 
   /** One button per free board, the recommended one in black. */
   const startButtons = (match: number | string, suggested?: number) =>
-    state.openBoards.map((board: number) =>
-      `<button class="btn ${board === suggested ? "" : "ghost"}" data-action="start" data-match="${match}" data-board="${board}" aria-label="Start on board ${board}">${board}</button>`
+    Array.from({ length: state.round.boards }, (_, i) => i + 1).map((board) =>
+      `<button class="btn ${board === suggested ? "" : "ghost"}" data-action="start" data-match="${match}" data-board="${board}" aria-label="Start on board ${board}" ${state.openBoards.includes(board) ? "" : `disabled title="Board ${board} is taken"`}>${board}</button>`
     ).join("");
 
   function draw() {
@@ -136,11 +151,8 @@ import PageSection from "../../../../src/components/PageSection.astro";
     if (state.finished) {
       const final = ko.find((m: any) => m.phase === "final");
       const winner = final.s1 > final.s2 ? final.p1 : final.p2;
-      notices += `<div class="winner">
-        ${avatar(winner, "winner-avatar")}
-        <div><p class="eyebrow">ROUND WINNER</p><h2>${esc(name(winner))}</h2></div>
-        <button class="btn light" data-action="export">${state.exported ? "Export again" : "Export to website files"}</button>
-      </div>`;
+      notices += winnerBanner(winner, name,
+        `<button class="btn light" data-action="export">${state.exported ? "Export again" : "Export to website files"}</button>`);
 
       if (state.exported)
         notices += `<div class="panel highlight">
@@ -166,53 +178,75 @@ import PageSection from "../../../../src/components/PageSection.astro";
         </div>
       </article>`;
 
+    // an empty slot: invisible copy of a card, so it takes exactly the same room
+    const blank = (title: string, message: string, rows: string, detail = "") =>
+      `<article class="board waiting placeholder">
+        <header><span>${esc(title)}</span></header>
+        <div class="board-body">
+          <div class="ghost-content" aria-hidden="true">
+            <div class="versus">${`<div class="versus-player"><span class="big-avatar"></span><b>&nbsp;</b>${detail}</div>`.repeat(2)}</div>
+            ${rows}
+          </div>
+          <p class="empty">${esc(message)}</p>
+        </div>
+      </article>`;
+
+    const allBoards = Array.from({ length: round.boards }, (_, i) => i + 1);
+
     $("#boards-block").hidden = state.finished;
-    $("#boards").innerHTML = state.live.length
-      ? state.live.map((m: any) => card(m, `BOARD ${m.board}`, "", `
+    $("#boards").innerHTML = allBoards.map((board) => {
+      const m = state.live.find((l: any) => l.board === board);
+      return m
+        ? card(m, `BOARD ${m.board}`, "", `
           ${scoreButtons(m)}
           <div class="board-tools">
             <button class="edit" data-action="stop" data-match="${m.id}" title="Put this match back">Not playing</button>
-          </div>`)).join("")
-      : `<p class="empty">No match is being played. Start one below.</p>`;
+          </div>`)
+        : blank(`BOARD ${board}`, "No match being played",
+            `<div class="scores"><div><span class="score-btn">&nbsp;</span></div></div>
+             <div class="board-tools"><span class="edit">&nbsp;</span></div>`);
+    }).join("");
 
-    $("#next-block").hidden = !state.openBoards.length || state.finished;
-    $("#suggestions").innerHTML = state.suggestions.length
-      ? state.suggestions.map((m: any) =>
-          card(m, `SUGGESTED BOARD ${m.board}`, "waiting", `
+    $("#next-block").hidden = state.finished;
+    const empty = "No match can start until a player is free";
+    $("#suggestions").innerHTML = allBoards.map((_, i) => {
+      const m = state.suggestions[i];
+      return m
+        ? card(m, m.board ? `SUGGESTED BOARD ${m.board}` : "UP NEXT", "waiting", `
             <div class="board-tools">
-              <span class="start-on">Start on board ${startButtons(m.id, m.board)}</span>
+              <span class="start-on">Board ${startButtons(m.id, m.board)}</span>
               ${m.phase === "group" ? `<button class="edit" data-action="skip" data-match="${m.id}" title="Suggest another match">Skip</button>` : ""}
-            </div>`)).join("")
-      : `<p class="empty">No match can start until a player is free.</p>`;
+            </div>`)
+        : blank("NO SUGGESTION", empty,
+            `<div class="board-tools"><span class="btn">&nbsp;</span></div>`,
+            `<span class="dt-detail">&nbsp;</span>`);
+    }).join("");
 
     $("#table").innerHTML = groupTable(state.table, name);
 
     // ---- bonuses ---------------------------------------------------
-    $("#one80s").innerHTML = state.players.map((p: string) => {
-      const count = bonus.one80s[p];
-      return `<span class="chip ${count ? "has" : ""}">
-        <button data-action="180" data-player="${esc(p)}" title="Add a 180">${avatar(p, "small-avatar")}${esc(name(p))}${count ? `<b>× ${count}</b>` : ""}</button>
-        ${count ? `<button data-action="180-undo" data-player="${esc(p)}" aria-label="Remove one 180 of ${esc(name(p))}">−</button>` : ""}
-      </span>`;
-    }).join("");
-
-    $("#highest").innerHTML = bonus.highest
-      ? `<strong class="highest">${bonus.highest}</strong> <span>${esc(bonus.holders.map(name).join(", "))}</span>`
-      : `<strong class="highest">–</strong>`;
+    // once the round is finished the bonuses are only shown
+    const locked = state.finished;
+    $("#one80s").innerHTML = one80Chips(state.players, bonus.one80s, name, locked);
+    $("#highest").innerHTML = highestCheckout(bonus.highest, bonus.holders, name);
+    $("#checkout").hidden = locked;
     $("#checkout select").innerHTML = options(state.players, "Player…");
     $("#checkouts").innerHTML = [...bonus.checkouts].reverse().map((c: any) =>
       `<li><b>${c.value}</b> ${esc(name(c.player_id))}
-        <button data-action="checkout-remove" data-id="${c.id}" aria-label="Remove checkout">−</button></li>`
+        ${locked ? "" : `<button data-action="checkout-remove" data-id="${c.id}" aria-label="Remove checkout">−</button>`}</li>`
     ).join("");
 
     // ---- knockout and all matches ----------------------------------
     $("#knockout-block").hidden = !ko.length;
+    $("#result-block").hidden = !state.full;
+    $("#full").innerHTML = state.full ? fullTable(state.full, name) : "";
+    for (const [id, shown] of [["on-boards", !state.finished], ["up-next", !state.finished], ["finals", ko.length > 0], ["result", !!state.full]] as const)
+      $(`.section-nav a[href="#${id}"]`).hidden = !shown;
     $("#knockout").innerHTML = knockout(matches, name);
 
     $("#matches").innerHTML = matches.map((m: any) => {
       const key = String(m.id);
       const tag = m.playing ? `Playing · B${m.board}` : m.phase === "group" ? `#${m.turn}` : m.phase;
-      const allBoards = Array.from({ length: round.boards }, (_, i) => i + 1);
       // nothing in play can be bumped: busy boards and busy players can't start
       const busy = state.live.filter((l: any) => [l.p1, l.p2].some((p) => p === m.p1 || p === m.p2));
       const starts = m.s1 !== null || m.playing ? ""
@@ -221,8 +255,8 @@ import PageSection from "../../../../src/components/PageSection.astro";
               const who = [m.p1, m.p2].filter((p) => p === l.p1 || p === l.p2).map((p) => esc(name(p))).join(" and ");
               return `${who} playing on board ${l.board}`;
             }).join(" · ")}</span>`
-          : `<span class="start-on">Start on board ${allBoards.map((board) =>
-              `<button class="btn ghost" data-action="start" data-match="${key}" data-board="${board}" aria-label="Start on board ${board}" ${state.openBoards.includes(board) ? "" : `disabled title="Board ${board} is taken"`}>${board}</button>`).join("")}</span>`;
+          : `<span class="start-on">Start on board ${startButtons(key)}</span>`;
+
       const extra = `
         <button class="edit" data-action="toggle" data-match="${key}">${open.has(key) ? "Close" : m.s1 !== null ? "Edit" : m.playing ? "Enter" : "Start / Enter"}</button>
         ${open.has(key) ? `<div class="editor">${scoreButtons(m)}${m.s1 === null
@@ -233,7 +267,6 @@ import PageSection from "../../../../src/components/PageSection.astro";
 
     // ---- manage ----------------------------------------------------
     $("#players-block").hidden = ko.length > 0;
-    $("#change-players").hidden = ko.length > 0;
     $("#late").innerHTML = options(Object.keys(state.names).filter((p) => !state.active.includes(p)), "Late player…");
     $("#leaving").innerHTML = options(state.active, "Player leaving…");
 

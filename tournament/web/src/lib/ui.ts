@@ -50,18 +50,9 @@ export function hero(title: string, subtitle: string) {
   $(".hero .subtitle").textContent = subtitle;
 }
 
-export const stat = (label: string, value: string, detail = "") => `
-  <div class="stat-card">
-    <span class="stat-label">${esc(label)}</span>
-    <div class="stat-body">
-      <strong>${value}</strong>
-      <span class="dt-detail">${esc(detail)}</span>
-    </div>
-  </div>`;
-
 export function groupTable(table: any[], name: (id: string) => string) {
   const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
-  const head = ["#", "Player", "Score", "Matches", "Legs", "Leg Diff"]
+  const head = ["#", "Player", "Score", "Played", "Won", "Lost", "Legs Won", "Legs Lost", "Leg Diff"]
     .map((h, i) => `<th class="dt-th" data-align="${i < 2 ? "left" : "center"}">${h}</th>`)
     .join("");
 
@@ -72,8 +63,11 @@ export function groupTable(table: any[], name: (id: string) => string) {
         <td class="dt-td" data-muted>#${row["#"]}</td>
         <td class="dt-td"><span class="dt-player">${avatar(row.player_id)}<span>${esc(name(row.player_id))}${left ? " (left)" : ""}</span></span></td>
         <td class="dt-td" data-align="center" data-bold>${row.matches_won}</td>
-        <td class="dt-td" data-align="center"><span class="dt-stack"><span>${row.matches_played}</span><span class="dt-detail">${row.matches_won}W · ${row.matches_lost}L</span></span></td>
-        <td class="dt-td" data-align="center"><span class="dt-stack"><span>${row.legs_won + row.legs_lost}</span><span class="dt-detail">${row.legs_won}W · ${row.legs_lost}L</span></span></td>
+        <td class="dt-td" data-align="center">${row.matches_played}</td>
+        <td class="dt-td" data-align="center">${row.matches_won}</td>
+        <td class="dt-td" data-align="center">${row.matches_lost}</td>
+        <td class="dt-td" data-align="center">${row.legs_won}</td>
+        <td class="dt-td" data-align="center">${row.legs_lost}</td>
         <td class="dt-td" data-align="center">${signed(row.leg_difference)}</td>
       </tr>`;
   });
@@ -83,6 +77,70 @@ export function groupTable(table: any[], name: (id: string) => string) {
       <table class="dt-table"><thead><tr>${head}</tr></thead>
       <tbody class="dt-tbody">${rows.join("")}</tbody></table>
     </div></div>`;
+}
+
+/** The finished round with points and season position, as on the results page. */
+export function fullTable(table: any[], name: (id: string) => string) {
+  const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
+  const percent = (won: number, played: number) => (played ? `${((won / played) * 100).toFixed(2)}%` : "—");
+  const stack = (value: unknown, detail = "") =>
+    `<span class="dt-stack"><span>${value}</span>${detail ? `<span class="dt-detail">${detail}</span>` : ""}</span>`;
+  const cell = (content: unknown, extra = "") => `<td class="dt-td" data-align="center" ${extra}>${content}</td>`;
+
+  const head = ["#", "Player", "Points", "Matches", "Win Rate", "Legs", "Leg Win Rate", "Leg Diff", "Season Pos."]
+    .map((h, i) => `<th class="dt-th" data-align="${i < 2 ? "left" : "center"}">${h}</th>`)
+    .join("");
+
+  const rows = table.map((row) => {
+    const move = row.season_move
+      ? `<span class="dt-move ${row.season_move > 0 ? "up" : "down"}">${row.season_move > 0 ? "▲" : "▼"}${Math.abs(row.season_move)}</span>`
+      : "";
+    return `
+      <tr class="dt-tr">
+        <td class="dt-td" data-muted>#${row["#"]}</td>
+        <td class="dt-td"><span class="dt-player">${avatar(row.player_id)}<span>${esc(name(row.player_id))}</span></span></td>
+        ${cell(stack(row.total_points, row.bonus_points ? `${row.bonus_points} bonus` : ""), "data-bold")}
+        ${cell(stack(row.matches_played, `${row.matches_won}W · ${row.matches_lost}L`))}
+        ${cell(percent(row.matches_won, row.matches_played))}
+        ${cell(stack(row.legs_played, `${row.legs_won}W · ${row.legs_lost}L`))}
+        ${cell(percent(row.legs_won, row.legs_played))}
+        ${cell(signed(row.leg_difference))}
+        ${cell(stack(`<span class="dt-rank">#${row.season_position}${move}</span>`, row.season_behind ? `${row.season_behind} pts behind` : ""))}
+      </tr>`;
+  });
+
+  return `
+    <div class="data-table"><div class="dt-container">
+      <table class="dt-table"><thead><tr>${head}</tr></thead>
+      <tbody class="dt-tbody">${rows.join("")}</tbody></table>
+    </div></div>`;
+}
+
+export function winnerBanner(id: string, name: (id: string) => string, extra = "") {
+  return `<div class="winner">
+    ${avatar(id, "winner-avatar")}
+    <div><p class="eyebrow">ROUND WINNER</p><h2>${esc(name(id))}</h2></div>
+    ${extra}
+  </div>`;
+}
+
+/** One chip per player; a locked round only lists those who threw a 180. */
+export function one80Chips(players: string[], one80s: Record<string, number>, name: (id: string) => string, locked: boolean) {
+  const shown = players.filter((p) => !locked || one80s[p]);
+  if (!shown.length) return `<p class="empty">No 180s this round.</p>`;
+  return shown.map((p) => {
+    const count = one80s[p];
+    return `<span class="chip ${count ? "has" : ""}">
+      <button data-action="180" data-player="${esc(p)}" ${locked ? "disabled" : `title="Add a 180"`}>${avatar(p, "small-avatar")}${esc(name(p))}${count ? `<b>× ${count}</b>` : ""}</button>
+      ${count && !locked ? `<button data-action="180-undo" data-player="${esc(p)}" aria-label="Remove one 180 of ${esc(name(p))}">−</button>` : ""}
+    </span>`;
+  }).join("");
+}
+
+export function highestCheckout(value: number | null, holders: string[], name: (id: string) => string) {
+  return value
+    ? `<strong class="highest">${value}</strong> <span>${esc(holders.map(name).join(", "))}</span>`
+    : `<strong class="highest">–</strong>`;
 }
 
 /** Semi-final, bronze and final cards, as on the results page. */

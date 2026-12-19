@@ -2,10 +2,21 @@
 import App from "../layouts/App.astro";
 import PageHero from "../../../../src/components/PageHero.astro";
 import PageSection from "../../../../src/components/PageSection.astro";
+import SectionNav from "../../../../src/components/SectionNav.astro";
+
+const links = [
+  { id: "result", label: "Result" },
+  { id: "standings", label: "Standings" },
+  { id: "finals", label: "Knockout" },
+  { id: "bonuses", label: "180s & Checkouts" },
+  { id: "schedule", label: "Matches" },
+  { id: "manage", label: "Manage Round" },
+];
 ---
 
 <App title="Round History">
-  <PageHero compact title="Round" subtitle=" " />
+  <PageHero compact title="Round" subtitle={"\u00a0"} />
+  <SectionNav links={links} />
 
   <div class="content container" id="round" hidden>
     <a href="/" class="back">← All rounds</a>
@@ -15,20 +26,37 @@ import PageSection from "../../../../src/components/PageSection.astro";
       <div id="numbers" class="segmented small"></div>
     </div>
 
-    <PageSection eyebrow="ROUND" title="Round at a Glance" spaced />
-    <div id="stats" class="cards"></div>
+    <div id="winner"></div>
 
-    <PageSection eyebrow="KNOCKOUT" title="Semi-finals & Final" spaced />
-    <div id="knockout"></div>
+    <PageSection id="result" eyebrow="FINAL RESULT" title="Round Standings" spaced />
+    <div id="full"></div>
 
-    <PageSection eyebrow="GROUP STAGE" title="Group Stage" spaced />
+    <PageSection id="standings" eyebrow="GROUP STAGE" title="Standings" spaced />
     <div id="table"></div>
 
-    <PageSection eyebrow="SCHEDULE" title="Matches" spaced />
+    <div id="knockout-block">
+      <PageSection id="finals" eyebrow="KNOCKOUT" title="Semi-finals & Final" spaced />
+      <div id="knockout"></div>
+    </div>
+
+    <PageSection id="bonuses" eyebrow="ROUND BONUSES" title="180s & Checkouts" spaced />
+    <div class="bonus-grid">
+      <div class="panel">
+        <p class="eyebrow">180s</p>
+        <div id="one80s" class="chips"></div>
+      </div>
+      <div class="panel">
+        <p class="eyebrow">HIGHEST CHECKOUT</p>
+        <div id="highest"></div>
+        <ul id="checkouts" class="plain"></ul>
+      </div>
+    </div>
+
+    <PageSection id="schedule" eyebrow="SCHEDULE" title="Matches" spaced />
     <ul id="matches" class="match-list"></ul>
 
-    <div id="manage" hidden>
-      <PageSection eyebrow="SETTINGS" title="Manage Round" spaced />
+    <div id="manage-block" hidden>
+      <PageSection id="manage" eyebrow="SETTINGS" title="Manage Round" spaced />
       <div class="panel">
         <p>Removes the results file and takes this round's bonus points and 180s out of the website files. Commit and push afterwards to update the website.</p>
         <button id="delete" class="btn danger">Delete round and its files</button>
@@ -38,7 +66,7 @@ import PageSection from "../../../../src/components/PageSection.astro";
 </App>
 
 <script>
-  import { $, api, esc, hero, stat, groupTable, knockout, matchLine, slider } from "../lib/ui";
+  import { $, api, esc, hero, groupTable, fullTable, knockout, matchLine, slider, winnerBanner, one80Chips, highestCheckout } from "../lib/ui";
 
   const [season, number] = location.pathname.split("/").slice(-2).map(Number);
 
@@ -66,24 +94,29 @@ import PageSection from "../../../../src/components/PageSection.astro";
 
     const final = round.matches.find((m: any) => m.phase === "final");
     const winner = final ? (final.s1 > final.s2 ? final.p1 : final.p2) : null;
-    const best = Math.max(...round.checkouts.map((c: any) => c[1]), 0);
-    const holders = [...new Set(round.checkouts.filter((c: any) => c[1] === best).map((c: any) => name(c[0])))];
-    const one80s = Object.entries(round.one80s as Record<string, number>);
+    if (winner) $("#winner").innerHTML = winnerBanner(winner, name);
 
-    $("#stats").innerHTML =
-      stat("Winner", esc(winner ? name(winner) : "–")) +
-      stat("Highest checkout", String(best || "–"), holders.join(", ")) +
-      stat("180s", String(one80s.reduce((sum, [, n]) => sum + n, 0)),
-        one80s.map(([p, n]) => `${name(p)} × ${n}`).join(", "));
+    const best = Math.max(...round.checkouts.map((c: any) => c[1]), 0);
+    const holders = [...new Set<string>(round.checkouts.filter((c: any) => c[1] === best).map((c: any) => c[0]))];
+    $("#one80s").innerHTML = one80Chips(round.table.map((row: any) => row.player_id), round.one80s, name, true);
+    $("#highest").innerHTML = highestCheckout(best || null, holders, name);
+    $("#checkouts").innerHTML = round.checkouts
+      .map(([player, value]: [string, number]) => `<li><b>${value}</b> ${esc(name(player))}</li>`)
+      .join("");
 
     $("#knockout").innerHTML = knockout(round.matches, name);
     $("#table").innerHTML = groupTable(round.table, name);
+    $("#full").innerHTML = fullTable(round.full, name);
     $("#matches").innerHTML = round.matches
       .map((m: any) => `<li>${matchLine(m, name, m.phase)}</li>`)
       .join("");
     $("#round").hidden = false;
 
-    $("#manage").hidden = !round.newest;
+    const knockoutPlayed = round.matches.some((m: any) => m.phase !== "group");
+    $("#knockout-block").hidden = !knockoutPlayed;
+    $("#manage-block").hidden = !round.newest;
+    $(`.section-nav a[href="#manage"]`).hidden = !round.newest;
+    $(`.section-nav a[href="#finals"]`).hidden = !knockoutPlayed;
     $("#delete").addEventListener("click", async () => {
       if (!confirm(`Delete round ${number} of ${season} and undo its changes to the website files?`)) return;
       const { warnings } = await api(`/history/${season}/${number}`, "DELETE");
@@ -96,5 +129,6 @@ import PageSection from "../../../../src/components/PageSection.astro";
       slider(bar, (item) => (location.href = (item as HTMLAnchorElement).href));
   } catch {
     hero("Round not found", "");
+    $(".section-nav").hidden = true;
   }
 </script>

@@ -24,7 +24,8 @@ app in `app/` serves it and holds the round logic.
 
 1. `git pull`, so earlier rounds and the round number are up to date.
 2. **New round:** pick the players, boards and match lengths.
-3. Enter each result on its board. 180s and checkouts have their own panel.
+3. Enter each result on its board. 180s and checkouts have their own panel;
+   enter them before the final's result, as a finished round locks them.
 4. Semi-finals and final appear when the matches before them are done.
 5. **Export**, check the changed files, then commit and push to `main`.
 6. Optionally, **Delete from local database**. The exported round stays
@@ -32,13 +33,14 @@ app in `app/` serves it and holds the round logic.
 
 ## Running the matches
 
-- **Suggested Matches** favours those who have played the fewest matches. Pick
+- **Suggested Matches** favours those who have played the fewest matches, and
+  refills as matches start (some may then share a player, so you choose one). Pick
   a board to start on (the recommended one is in black) and the match moves
   **On the Boards**, where you enter its result. **Skip** suggests another.
 - Any unplayed match can be started on any board, or its result entered, from
   the **Matches** list (**Start / Enter**). A match in play is never
   bumped: taken boards and busy players can't be picked. **Not playing** puts a started match back.
-- **Late or leaving player** reschedules the unplayed matches. Matches in play
+- Adding or removing a late or leaving player (**Manage Round**) reschedules the unplayed matches. Matches in play
   stay (group stage only).
 
 ## Deleting a round

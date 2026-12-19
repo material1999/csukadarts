@@ -7,7 +7,8 @@ import datetime
 from urllib.parse import urlsplit
 
 from fastapi import FastAPI, Request
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
+from fastapi.responses import (
+    FileResponse, HTMLResponse, JSONResponse, PlainTextResponse)
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
@@ -55,14 +56,19 @@ def bad_request(request: Request, error: Exception):
 # Pages
 # -------------------------
 
-def page(name):
+def page(name, heading=None):
     path = WEB_DIST / name / "index.html"
     if not path.exists():
         return PlainTextResponse(
             "The interface is not built yet. Start the app with "
             "start.command or start.bat.", status_code=503)
     # always fetch the newest build
-    return FileResponse(path, headers={"cache-control": "no-cache"})
+    headers = {"cache-control": "no-cache"}
+    if heading is None:
+        return FileResponse(path, headers=headers)
+    # the header names the round from the start, not only once its data arrives
+    html = path.read_text(encoding="utf-8").replace(">Round</h1>", f">{heading}</h1>")
+    return HTMLResponse(html, headers=headers)
 
 
 @app.get("/")
@@ -77,12 +83,18 @@ def new_page():
 
 @app.get("/round/{round_id}")
 def round_page(round_id: int):
-    return page("round")
+    try:
+        with core.connect() as db:
+            row = core.get_round(db, round_id)
+        heading = f"Round {row['number']} · {row['season']}"
+    except core.RoundError:
+        heading = None
+    return page("round", heading)
 
 
 @app.get("/history/{season}/{number}")
 def history_page(season: int, number: int):
-    return page("history")
+    return page("history", f"Round {number} · {season}")
 
 
 # -------------------------
@@ -119,6 +131,7 @@ def history(season: int, number: int):
     return {
         "season": season, "number": number, "players": repo.players(),
         "newest": repo.past_rounds()[0] == (season, number), **data,
+        "full": repo.full_table(season, number),
     }
 
 
@@ -144,6 +157,7 @@ def snapshot(db, round_id):
         "suggestions": core.suggestions(db, round_id),
         "openBoards": core.open_boards(db, round_id),
         "table": core.group_table(db, round_id),
+        "full": core.full_table(db, round_id),
         "ties": [
             tie for tie in core.level_ties(db, round_id)
             if tie["position"] <= 6 and not tie["resolved"]

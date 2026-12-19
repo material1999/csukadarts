@@ -299,12 +299,13 @@ def calculate_round_group(season, round, matches, tiebreaks=None):
     return standings
 
 
-def calculate_round_results(season, round, matches, bonus_points):
+def calculate_round_results(season, round, matches, bonus_points,
+                            tiebreaks=None):
 
     # -------------------------
     # Group standings
     # -------------------------
-    group_standings = calculate_round_group(season, round, matches)
+    group_standings = calculate_round_group(season, round, matches, tiebreaks)
 
     # Start with group statistics
     results = group_standings.copy()

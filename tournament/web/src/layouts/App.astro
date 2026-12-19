@@ -8,6 +8,7 @@ import "../../../../src/styles/global.css";
 // only for its global .dt-* table styles
 import "../../../../src/components/DataTable.astro";
 import "../styles/app.css";
+import BackToTop from "../../../../src/components/BackToTop.astro";
 
 interface Props {
   title: string;
@@ -59,6 +60,7 @@ const icon = await getImage({ src: logo, width: 64, format: "png" });
       <slot />
     </main>
 
+    <BackToTop />
     <div id="toast" role="alert" hidden></div>
     <script type="application/json" id="avatars" set:html={JSON.stringify(avatars)} />
   </body>

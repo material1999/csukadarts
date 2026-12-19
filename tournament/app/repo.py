@@ -136,6 +136,61 @@ def past_round(season, number):
 # Writing
 # -------------------------
 
+def full_table(season, number, current=None):
+    """
+    The round's final table with its points and the season position after it,
+    calculated by the website's own code. `current` stands in for a round that
+    may not be exported yet: {"matches": [rows], "bonus": [rows], "ties": {}},
+    rows as in the CSV files.
+    """
+    numbers = [n for s, n in past_rounds() if s == season and n <= number]
+    if current:
+        numbers = [n for n in numbers if n != number]
+
+    match_rows = [
+        row for n in numbers for row in read_rows(round_file(season, n))
+    ]
+    bonus_rows = [
+        row for row in read_rows(bonus_file())
+        if int(row["season"]) == season and int(row["round"]) <= number
+        and not (current and int(row["round"]) == number)
+    ]
+    if current:
+        match_rows += current["matches"]
+        bonus_rows += current["bonus"]
+
+    matches, bonus = utils.prepare_data(
+        pd.DataFrame(match_rows),
+        pd.DataFrame(bonus_rows, columns=["season", "round", "player_id", "bonus"]),
+    )
+
+    results = {
+        int(n): utils.calculate_round_results(
+            season, int(n), matches, bonus,
+            current["ties"] if current and n == number else None,
+        )
+        for n in sorted(matches["round"].unique())
+    }
+
+    def season_table(until):
+        table = utils.calculate_season_standings(
+            season, matches, bonus, until_round=until, round_results=results)
+        return {row["player_id"]: row for row in table.to_dict(orient="records")}
+
+    after = season_table(number)
+    before = season_table(number - 1) if min(results) < number else {}
+    leader = max(row["total_points"] for row in after.values())
+
+    table = results[number].to_dict(orient="records")
+    for row in table:
+        standing = after[row["player_id"]]
+        previous = before.get(row["player_id"])
+        row["season_position"] = standing["#"]
+        row["season_move"] = previous["#"] - standing["#"] if previous else None
+        row["season_behind"] = leader - standing["total_points"]
+    return table
+
+
 def write_text(path, text):
     """Replace a file in one step, keeping its line endings."""
     newline = "\n"

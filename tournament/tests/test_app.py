@@ -1,3 +1,4 @@
+import json
 import os
 import shutil
 import tempfile
@@ -128,13 +129,19 @@ class RoundTest(CopyOfRepo):
             self.assertEqual(semis, [(a, self.ids[3]), (b, c)])
             self.play(db, rid, "semi")
             self.play(db, rid, "bronze")
-            self.play(db, rid, "final")
             core.add_180(db, rid, a)
             core.add_180(db, rid, a)
             core.add_checkout(db, rid, b, 80)
             core.add_checkout(db, rid, b, 108)
             core.add_checkout(db, rid, c, 108)
+            self.play(db, rid, "final")
+            number = core.get_round(db, rid)["number"]
+            season = core.get_round(db, rid)["season"]
+            before_export = core.full_table(db, rid)
+            self.assertEqual(before_export[0]["#"], 1)
             core.export_round(db, rid)
+            # the finished round has the same table before and after exporting
+            self.assertEqual(repo.full_table(season, number), before_export)
             first = {p: p.read_text() for p in Path(repo.root()).rglob("*.csv")}
             core.export_round(db, rid)
 
@@ -158,7 +165,10 @@ class RoundTest(CopyOfRepo):
 
         # removing a 180 and exporting again takes it off the career total
         with core.connect() as db:
+            final = core.matches(db, rid)[-1]
+            core.clear_result(db, rid, final["id"])
             core.remove_180(db, rid, a)
+            self.play(db, rid, "final")
             core.export_round(db, rid)
         self.assertEqual(int(self.career()[a]), int(before[a]) + 1)
 
@@ -215,9 +225,11 @@ class RoundTest(CopyOfRepo):
             self.assertFalse(core.finished(db, rid))
 
     def start_all(self, db, rid):
-        for m in core.suggestions(db, rid):
-            core.start_match(db, rid, m["id"], m["board"])
-        return core.live(db, rid)
+        while True:
+            ready = [m for m in core.suggestions(db, rid) if m["board"]]
+            if not ready:
+                return core.live(db, rid)
+            core.start_match(db, rid, ready[0]["id"], ready[0]["board"])
 
     def assert_nobody_twice(self, matches):
         people = [p for m in matches for p in (m["p1"], m["p2"])]
@@ -229,8 +241,7 @@ class RoundTest(CopyOfRepo):
                 rid = core.create_round(
                     db, 2030, count, "2030-01-05", self.ids[:count], boards, seed=1)
                 self.assertFalse(core.live(db, rid))
-                self.assertEqual(
-                    len(core.suggestions(db, rid)), core.boards_used(db, rid))
+                self.assertEqual(len(core.suggestions(db, rid)), boards)
                 while not core.finished(db, rid):
                     on_boards = self.start_all(db, rid)
                     self.assertTrue(on_boards)
@@ -238,8 +249,9 @@ class RoundTest(CopyOfRepo):
                     done = on_boards[-1]
                     legs = {"group": 2, "semi": 3, "final": 4}[done["phase"]]
                     core.set_result(db, rid, done["id"], legs, 0)
-                    self.assert_nobody_twice(
-                        core.live(db, rid) + core.suggestions(db, rid))
+                    playing = core._playing(core.live(db, rid))
+                    for m in core.suggestions(db, rid):
+                        self.assertFalse({m["p1"], m["p2"]} & playing)
 
     def test_fewest_matches_are_suggested_first(self):
         with core.connect() as db:
@@ -287,6 +299,79 @@ class RoundTest(CopyOfRepo):
                     core.start_match(db, rid, match_id, board)
             self.assertEqual(core.matches(db, rid), before)
             core.start_match(db, rid, apart["id"], 2)
+
+    def test_a_new_suggestion_replaces_a_started_match(self):
+        with core.connect() as db:
+            rid = core.create_round(
+                db, 2030, 1, "2030-01-05", self.ids[:7], 3, seed=1)
+            for board in (1, 2, 3):
+                first = core.suggestions(db, rid)[0]
+                core.start_match(db, rid, first["id"], board)
+                after = core.suggestions(db, rid)
+                playing = core._playing(core.live(db, rid))
+                startable = [
+                    m for m in core.matches(db, rid)
+                    if not {m["p1"], m["p2"]} & playing]
+                self.assertEqual(len(after), min(3, len(startable)))
+                for m in after:
+                    self.assertFalse({m["p1"], m["p2"]} & playing)
+            # all boards taken: the last player has nobody to play
+            self.assertEqual(core.suggestions(db, rid), [])
+
+    def test_level_players_are_listed_by_family_name(self):
+        with core.connect() as db:
+            rid = self.new_round(db, count=8)
+            names = core.repo.players()
+            listed = [names[r["player_id"]] for r in core.group_table(db, rid)]
+            self.assertEqual(listed, sorted(listed, key=core._family_name_key))
+
+            # results still come first
+            match = core.matches(db, rid)[0]
+            core.set_result(db, rid, match["id"], 2, 0)
+            table = core.group_table(db, rid)
+            self.assertEqual(table[0]["player_id"], match["p1"])
+            self.assertEqual(table[-1]["player_id"], match["p2"])
+            middle = [names[r["player_id"]] for r in table[1:-1]]
+            self.assertEqual(middle, sorted(middle, key=core._family_name_key))
+
+    def test_full_table_matches_the_website(self):
+        generated = core.repo.results_dir() / "generated" / "results.json"
+        if not generated.exists():
+            generated = Path(__file__).resolve().parents[2] / "public/results/generated/results.json"
+        website = json.loads(generated.read_text())
+        compared = 0
+        for season, number in core.repo.past_rounds():
+            expected = website.get(str(season), {}).get(str(number))
+            if not expected:
+                continue
+            compared += 1
+            table = core.repo.full_table(season, number)
+            season_after = {r["player_id"]: r for r in expected["season_after"]}
+            self.assertEqual(
+                [{k: row[k] for k in expected["results"][0]} for row in table],
+                expected["results"], (season, number))
+            for row in table:
+                after = season_after[row["player_id"]]
+                self.assertEqual(row["season_position"], after["#"])
+                self.assertEqual(row["season_move"], after["move"])
+        self.assertGreater(compared, 5)
+
+    def test_bonuses_are_locked_once_the_round_is_finished(self):
+        with core.connect() as db:
+            rid = self.new_round(db, count=4)
+            player, other = self.ids[:2]
+            core.add_180(db, rid, player)
+            core.add_checkout(db, rid, player, 90)
+            for phase in ("group", "semi", "final"):
+                self.play(db, rid, phase)
+            before = core.bonuses(db, rid)
+            for change, *args in (
+                    (core.add_180, other), (core.remove_180, player),
+                    (core.add_checkout, other, 120),
+                    (core.remove_checkout, before["checkouts"][0]["id"])):
+                with self.assertRaises(core.RoundError):
+                    change(db, rid, *args)
+            self.assertEqual(core.bonuses(db, rid), before)
 
     def test_skip_suggests_another_match(self):
         with core.connect() as db:
@@ -379,11 +464,12 @@ class WebTest(CopyOfRepo):
     def finish_and_export(self):
         rid = self.create()
         with core.connect() as db:
-            for phase in ("group", "semi", "final"):
+            for phase in ("group", "semi"):
                 self.play(db, rid, phase)
             core.add_180(db, rid, self.ids[0])
             core.add_180(db, rid, self.ids[0])
             core.add_checkout(db, rid, self.ids[1], 90)
+            self.play(db, rid, "final")
         self.client.post(f"/api/rounds/{rid}/export")
         return rid
 

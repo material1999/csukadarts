@@ -2,20 +2,27 @@
 import App from "../layouts/App.astro";
 import PageHero from "../../../../src/components/PageHero.astro";
 import PageSection from "../../../../src/components/PageSection.astro";
+import SectionNav from "../../../../src/components/SectionNav.astro";
+
+const links = [
+  { id: "current", label: "Current Rounds" },
+  { id: "earlier", label: "Earlier Rounds" },
+];
 ---
 
 <App title="Tournament Nights">
   <PageHero compact title="Tournament Nights" subtitle="Schedule, score and follow a round, then export it to the website." />
+  <SectionNav links={links} />
 
   <section class="content container">
     <div id="local-block" hidden>
-      <PageSection eyebrow="ON THIS COMPUTER" title="Current Rounds">
+      <PageSection id="current" eyebrow="ON THIS COMPUTER" title="Current Rounds">
         <a slot="actions" class="btn" href="/new">New round</a>
       </PageSection>
       <div id="local" class="cards"></div>
     </div>
 
-    <PageSection eyebrow="HISTORY" title="Earlier Rounds" spaced>
+    <PageSection id="earlier" eyebrow="HISTORY" title="Earlier Rounds" spaced>
       <div slot="actions" id="seasons" class="segmented"></div>
     </PageSection>
     <div id="past" class="cards"></div>
