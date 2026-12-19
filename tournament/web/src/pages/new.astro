@@ -138,7 +138,7 @@ import PageSection from "../../../../src/components/PageSection.astro";
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const data = new FormData(form);
-    const button = form.querySelector<HTMLButtonElement>("button")!;
+    const button = form.querySelector<HTMLButtonElement>("button.big")!;
     button.disabled = true;
     button.textContent = "Scheduling…";
     try {
