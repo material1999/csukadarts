@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:tournament": "astro build --root tournament/web",
     "preview": "astro preview",
     "astro": "astro"
   },

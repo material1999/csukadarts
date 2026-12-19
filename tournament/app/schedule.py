@@ -11,9 +11,12 @@ from collections import defaultdict
 from itertools import permutations
 
 
-def active_boards(player_count, boards, markers):
-    """Boards that can run at the same time."""
-    per_board = 3 if markers else 2
+def active_boards(player_count, boards, markers, self_marking=False):
+    """
+    Boards that can run at the same time. A board needs a marker as well as
+    two players, unless players may mark their own match.
+    """
+    per_board = 3 if markers and not self_marking else 2
     return max(1, min(boards, player_count // per_board))
 
 
@@ -180,7 +183,8 @@ def _assign_markers(turns, players, start, rng):
 
 
 def generate(pairs, players, boards, markers=True,
-             board_start=None, marker_start=None, seed=None):
+             board_start=None, marker_start=None, seed=None,
+             self_marking=False):
     """
     Returns [[{"p1", "p2", "board", "marker"}, ...], ...] (one list per turn).
     """
@@ -188,7 +192,7 @@ def generate(pairs, players, boards, markers=True,
         return []
 
     rng = random.Random(seed)
-    limit = active_boards(len(players), boards, markers)
+    limit = active_boards(len(players), boards, markers, self_marking)
 
     slots = _assign_boards(
         _order_matches(pairs, limit, rng), limit, board_start or {}, rng)
@@ -203,13 +207,24 @@ def generate(pairs, players, boards, markers=True,
     )
 
     schedule = []
+    self_marked = defaultdict(int)
     for turn, turn_boards, turn_markers in zip(turns, board_choice, marker_choice):
+        # with too few free players, share out who has to mark their own match
+        order = list(range(len(turn)))
+        if markers and len(turn_markers) < len(turn):
+            rng.shuffle(order)
+            order.sort(key=lambda i: -sum(self_marked[p] for p in turn[i]))
+            for i in order[len(turn_markers):]:
+                for player in turn[i]:
+                    self_marked[player] += 1
+        marker_of = dict(zip(order, turn_markers))
+
         matches = [
             {
                 "p1": a,
                 "p2": b,
                 "board": turn_boards[i],
-                "marker": turn_markers[i] if i < len(turn_markers) else None,
+                "marker": marker_of.get(i),
             }
             for i, (a, b) in enumerate(turn)
         ]

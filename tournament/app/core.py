@@ -25,6 +25,8 @@ CREATE TABLE IF NOT EXISTS rounds (
     final_legs INTEGER NOT NULL,
     bronze INTEGER NOT NULL,
     markers INTEGER NOT NULL,
+    self_marking INTEGER NOT NULL DEFAULT 0,
+    bronze_legs INTEGER NOT NULL DEFAULT 0,
     UNIQUE (season, number)
 );
 CREATE TABLE IF NOT EXISTS round_players (
@@ -76,6 +78,12 @@ def connect():
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA foreign_keys = ON")
     db.executescript(SCHEMA)
+    # add the settings that older databases don't have yet
+    columns = [r["name"] for r in db.execute("PRAGMA table_info(rounds)")]
+    for column in ("self_marking", "bronze_legs"):
+        if column not in columns:
+            db.execute(
+                f"ALTER TABLE rounds ADD COLUMN {column} INTEGER NOT NULL DEFAULT 0")
     try:
         with db:
             yield db
@@ -288,15 +296,17 @@ def finished(db, round_id):
 
 def create_round(db, season, number, date, player_ids, boards,
                  group_legs=2, semi_legs=3, final_legs=4,
-                 bronze=False, markers=True, seed=None):
+                 bronze=False, markers=True, seed=None, self_marking=False, bronze_legs=None):
     player_ids = list(dict.fromkeys(player_ids))
     known = repo.players()
+    if bronze_legs is None:
+        bronze_legs = semi_legs
 
     if len(player_ids) < 4:
         raise RoundError("Select at least 4 players (two semi-finals).")
     if any(player not in known for player in player_ids):
         raise RoundError("Every player must be listed in player_bio.csv.")
-    if boards < 1 or number < 1 or min(group_legs, semi_legs, final_legs) < 1:
+    if boards < 1 or number < 1 or min(group_legs, semi_legs, final_legs, bronze_legs) < 1:
         raise RoundError("Boards, round number and legs must be at least 1.")
 
     try:
@@ -314,10 +324,11 @@ def create_round(db, season, number, date, player_ids, boards,
 
     round_id = db.execute(
         "INSERT INTO rounds (season, number, date, boards, group_legs,"
-        " semi_legs, final_legs, bronze, markers)"
-        " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        " semi_legs, final_legs, bronze, markers, self_marking, bronze_legs)"
+        " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         (season, number, date, boards, group_legs, semi_legs, final_legs,
-         int(bronze), int(markers)),
+         int(bronze), int(markers), int(markers and self_marking),
+         bronze_legs),
     ).lastrowid
 
     db.executemany(
@@ -353,6 +364,7 @@ def _schedule_group(db, round_id, seed=None):
         active,
         round_row["boards"],
         markers=bool(round_row["markers"]),
+        self_marking=bool(round_row["self_marking"]),
         board_start=board_start,
         marker_start=marker_start,
         seed=seed,
@@ -407,10 +419,10 @@ def set_result(db, round_id, match_id, s1, s2):
     round_row = get_round(db, round_id)
     match = _get_match(db, round_id, match_id)
     phase = match["phase"]
-    target = round_row[{
-        "group": "group_legs", "semi": "semi_legs",
-        "bronze": "semi_legs", "final": "final_legs",
-    }[phase]]
+    target = round_row[f"{phase}_legs"]
+    # rounds created before the bronze match had its own length
+    if not target:
+        target = round_row["semi_legs"]
 
     if max(s1, s2) != target or min(s1, s2) < 0 or s1 == s2:
         raise RoundError(f"The winner of this match needs exactly {target} legs.")
@@ -487,7 +499,8 @@ def _add_knockout(db, round_id, phase, pairs):
     playing = {player for pair in pairs for player in pair}
     together = (
         len(pairs) > 1 and round_row["boards"] >= len(pairs)
-        and (not round_row["markers"] or len(set(active) - playing) >= len(pairs))
+        and (not round_row["markers"] or round_row["self_marking"]
+             or len(set(active) - playing) >= len(pairs))
     )
 
     used = set()
@@ -608,6 +621,79 @@ def _add_bonus(db, round_id, player_id, value):
 
 def delete_round(db, round_id):
     db.execute("DELETE FROM rounds WHERE id = ?", (round_id,))
+
+
+def remove_exported(season, number):
+    """
+    Take a round out of the website files: its results file, its bonus and
+    tie-break rows, and the 180s it added to the career totals.
+    Returns (changed files, warnings).
+    """
+    added = {}
+    had_bonuses = False
+    for row in repo.read_rows(repo.bonus_file()):
+        if (int(row["season"]), int(row["round"])) == (season, number):
+            had_bonuses = True
+            if int(row["bonus"]) == 180:
+                added[row["player_id"]] = added.get(row["player_id"], 0) - 1
+
+    changed, warnings = [], []
+    if added:
+        for player in repo.add_career_180s(added):
+            warnings.append(
+                f"{player}: career_180s is not a number, left unchanged."
+            )
+        changed.append(repo.bio_file())
+
+    if had_bonuses:
+        repo.replace_round_rows(
+            repo.bonus_file(), ["season", "round", "player_id", "bonus"],
+            season, number, [],
+        )
+        changed.append(repo.bonus_file())
+
+    if any(
+        (int(row["season"]), int(row["round"])) == (season, number)
+        for row in repo.read_rows(repo.tiebreak_file())
+    ):
+        repo.replace_round_rows(
+            repo.tiebreak_file(), ["season", "round", "player_id", "rank"],
+            season, number, [],
+        )
+        if not repo.read_rows(repo.tiebreak_file()):
+            repo.tiebreak_file().unlink()
+        changed.append(repo.tiebreak_file())
+
+    results = repo.round_file(season, number)
+    if results.exists():
+        results.unlink()
+        changed.append(results)
+
+    return [str(path.relative_to(repo.root())) for path in changed], warnings
+
+
+def delete_round_and_files(db, round_id):
+    """Delete a round completely, undoing its export if there was one."""
+    row = get_round(db, round_id)
+    existing = repo.round_date(row["season"], row["number"])
+    delete_round(db, round_id)
+    # a results file with another date belongs to a different round
+    if existing not in (None, row["date"]):
+        return [], []
+    return remove_exported(row["season"], row["number"])
+
+
+def delete_past_round(db, season, number):
+    """
+    Delete an exported round that is no longer (or never was) in the local
+    database. Only the newest one, so the history can't get holes.
+    """
+    if repo.past_rounds()[:1] != [(season, number)]:
+        raise RoundError("Only the newest round can be deleted.")
+    db.execute(
+        "DELETE FROM rounds WHERE season = ? AND number = ?", (season, number)
+    )
+    return remove_exported(season, number)
 
 
 # -------------------------

@@ -1,0 +1,65 @@
+---
+/**
+ * Same look as the website: its global styles, table styles and pictures.
+ */
+import { Image, getImage } from "astro:assets";
+import logo from "../../../../src/assets/favicon.png";
+import "../../../../src/styles/global.css";
+// only for its global .dt-* table styles
+import "../../../../src/components/DataTable.astro";
+import "../styles/app.css";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+
+const files = import.meta.glob<ImageMetadata>(
+  "../../../../src/assets/players/avatar/*.jpg",
+  { eager: true, import: "default" }
+);
+
+const avatars = Object.fromEntries(
+  await Promise.all(
+    Object.entries(files).map(async ([file, src]) => [
+      file.split("/").pop()!.replace(".jpg", ""),
+      (await getImage({ src, width: 72, height: 72, format: "webp" })).src,
+    ])
+  )
+);
+
+const icon = await getImage({ src: logo, width: 64, format: "png" });
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | Csuka Utca Invitational Masters</title>
+    <link rel="icon" type="image/png" href={icon.src} />
+  </head>
+
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a href="/" class="logo">
+          <Image src={logo} alt="" width={84} class="logo-icon" loading="eager" />
+          <div class="logo-text">CSUKA UTCA<span>INVITATIONAL MASTERS</span></div>
+        </a>
+        <nav>
+          <a href="/" class="nav-link">Rounds</a>
+          <a href="/new" class="nav-link">New Round</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <div id="toast" role="alert" hidden></div>
+    <script type="application/json" id="avatars" set:html={JSON.stringify(avatars)} />
+  </body>
+</html>

@@ -1,0 +1,59 @@
+---
+import App from "../layouts/App.astro";
+import PageHero from "../../../../src/components/PageHero.astro";
+import PageSection from "../../../../src/components/PageSection.astro";
+---
+
+<App title="Tournament Nights">
+  <PageHero compact title="Tournament Nights" subtitle="Schedule, score and follow a round, then export it to the website." />
+
+  <section class="content container">
+    <div id="local-block" hidden>
+      <PageSection eyebrow="ON THIS COMPUTER" title="Current Rounds">
+        <a slot="actions" class="btn" href="/new">New round</a>
+      </PageSection>
+      <div id="local" class="cards"></div>
+    </div>
+
+    <PageSection eyebrow="HISTORY" title="Earlier Rounds" spaced>
+      <div slot="actions" id="seasons" class="segmented"></div>
+    </PageSection>
+    <div id="past" class="cards"></div>
+  </section>
+</App>
+
+<script>
+  import { $, api, esc, slider } from "../lib/ui";
+
+  const card = (href: string, title: string, detail: string) =>
+    `<a class="stat-card linked" href="${href}"><span class="stat-label">${esc(detail)}</span><strong>${esc(title)}</strong></a>`;
+
+  const state = await api("/state");
+
+  $("#local-block").hidden = false;
+  $("#local").innerHTML = state.rounds.length
+    ? state.rounds
+        .map((r: any) =>
+          card(`/round/${r.id}`, `Round ${r.number}`, `${r.date} · ${r.finished ? "finished" : "in progress"}`)
+        )
+        .join("")
+    : `<p class="empty">No rounds in progress.</p>`;
+
+  const local = new Set(state.rounds.map((r: any) => `${r.season}-${r.number}`));
+  const past = state.past.filter((r: any) => !local.has(`${r.season}-${r.number}`));
+  const seasons = [...new Set<number>(past.map((r: any) => r.season))];
+
+  function show(season: number) {
+    $("#past").innerHTML = past
+      .filter((r: any) => r.season === season)
+      .map((r: any) => card(`/history/${r.season}/${r.number}`, `Round ${r.number}`, r.date))
+      .join("");
+  }
+
+  $("#seasons").innerHTML = seasons
+    .map((s, i) => `<button class="${i ? "" : "active"}" data-season="${s}">${s}</button>`)
+    .join("");
+  slider($("#seasons"), (item) => show(Number(item.dataset.season)));
+
+  show(seasons[0]);
+</script>

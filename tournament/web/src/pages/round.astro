@@ -1,0 +1,293 @@
+---
+import App from "../layouts/App.astro";
+import PageHero from "../../../../src/components/PageHero.astro";
+import PageSection from "../../../../src/components/PageSection.astro";
+---
+
+<App title="Round">
+  <PageHero compact title="Round" subtitle=" " />
+
+  <div class="content container" id="round" hidden>
+    <a href="/" class="back">← All rounds</a>
+
+    <div id="notices"></div>
+
+    <div id="boards-block">
+      <PageSection eyebrow="NOW PLAYING" title="On the Boards">
+        <span slot="actions" id="progress" class="eyebrow"></span>
+      </PageSection>
+      <div id="boards" class="boards"></div>
+    </div>
+
+    <PageSection eyebrow="GROUP STAGE" title="Standings" spaced />
+    <div id="table"></div>
+
+    <PageSection eyebrow="ROUND BONUSES" title="180s & Checkouts" spaced />
+    <div class="bonus-grid">
+      <div class="panel">
+        <p class="eyebrow">180s</p>
+        <div id="one80s" class="chips"></div>
+      </div>
+      <div class="panel">
+        <p class="eyebrow">HIGHEST CHECKOUT</p>
+        <div id="highest"></div>
+        <form id="checkout" class="fields">
+          <select name="player" required aria-label="Player"></select>
+          <input type="number" name="value" min="2" max="170" placeholder="Checkout" required aria-label="Checkout" />
+          <button class="btn">Add</button>
+        </form>
+        <ul id="checkouts" class="plain"></ul>
+      </div>
+    </div>
+
+    <div id="knockout-block">
+      <PageSection eyebrow="KNOCKOUT" title="Semi-finals & Final" spaced />
+      <div id="knockout"></div>
+    </div>
+
+    <PageSection eyebrow="SCHEDULE" title="Matches" spaced />
+    <ul id="matches" class="match-list"></ul>
+
+    <PageSection eyebrow="SETTINGS" title="Manage Round" spaced />
+    <div class="panel">
+      <div id="players-block" class="fields">
+        <select id="late" aria-label="Late player"></select>
+        <button class="btn ghost" data-action="add-player">Add player</button>
+        <select id="leaving" aria-label="Leaving player"></select>
+        <button class="btn ghost" data-action="remove-player">Remove player</button>
+      </div>
+      <button class="btn danger" data-action="delete">Delete round</button>
+    </div>
+  </div>
+</App>
+
+<script>
+  import { $, api, avatar, esc, hero, groupTable, knockout, matchLine } from "../lib/ui";
+
+  const base = `/rounds/${location.pathname.split("/").pop()}`;
+  let state: any;
+  let exported: any; // files written by the last export
+  let busy = false;
+  const open = new Set<string>(); // matches opened for editing
+
+  const name = (id: string) => state.names[id] ?? id;
+
+  const options = (ids: string[], placeholder: string, chosen?: string) =>
+    `<option value="">${placeholder}</option>` +
+    ids.map((id) => `<option value="${esc(id)}" ${id === chosen ? "selected" : ""}>${esc(name(id))}</option>`).join("");
+
+  function scoreButtons(m: any) {
+    const r = state.round;
+    const target = { group: r.group_legs, semi: r.semi_legs, bronze: r.bronze_legs || r.semi_legs, final: r.final_legs }[m.phase as "group"];
+    const button = (s1: number, s2: number) =>
+      `<button class="score-btn" data-action="result" data-match="${m.id}" data-s1="${s1}" data-s2="${s2}" title="${esc(name(s1 > s2 ? m.p1 : m.p2))} wins">${s1}–${s2}</button>`;
+    const range = [...Array(target).keys()];
+    return `<div class="scores">
+      <div>${range.map((n) => button(target, n)).join("")}</div>
+      <div>${range.reverse().map((n) => button(n, target)).join("")}</div>
+    </div>`;
+  }
+
+  const markerSelect = (m: any) =>
+    state.round.markers
+      ? `<label class="marker">Marker <select data-marker="${m.id}">${options(
+          state.players.filter((p: string) => p !== m.p1 && p !== m.p2), "Players themselves", m.marker)}</select></label>`
+      : "";
+
+  const markedBy = (m: any) =>
+    m.marker ? `marker ${name(m.marker)}` : state.round.markers ? "players mark" : "";
+
+  function draw() {
+    const { round, bonus, matches } = state;
+    const group = matches.filter((m: any) => m.phase === "group");
+    const played = group.filter((m: any) => m.s1 !== null).length;
+    const ko = matches.filter((m: any) => m.phase !== "group");
+
+    document.title = `Round ${round.number} · ${round.season}`;
+    hero(`Round ${round.number} · ${round.season}`,
+      `${round.date} · ${state.active.length} players · ${state.boardsUsed} boards`);
+    $("#progress").textContent = `GROUP MATCHES ${played}/${group.length}`;
+
+    // ---- notices: warnings, ties, result and export ---------------
+    let notices = "";
+    if (state.boardsUsed < round.boards)
+      notices += `<p class="note">Only ${state.boardsUsed} of ${round.boards} boards can run at once with ${state.active.length} players${round.markers ? " and markers" : ""}.</p>`;
+
+    for (const row of state.table)
+      if (!row.active && row["#"] <= 6)
+        notices += `<p class="note">${esc(name(row.player_id))} left but is in the top 6 of the group. Check the website's points for this round after export.</p>`;
+
+    if (played === group.length)
+      state.ties.forEach((tie: any, index: number) => {
+        notices += `<form class="panel highlight" data-tie="${index}">
+          <p class="eyebrow">LEVEL ON EVERYTHING: WHO RANKS HIGHER?</p>
+          <div class="fields">${tie.players.map((p: string) => `
+            <label>${esc(name(p))}<select name="${esc(p)}" required><option value="">place…</option>
+              ${tie.players.map((_: string, i: number) => `<option value="${i + 1}">${tie.position + i}.</option>`).join("")}
+            </select></label>`).join("")}
+            <button class="btn">Save order</button></div></form>`;
+      });
+
+    if (state.finished) {
+      const final = ko.find((m: any) => m.phase === "final");
+      const winner = final.s1 > final.s2 ? final.p1 : final.p2;
+      notices += `<div class="winner">
+        ${avatar(winner, "winner-avatar")}
+        <div><p class="eyebrow">ROUND WINNER</p><h2>${esc(name(winner))}</h2></div>
+        <button class="btn light" data-action="export">${state.exported ? "Export again" : "Export to website files"}</button>
+      </div>`;
+
+      if (state.exported)
+        notices += `<div class="panel highlight">
+          <p class="eyebrow">EXPORTED</p>
+          ${exported ? `<ul>${exported.files.map((f: string) => `<li><code>${esc(f)}</code></li>`).join("")}</ul>
+            ${exported.warnings.map((w: string) => `<p class="note">${esc(w)}</p>`).join("")}` : ""}
+          <p>Check the files, then commit and push to <code>main</code>. After that you can delete the round from the local database; it stays listed under earlier rounds.</p>
+          <button class="btn danger" data-action="delete-exported">Delete from local database</button>
+        </div>`;
+    }
+    $("#notices").innerHTML = notices;
+
+    // ---- boards ----------------------------------------------------
+    $("#boards-block").hidden = !state.queue.length;
+    $("#boards").innerHTML = state.queue.map((entry: any) => {
+      const m = entry.match;
+      const side = (id: string) => `<div class="versus-player">${avatar(id, "big-avatar")}<b>${esc(name(id))}</b></div>`;
+      const next = entry.next
+        ? `<p class="card-note">Next: ${esc(name(entry.next.p1))} vs ${esc(name(entry.next.p2))}${markedBy(entry.next) ? ` · ${esc(markedBy(entry.next))}` : ""}</p>`
+        : "";
+      return `<article class="board ${entry.waiting_for.length ? "waiting" : ""}">
+        <header><span>BOARD ${entry.board}</span><span>${entry.waiting_for.length
+          ? `WAITING FOR ${esc(entry.waiting_for.map(name).join(", "))}`
+          : m.phase.toUpperCase()}</span></header>
+        <div class="board-body">
+          <div class="versus">${side(m.p1)}<span>VS</span>${side(m.p2)}</div>
+          ${scoreButtons(m)}
+          ${markerSelect(m)}
+          ${next}
+        </div>
+      </article>`;
+    }).join("");
+
+    $("#table").innerHTML = groupTable(state.table, name);
+
+    // ---- bonuses ---------------------------------------------------
+    $("#one80s").innerHTML = state.players.map((p: string) => {
+      const count = bonus.one80s[p];
+      return `<span class="chip ${count ? "has" : ""}">
+        <button data-action="180" data-player="${esc(p)}" title="Add a 180">${avatar(p, "small-avatar")}${esc(name(p))}${count ? `<b>× ${count}</b>` : ""}</button>
+        ${count ? `<button data-action="180-undo" data-player="${esc(p)}" aria-label="Remove one 180 of ${esc(name(p))}">−</button>` : ""}
+      </span>`;
+    }).join("");
+
+    $("#highest").innerHTML = bonus.highest
+      ? `<strong class="highest">${bonus.highest}</strong> <span>${esc(bonus.holders.map(name).join(", "))}</span>`
+      : `<strong class="highest">–</strong>`;
+    $("#checkout select").innerHTML = options(state.players, "Player…");
+    $("#checkouts").innerHTML = [...bonus.checkouts].reverse().map((c: any) =>
+      `<li><b>${c.value}</b> ${esc(name(c.player_id))}
+        <button data-action="checkout-remove" data-id="${c.id}" aria-label="Remove checkout">−</button></li>`
+    ).join("");
+
+    // ---- knockout and all matches ----------------------------------
+    $("#knockout-block").hidden = !ko.length;
+    $("#knockout").innerHTML = knockout(matches, name);
+
+    $("#matches").innerHTML = matches.map((m: any) => {
+      const key = String(m.id);
+      const tag = `${m.phase === "group" ? "#" + m.turn : m.phase} · B${m.board}`;
+      const extra = `
+        <span class="marked">${esc(markedBy(m).replace(/^./, (c) => c.toUpperCase()))}</span>
+        <button class="edit" data-action="toggle" data-match="${key}">${open.has(key) ? "Close" : m.s1 === null ? "Enter" : "Edit"}</button>
+        ${open.has(key) ? `<div class="editor">${scoreButtons(m)}${m.s1 === null
+          ? markerSelect(m)
+          : `<button class="btn ghost" data-action="clear" data-match="${key}">Clear result</button>`}</div>` : ""}`;
+      return `<li>${matchLine(m, name, tag, extra)}</li>`;
+    }).join("");
+
+    // ---- manage ----------------------------------------------------
+    $("#players-block").hidden = ko.length > 0;
+    $("#late").innerHTML = options(Object.keys(state.names).filter((p) => !state.active.includes(p)), "Late player…");
+    $("#leaving").innerHTML = options(state.active, "Player leaving…");
+
+    $("[data-action=delete]").textContent = state.exported
+      ? "Delete round and undo export"
+      : "Delete round";
+
+    $("#round").hidden = false;
+  }
+
+  /** Send one change and redraw with the answer. */
+  async function send(path: string, method = "POST", body?: unknown) {
+    if (busy) return;
+    busy = true;
+    try {
+      state = await api(base + path, method, body);
+      if (state.files) exported = state;
+      draw();
+    } catch {
+      draw(); // the message is already shown
+    } finally {
+      busy = false;
+    }
+  }
+
+  async function remove(question: string, path = base) {
+    if (!confirm(question)) return;
+    const { next, warnings = [] } = await api(path, "DELETE");
+    if (warnings.length) alert(warnings.join("\n"));
+    location.href = next;
+  }
+
+  $("#round").addEventListener("click", (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-action]");
+    if (!button) return;
+    const { action, match, s1, s2, player, id } = button.dataset;
+
+    if (action === "result") {
+      open.delete(match!);
+      send(`/matches/${match}/result`, "POST", { s1, s2 });
+    } else if (action === "clear") send(`/matches/${match}/clear`);
+    else if (action === "toggle") {
+      open.has(match!) ? open.delete(match!) : open.add(match!);
+      draw();
+    } else if (action === "180") send("/180", "POST", { player });
+    else if (action === "180-undo") send("/180", "POST", { player, undo: true });
+    else if (action === "checkout-remove") send(`/checkouts/${id}`, "DELETE");
+    else if (action === "export") send("/export");
+    else if (action === "add-player" || action === "remove-player") {
+      const add = action === "add-player";
+      const chosen = $<HTMLSelectElement>(add ? "#late" : "#leaving").value;
+      if (chosen && confirm(`${add ? "Add" : "Remove"} ${name(chosen)} and reschedule the unplayed matches?`))
+        send("/players", "POST", add ? { add: chosen } : { remove: chosen });
+    } else if (action === "delete")
+      remove(state.exported
+        ? "Delete this round completely? Its results file is removed, its bonus points and 180s are taken out of the website files, and it is deleted from this computer. This can't be undone here."
+        : "Delete this round and all its results from this computer? This can't be undone.",
+        `${base}?files=true`);
+    else if (action === "delete-exported")
+      remove("Delete this round from this computer's database? The exported files stay. Changes made since the last export are lost, and you can't export this round again.");
+  });
+
+  $("#round").addEventListener("change", (event) => {
+    const select = event.target as HTMLSelectElement;
+    if (select.dataset.marker)
+      send(`/matches/${select.dataset.marker}/marker`, "POST", { marker: select.value });
+  });
+
+  $("#round").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const form = event.target as HTMLFormElement;
+    const data = Object.fromEntries(new FormData(form));
+    if (form.id === "checkout") {
+      send("/checkouts", "POST", data);
+    } else send("/tie", "POST", { ranks: data });
+  });
+
+  try {
+    state = await api(base);
+    draw();
+  } catch {
+    hero("Round not found", "");
+  }
+</script>

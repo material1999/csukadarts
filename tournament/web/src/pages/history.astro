@@ -1,0 +1,100 @@
+---
+import App from "../layouts/App.astro";
+import PageHero from "../../../../src/components/PageHero.astro";
+import PageSection from "../../../../src/components/PageSection.astro";
+---
+
+<App title="Round History">
+  <PageHero compact title="Round" subtitle=" " />
+
+  <div class="content container" id="round" hidden>
+    <a href="/" class="back">← All rounds</a>
+
+    <div class="picker">
+      <div id="seasons" class="segmented"></div>
+      <div id="numbers" class="segmented small"></div>
+    </div>
+
+    <PageSection eyebrow="ROUND" title="Round at a Glance" spaced />
+    <div id="stats" class="cards"></div>
+
+    <PageSection eyebrow="KNOCKOUT" title="Semi-finals & Final" spaced />
+    <div id="knockout"></div>
+
+    <PageSection eyebrow="GROUP STAGE" title="Group Stage" spaced />
+    <div id="table"></div>
+
+    <PageSection eyebrow="SCHEDULE" title="Matches" spaced />
+    <ul id="matches" class="match-list"></ul>
+
+    <div id="manage" hidden>
+      <PageSection eyebrow="SETTINGS" title="Manage Round" spaced />
+      <div class="panel">
+        <p>Removes the results file and takes this round's bonus points and 180s out of the website files. Commit and push afterwards to update the website.</p>
+        <button id="delete" class="btn danger">Delete round and its files</button>
+      </div>
+    </div>
+  </div>
+</App>
+
+<script>
+  import { $, api, esc, hero, stat, groupTable, knockout, matchLine, slider } from "../lib/ui";
+
+  const [season, number] = location.pathname.split("/").slice(-2).map(Number);
+
+  try {
+    const [round, state] = await Promise.all([
+      api(`/history/${season}/${number}`),
+      api("/state"),
+    ]);
+    const name = (id: string) => round.players[id] ?? id;
+
+    document.title = `Round ${number} · ${season}`;
+    hero(`Round ${number} · ${season}`,
+      `${round.date} · ${round.table.length} players · ${round.matches.length} matches`);
+
+    const roundsOf = (s: number) =>
+      state.past.filter((r: any) => r.season === s).map((r: any) => r.number);
+    const link = (s: number, n: number, label: number, active: boolean) =>
+      `<a class="${active ? "active" : ""}" href="/history/${s}/${n}">${label}</a>`;
+    $("#seasons").innerHTML = [...new Set<number>(state.past.map((r: any) => r.season))]
+      .map((s) => link(s, s === season ? number : roundsOf(s)[0], s, s === season))
+      .join("");
+    $("#numbers").innerHTML = roundsOf(season)
+      .map((n: number) => link(season, n, n, n === number))
+      .join("");
+
+    const final = round.matches.find((m: any) => m.phase === "final");
+    const winner = final ? (final.s1 > final.s2 ? final.p1 : final.p2) : null;
+    const best = Math.max(...round.checkouts.map((c: any) => c[1]), 0);
+    const holders = [...new Set(round.checkouts.filter((c: any) => c[1] === best).map((c: any) => name(c[0])))];
+    const one80s = Object.entries(round.one80s as Record<string, number>);
+
+    $("#stats").innerHTML =
+      stat("Winner", esc(winner ? name(winner) : "–")) +
+      stat("Highest checkout", String(best || "–"), holders.join(", ")) +
+      stat("180s", String(one80s.reduce((sum, [, n]) => sum + n, 0)),
+        one80s.map(([p, n]) => `${name(p)} × ${n}`).join(", "));
+
+    $("#knockout").innerHTML = knockout(round.matches, name);
+    $("#table").innerHTML = groupTable(round.table, name);
+    $("#matches").innerHTML = round.matches
+      .map((m: any) => `<li>${matchLine(m, name, m.phase)}</li>`)
+      .join("");
+    $("#round").hidden = false;
+
+    $("#manage").hidden = !round.newest;
+    $("#delete").addEventListener("click", async () => {
+      if (!confirm(`Delete round ${number} of ${season} and undo its changes to the website files?`)) return;
+      const { warnings } = await api(`/history/${season}/${number}`, "DELETE");
+      if (warnings.length) alert(warnings.join("\n"));
+      location.href = "/";
+    });
+
+    // after the page is shown, so that the segments have a size
+    for (const bar of [$("#seasons"), $("#numbers")])
+      slider(bar, (item) => (location.href = (item as HTMLAnchorElement).href));
+  } catch {
+    hero("Round not found", "");
+  }
+</script>

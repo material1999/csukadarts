@@ -9,9 +9,16 @@ part of the website build and is only reachable from this computer.
 - **macOS:** double-click `start.command`.
 - **Windows:** double-click `start.bat`.
 
-The browser opens at http://127.0.0.1:8765. You need either
-[uv](https://docs.astral.sh/uv/) or Python 3.11+. The first start downloads
-the packages, so it needs internet; later starts work offline.
+The browser opens at http://127.0.0.1:8765. You need Node.js 22.12+ and
+either [uv](https://docs.astral.sh/uv/) or Python 3.11+. The first start
+downloads the packages, so it needs internet; later starts work offline.
+
+## The interface
+
+`web/` is a small Astro project that uses the website's styles, components and
+avatars, so it follows the site's look. It is rebuilt at start when those
+change; by hand: `npm run build:tournament` in the repository root. The Python
+app in `app/` serves it and holds the round logic.
 
 ## A round
 
@@ -22,6 +29,19 @@ the packages, so it needs internet; later starts work offline.
 5. **Export**, check the changed files, then commit and push to `main`.
 6. Optionally, **Delete from local database**. The exported round stays
    browsable, read from the files.
+
+## Deleting a round
+
+- **Delete from local database** (after export) keeps the website files.
+- **Delete round** removes it from the app and, if it was exported, also
+  deletes its results file and takes its bonus points and 180s back out.
+- The newest round can be deleted the same way from its history page.
+
+## Markers
+
+Each match gets a scheduled marker who counts and writes. With **self-marking**
+on (the default) and fewer than 3 players per board, all boards still run and the players mark their
+own match where nobody is free.
 
 ## Good to know
 

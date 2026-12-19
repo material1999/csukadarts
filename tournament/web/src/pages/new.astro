@@ -1,0 +1,155 @@
+---
+import App from "../layouts/App.astro";
+import PageHero from "../../../../src/components/PageHero.astro";
+import PageSection from "../../../../src/components/PageSection.astro";
+---
+
+<App title="New Round">
+  <PageHero compact title="New Round" subtitle="Pick the players and set up the boards." />
+
+  <form id="form" class="content container">
+    <a href="/" class="back">← All rounds</a>
+
+    <PageSection eyebrow="LINE-UP" title="Players">
+      <span slot="actions" id="count" class="eyebrow">0 SELECTED</span>
+    </PageSection>
+    <div id="players" class="player-picks"></div>
+
+    <PageSection eyebrow="SETUP" title="Boards & Format" spaced />
+    <div class="setup">
+      <div class="panel">
+        <p class="eyebrow">ROUND</p>
+        <label class="row">Date <input type="date" name="date" required /></label>
+          <div class="row">
+            <span id="number-label">Round number</span>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="Less: Round number">−</button>
+              <input type="number" name="number" value="1" min="1" required aria-labelledby="number-label" />
+              <button type="button" data-step="1" aria-label="More: Round number">+</button>
+            </div>
+          </div>
+      </div>
+
+      <div class="panel">
+        <p class="eyebrow">BOARDS</p>
+          <div class="row">
+            <span id="boards-label">Boards</span>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="Less: Boards">−</button>
+              <input type="number" name="boards" value="3" min="1" max="8" required aria-labelledby="boards-label" />
+              <button type="button" data-step="1" aria-label="More: Boards">+</button>
+            </div>
+          </div>
+        <label class="row">
+          <span>Markers<small>Someone else counts and writes</small></span>
+          <input type="checkbox" role="switch" name="markers" checked />
+        </label>
+        <label class="row">
+          <span>Self-marking<small>Fill all boards; players mark when nobody is free</small></span>
+          <input type="checkbox" role="switch" name="self_marking" checked />
+        </label>
+        <label class="row">
+          <span>Bronze match<small>Play off for 3rd place</small></span>
+          <input type="checkbox" role="switch" name="bronze" />
+        </label>
+      </div>
+
+      <div class="panel">
+        <p class="eyebrow">LEGS TO WIN</p>
+          <div class="row">
+            <span id="group_legs-label">Group</span>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="Less: Group">−</button>
+              <input type="number" name="group_legs" value="2" min="1" required aria-labelledby="group_legs-label" />
+              <button type="button" data-step="1" aria-label="More: Group">+</button>
+            </div>
+          </div>
+          <div class="row">
+            <span id="semi_legs-label">Semi-finals</span>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="Less: Semi-finals">−</button>
+              <input type="number" name="semi_legs" value="3" min="1" required aria-labelledby="semi_legs-label" />
+              <button type="button" data-step="1" aria-label="More: Semi-finals">+</button>
+            </div>
+          </div>
+          <div class="row" id="bronze-legs" hidden>
+            <span id="bronze_legs-label">Bronze match</span>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="Less: Bronze match">−</button>
+              <input type="number" name="bronze_legs" value="3" min="1" required aria-labelledby="bronze_legs-label" />
+              <button type="button" data-step="1" aria-label="More: Bronze match">+</button>
+            </div>
+          </div>
+          <div class="row">
+            <span id="final_legs-label">Final</span>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="Less: Final">−</button>
+              <input type="number" name="final_legs" value="4" min="1" required aria-labelledby="final_legs-label" />
+              <button type="button" data-step="1" aria-label="More: Final">+</button>
+            </div>
+          </div>
+      </div>
+    </div>
+
+    <button class="btn big">Create schedule</button>
+  </form>
+</App>
+
+<script>
+  import { $, api, avatar, esc } from "../lib/ui";
+
+  const form = $<HTMLFormElement>("#form");
+  const state = await api("/state");
+
+  // by family name, then first name, as on the website (loadPlayersByFamilyName)
+  const split = (name: string) => {
+    const [first, ...family] = name.trim().split(/\s+/);
+    return { first, family: family.join(" ") };
+  };
+  const byFamilyName = ([, a]: [string, string], [, b]: [string, string]) =>
+    split(a).family.localeCompare(split(b).family, "hu") ||
+    split(a).first.localeCompare(split(b).first, "hu");
+
+  $("#players").innerHTML = Object.entries(state.players as Record<string, string>)
+    .sort(byFamilyName)
+    .map(([id, name]) =>
+      `<label><input type="checkbox" name="players" value="${esc(id)}">${avatar(id)}<span>${esc(name)}</span></label>`
+    )
+    .join("");
+
+  (form.elements.namedItem("date") as HTMLInputElement).value = state.today;
+  (form.elements.namedItem("number") as HTMLInputElement).value = state.nextNumber;
+
+  form.addEventListener("change", () => {
+    // only matters when there are markers at all
+    const input = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+    input("self_marking").disabled = !input("markers").checked;
+    $("#bronze-legs").hidden = !input("bronze").checked;
+    $("#count").textContent = `${new FormData(form).getAll("players").length} SELECTED`;
+  });
+
+  form.addEventListener("click", (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-step]");
+    if (!button) return;
+    const input = button.parentElement!.querySelector("input")!;
+    button.dataset.step === "1" ? input.stepUp() : input.stepDown();
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const button = form.querySelector<HTMLButtonElement>("button")!;
+    button.disabled = true;
+    button.textContent = "Scheduling…";
+    try {
+      const { id } = await api("/rounds", "POST", {
+        ...Object.fromEntries(data),
+        players: data.getAll("players"),
+      });
+      location.href = `/round/${id}`;
+    } catch {
+      button.disabled = false;
+      button.textContent = "Create schedule";
+    }
+  });
+</script>

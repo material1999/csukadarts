@@ -1,251 +1,271 @@
-"""The web interface. It only listens on this computer."""
+"""
+The local server: a JSON API plus the built Astro pages (tournament/web).
+It only listens on this computer.
+"""
 
 import datetime
-from urllib.parse import quote, urlsplit
+from urllib.parse import urlsplit
 
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
-from fastapi.templating import Jinja2Templates
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import core, repo, schedule
+
+WEB_DIST = repo.APP_DIR.parent / "web" / "dist"
 
 app = FastAPI(title="CsukaDarts tournament")
 app.add_middleware(
     TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"]
 )
-app.mount("/static", StaticFiles(directory=repo.APP_DIR / "static"), "static")
-templates = Jinja2Templates(directory=repo.APP_DIR / "templates")
+app.mount(
+    "/_astro", StaticFiles(directory=WEB_DIST / "_astro", check_dir=False), "astro"
+)
 
 
 @app.middleware("http")
 async def same_origin_only(request: Request, call_next):
-    """Other websites open in the browser must not be able to post here."""
+    """Other websites open in the browser must not be able to change data."""
     origin = request.headers.get("origin")
-    if request.method == "POST" and origin \
+    if request.method not in ("GET", "HEAD") and origin \
             and urlsplit(origin).netloc != request.headers.get("host"):
         return PlainTextResponse("Forbidden", status_code=403)
     return await call_next(request)
 
 
-def page(request, name, **context):
-    names = repo.players()
-    return templates.TemplateResponse(request, name, {
-        "names": names,
-        "name": lambda player: names.get(player, player),
-        "error": request.query_params.get("error"),
-        **context,
-    })
+@app.exception_handler(core.RoundError)
+def rule_broken(request: Request, error: core.RoundError):
+    return JSONResponse({"error": str(error)}, status_code=400)
 
 
-def redirect(url, error=None):
-    if error:
-        url += f"?error={quote(str(error))}"
-    return RedirectResponse(url, status_code=303)
+@app.exception_handler(OSError)
+def file_problem(request: Request, error: OSError):
+    return JSONResponse({"error": f"Could not write: {error}"}, status_code=500)
 
 
-@app.get("/", response_class=HTMLResponse)
-def index(request: Request):
+@app.exception_handler(KeyError)
+@app.exception_handler(TypeError)
+@app.exception_handler(ValueError)
+def bad_request(request: Request, error: Exception):
+    return JSONResponse({"error": "Fill in every field."}, status_code=400)
+
+
+# -------------------------
+# Pages
+# -------------------------
+
+def page(name):
+    path = WEB_DIST / name / "index.html"
+    if not path.exists():
+        return PlainTextResponse(
+            "The interface is not built yet. Start the app with "
+            "start.command or start.bat.", status_code=503)
+    # always fetch the newest build
+    return FileResponse(path, headers={"cache-control": "no-cache"})
+
+
+@app.get("/")
+def index_page():
+    return page("")
+
+
+@app.get("/new")
+def new_page():
+    return page("new")
+
+
+@app.get("/round/{round_id}")
+def round_page(round_id: int):
+    return page("round")
+
+
+@app.get("/history/{season}/{number}")
+def history_page(season: int, number: int):
+    return page("history")
+
+
+# -------------------------
+# Data
+# -------------------------
+
+@app.get("/api/state")
+def state():
+    today = datetime.date.today()
     with core.connect() as db:
         local = [
             {**dict(row), "finished": core.finished(db, row["id"])}
             for row in core.list_rounds(db)
         ]
-    mine = {(r["season"], r["number"]) for r in local}
-    past = {}
-    for season, number in repo.past_rounds():
-        if (season, number) not in mine:
-            past.setdefault(season, []).append(
-                (number, repo.round_date(season, number))
-            )
-    return page(request, "index.html", rounds=local, past=past)
+        number = core.next_number(db, today.year)
+
+    return {
+        "players": repo.players(),
+        "today": today.isoformat(),
+        "nextNumber": number,
+        "rounds": local,
+        "past": [
+            {"season": s, "number": n, "date": repo.round_date(s, n)}
+            for s, n in repo.past_rounds()
+        ],
+    }
 
 
-@app.get("/history/{season}/{number}", response_class=HTMLResponse)
-def history(request: Request, season: int, number: int):
+@app.get("/api/history/{season}/{number}")
+def history(season: int, number: int):
     data = repo.past_round(season, number)
     if data is None:
-        return redirect("/", "This round does not exist.")
-    return page(request, "history.html", season=season, number=number, **data)
+        raise core.RoundError("This round does not exist.")
+    return {
+        "season": season, "number": number, "players": repo.players(),
+        "newest": repo.past_rounds()[0] == (season, number), **data,
+    }
 
 
-@app.get("/new", response_class=HTMLResponse)
-def new_round(request: Request):
-    today = datetime.date.today()
+@app.delete("/api/history/{season}/{number}")
+def delete_history(season: int, number: int):
     with core.connect() as db:
-        number = core.next_number(db, today.year)
-    return page(request, "new.html", today=today.isoformat(), number=number)
+        files, warnings = core.delete_past_round(db, season, number)
+    return {"files": files, "warnings": warnings}
 
 
-@app.post("/new")
-async def create(request: Request):
-    form = await request.form()
-    try:
-        date = form.get("date", "")
-        with core.connect() as db:
-            round_id = core.create_round(
-                db,
-                season=int(date[:4]),
-                number=int(form["number"]),
-                date=date,
-                player_ids=form.getlist("players"),
-                boards=int(form["boards"]),
-                group_legs=int(form["group_legs"]),
-                semi_legs=int(form["semi_legs"]),
-                final_legs=int(form["final_legs"]),
-                bronze="bronze" in form,
-                markers="markers" in form,
-            )
-    except (ValueError, KeyError) as error:
-        return redirect("/new", error)
-    return redirect(f"/round/{round_id}")
-
-
-@app.get("/round/{round_id}", response_class=HTMLResponse)
-def show_round(request: Request, round_id: int):
-    try:
-        with core.connect() as db:
-            round_row = core.get_round(db, round_id)
-            entries = core.round_players(db, round_id)
-            all_matches = core.matches(db, round_id)
-            context = dict(
-                round=round_row,
-                matches=all_matches,
-                queue=core.queue(db, round_id),
-                table=core.group_table(db, round_id),
-                ties=[
-                    tie for tie in core.level_ties(db, round_id)
-                    if tie["position"] <= 6
-                ],
-                bonus=core.bonuses(db, round_id),
-                finished=core.finished(db, round_id),
-            )
-    except core.RoundError as error:
-        return redirect("/", error)
-
-    in_round = [r["player_id"] for r in entries]
+def snapshot(db, round_id):
+    """Everything the round page shows."""
+    round_row = core.get_round(db, round_id)
+    entries = core.round_players(db, round_id)
     active = [r["player_id"] for r in entries if r["active"]]
-    group = [m for m in all_matches if m["phase"] == "group"]
-    return page(
-        request, "round.html",
-        players=in_round,
-        active=active,
-        group_done=all(m["s1"] is not None for m in group),
-        played=sum(m["s1"] is not None for m in group),
-        total=len(group),
-        knockout=[m for m in all_matches if m["phase"] != "group"],
-        boards_used=schedule.active_boards(
-            len(active), round_row["boards"], round_row["markers"]
-        ),
-        exported=repo.round_date(
+    return {
+        "round": dict(round_row),
+        "names": repo.players(),
+        "players": [r["player_id"] for r in entries],
+        "active": active,
+        "matches": core.matches(db, round_id),
+        "queue": core.queue(db, round_id),
+        "table": core.group_table(db, round_id),
+        "ties": [
+            tie for tie in core.level_ties(db, round_id)
+            if tie["position"] <= 6 and not tie["resolved"]
+        ],
+        "bonus": core.bonuses(db, round_id),
+        "finished": core.finished(db, round_id),
+        "exported": repo.round_date(
             round_row["season"], round_row["number"]
         ) == round_row["date"],
-        **context,
-    )
+        "boardsUsed": schedule.active_boards(
+            len(active), round_row["boards"], round_row["markers"],
+            round_row["self_marking"]
+        ),
+    }
+
+
+@app.get("/api/rounds/{round_id}")
+def show_round(round_id: int):
+    with core.connect() as db:
+        return snapshot(db, round_id)
+
+
+@app.post("/api/rounds")
+async def create(request: Request):
+    data = await request.json()
+    date = str(data["date"])
+    with core.connect() as db:
+        round_id = core.create_round(
+            db,
+            season=int(date[:4]),
+            number=int(data["number"]),
+            date=date,
+            player_ids=list(data["players"]),
+            boards=int(data["boards"]),
+            group_legs=int(data["group_legs"]),
+            semi_legs=int(data["semi_legs"]),
+            final_legs=int(data["final_legs"]),
+            bronze=bool(data.get("bronze")),
+            bronze_legs=int(data["bronze_legs"]) if data.get("bronze_legs") else None,
+            markers=bool(data.get("markers")),
+            self_marking=bool(data.get("self_marking")),
+        )
+    return {"id": round_id}
 
 
 def act(round_id, action, *args, **kwargs):
-    """Run one change and go back to the round."""
-    try:
-        with core.connect() as db:
-            core.get_round(db, round_id)
-            action(db, round_id, *args, **kwargs)
-    except core.RoundError as error:
-        return redirect(f"/round/{round_id}", error)
-    return redirect(f"/round/{round_id}")
+    """Run one change and return the new state of the round."""
+    with core.connect() as db:
+        core.get_round(db, round_id)
+        action(db, round_id, *args, **kwargs)
+        return snapshot(db, round_id)
 
 
-@app.post("/round/{round_id}/match/{match_id}/result")
+@app.post("/api/rounds/{round_id}/matches/{match_id}/result")
 async def result(request: Request, round_id: int, match_id: int):
-    form = await request.form()
-    try:
-        s1, s2 = (int(v) for v in form["score"].split("-"))
-    except (KeyError, ValueError):
-        return redirect(f"/round/{round_id}", "Choose a score.")
-    return act(round_id, core.set_result, match_id, s1, s2)
+    data = await request.json()
+    return act(round_id, core.set_result, match_id, int(data["s1"]), int(data["s2"]))
 
 
-@app.post("/round/{round_id}/match/{match_id}/clear")
+@app.post("/api/rounds/{round_id}/matches/{match_id}/clear")
 def clear(round_id: int, match_id: int):
     return act(round_id, core.clear_result, match_id)
 
 
-@app.post("/round/{round_id}/match/{match_id}/marker")
+@app.post("/api/rounds/{round_id}/matches/{match_id}/marker")
 async def marker(request: Request, round_id: int, match_id: int):
-    form = await request.form()
-    return act(round_id, core.set_marker, match_id, form.get("marker", ""))
+    data = await request.json()
+    return act(round_id, core.set_marker, match_id, data.get("marker"))
 
 
-@app.post("/round/{round_id}/180")
+@app.post("/api/rounds/{round_id}/180")
 async def one80(request: Request, round_id: int):
-    form = await request.form()
-    action = core.remove_180 if form.get("undo") else core.add_180
-    return act(round_id, action, form.get("player") or form.get("undo"))
+    data = await request.json()
+    action = core.remove_180 if data.get("undo") else core.add_180
+    return act(round_id, action, data["player"])
 
 
-@app.post("/round/{round_id}/checkout")
+@app.post("/api/rounds/{round_id}/checkouts")
 async def checkout(request: Request, round_id: int):
-    form = await request.form()
-    try:
-        value = int(form["value"])
-    except (KeyError, ValueError):
-        return redirect(f"/round/{round_id}", "Enter the checkout value.")
-    return act(round_id, core.add_checkout, form.get("player"), value)
+    data = await request.json()
+    return act(round_id, core.add_checkout, data["player"], int(data["value"]))
 
 
-@app.post("/round/{round_id}/checkout/{bonus_id}/delete")
+@app.delete("/api/rounds/{round_id}/checkouts/{bonus_id}")
 def delete_checkout(round_id: int, bonus_id: int):
     return act(round_id, core.remove_checkout, bonus_id)
 
 
-@app.post("/round/{round_id}/tie")
+@app.post("/api/rounds/{round_id}/tie")
 async def tie(request: Request, round_id: int):
-    form = await request.form()
-    try:
-        ranks = {
-            key.removeprefix("rank_"): int(value)
-            for key, value in form.items() if key.startswith("rank_")
-        }
-    except ValueError:
-        return redirect(f"/round/{round_id}", "Choose a place for each player.")
+    data = await request.json()
+    ranks = {player: int(rank) for player, rank in data["ranks"].items()}
     return act(round_id, core.resolve_tie, ranks)
 
 
-@app.post("/round/{round_id}/players")
+@app.post("/api/rounds/{round_id}/players")
 async def players(request: Request, round_id: int):
-    form = await request.form()
+    data = await request.json()
     return act(
         round_id, core.change_players,
-        add=form.get("add") or None, remove=form.get("remove") or None,
+        add=data.get("add"), remove=data.get("remove"),
     )
 
 
-@app.post("/round/{round_id}/export", response_class=HTMLResponse)
-def export(request: Request, round_id: int):
-    try:
-        with core.connect() as db:
-            round_row = core.get_round(db, round_id)
-            files, warnings = core.export_round(db, round_id)
-    except (core.RoundError, OSError) as error:
-        return redirect(f"/round/{round_id}", error)
-    return page(
-        request, "exported.html",
-        round=round_row, files=files, warnings=warnings,
-    )
+@app.post("/api/rounds/{round_id}/export")
+def export(round_id: int):
+    with core.connect() as db:
+        files, warnings = core.export_round(db, round_id)
+        return {**snapshot(db, round_id), "files": files, "warnings": warnings}
 
 
-@app.post("/round/{round_id}/delete")
-def delete(round_id: int):
-    try:
+@app.delete("/api/rounds/{round_id}")
+def delete(round_id: int, files: bool = False):
+    """files=true also undoes the export; otherwise the files are kept."""
+    if files:
         with core.connect() as db:
-            round_row = core.get_round(db, round_id)
-            core.delete_round(db, round_id)
-    except core.RoundError as error:
-        return redirect("/", error)
+            changed, warnings = core.delete_round_and_files(db, round_id)
+        return {"next": "/", "files": changed, "warnings": warnings}
+
+    with core.connect() as db:
+        row = core.get_round(db, round_id)
+        core.delete_round(db, round_id)
 
     # an exported round is still there, in the files
-    season, number = round_row["season"], round_row["number"]
-    if repo.round_date(season, number) == round_row["date"]:
-        return redirect(f"/history/{season}/{number}")
-    return redirect("/")
+    season, number = row["season"], row["number"]
+    exported = repo.round_date(season, number) == row["date"]
+    return {"next": f"/history/{season}/{number}" if exported else "/"}
