@@ -33,13 +33,16 @@ app in `app/` serves it and holds the round logic.
 
 ## Running the matches
 
-- **Suggested Matches** favours those who have played the fewest matches, and
-  refills as matches start (some may then share a player, so you choose one). Pick
+- **Suggested Matches** favours those who have played the fewest matches (then the
+  order of the match table), and refills
+  as matches start (some may then share a player, so you choose one). Pick
   a board to start on (the recommended one is in black) and the match moves
-  **On the Boards**, where you enter its result. **Skip** suggests another.
-- Any unplayed match can be started on any board, or its result entered, from
-  the **Matches** list (**Start / Enter**). A match in play is never
-  bumped: taken boards and busy players can't be picked. **Not playing** puts a started match back.
+  **On the Boards**, where you enter its result.
+- Any unplayed match can be started on any board from the **Matches** list
+  (**Start**). Results are entered **On the Boards**; once played, a match can be
+  corrected (**Edit**) or cleared (**×**) in the list. A match in play is never
+  bumped: taken boards and busy players can't be picked. **Not playing** puts a
+  started match back.
 - Adding or removing a late or leaving player (**Manage Round**) reschedules the unplayed matches. A player who leaves has all their results
   deleted and drops out of the standings. Matches in play
   stay (group stage only).

@@ -270,6 +270,18 @@ class RoundTest(CopyOfRepo):
                 core.start_match(db, rid, first["id"], board)
                 core.set_result(db, rid, first["id"], 2, 0)
 
+    def test_suggestions_follow_the_match_table(self):
+        with core.connect() as db:
+            rid = self.new_round(db, count=9)
+            table = [m["id"] for m in core.matches(db, rid)]
+            before = [m["id"] for m in core.suggestions(db, rid)]
+            self.assertEqual(before, sorted(before, key=table.index))
+            self.assertEqual(before[0], table[0])
+            # starting one leaves the others where they were, moved up a place
+            core.start_match(db, rid, before[0], 1)
+            after = [m["id"] for m in core.suggestions(db, rid)]
+            self.assertEqual(after[:len(before) - 1], before[1:])
+
     def test_start_rules_and_stop(self):
         with core.connect() as db:
             rid = self.new_round(db, count=8)
@@ -412,33 +424,6 @@ class RoundTest(CopyOfRepo):
         data = repo.past_round(2030, 1)
         self.assertNotIn(
             leaver, [p for m in data["matches"] for p in (m["p1"], m["p2"])])
-
-    def test_skip_suggests_another_match(self):
-        with core.connect() as db:
-            rid = self.new_round(db, count=9)
-            board = core.suggestions(db, rid)[0]["board"]
-            seen = []
-            for _ in range(5):
-                suggested = {m["board"]: m for m in core.suggestions(db, rid)}
-                seen.append(suggested[board]["id"])
-                core.skip_match(db, rid, seen[-1])
-                self.assert_nobody_twice(core.suggestions(db, rid))
-            self.assertEqual(len(set(seen)), len(seen))
-            self.assertEqual(len(core.matches(db, rid)), 36)
-
-    def test_skip_with_nobody_else_free(self):
-        with core.connect() as db:
-            rid = self.new_round(db)
-            core.change_players(db, rid, add=self.ids[6], seed=1)
-            core.change_players(db, rid, remove=self.ids[6], seed=1)
-            rid = core.create_round(
-                db, 2030, 2, "2030-01-05", self.ids[:4], 2, seed=1)
-            first, second = core.suggestions(db, rid)
-            core.start_match(db, rid, first["id"], first["board"])
-            before = core.matches(db, rid)
-            with self.assertRaises(core.RoundError):
-                core.skip_match(db, rid, second["id"])
-            self.assertEqual(core.matches(db, rid), before)
 
     def test_matches_in_play_stay_when_players_change(self):
         with core.connect() as db:

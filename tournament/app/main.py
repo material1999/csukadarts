@@ -228,11 +228,6 @@ def stop(round_id: int, match_id: int):
     return act(round_id, core.stop_match, match_id)
 
 
-@app.post("/api/rounds/{round_id}/matches/{match_id}/skip")
-def skip(round_id: int, match_id: int):
-    return act(round_id, core.skip_match, match_id)
-
-
 @app.post("/api/rounds/{round_id}/180")
 async def one80(request: Request, round_id: int):
     data = await request.json()

@@ -125,9 +125,9 @@ const links = [
   }
 
   /** One button per free board, the recommended one in black. */
-  const startButtons = (match: number | string, suggested?: number) =>
+  const startButtons = (match: number | string, suggested?: number, word = "") =>
     Array.from({ length: state.round.boards }, (_, i) => i + 1).map((board) =>
-      `<button class="btn ${board === suggested ? "" : "ghost"}" data-action="start" data-match="${match}" data-board="${board}" aria-label="Start on board ${board}" ${state.openBoards.includes(board) ? "" : `disabled title="Board ${board} is taken"`}>${board}</button>`
+      `<button class="btn ${board === suggested ? "" : "ghost"}" data-action="start" data-match="${match}" data-board="${board}" aria-label="Start on board ${board}" ${state.openBoards.includes(board) ? "" : `disabled title="Board ${board} is taken"`}>${word}${board}</button>`
     ).join("");
 
   function draw() {
@@ -227,7 +227,6 @@ const links = [
         <span class="phase">${esc(m.phase)}</span>
         ${contender(m.p1, m.p1_played, "home")}<span class="vs">VS</span>${contender(m.p2, m.p2_played, "away")}
         <span class="start-on">Board ${startButtons(m.id, m.board)}</span>
-        <span class="skip">${m.phase === "group" ? `<button class="edit" data-action="skip" data-match="${m.id}" title="Suggest another match">Skip</button>` : ""}</span>
       </li>`;
     }).join("");
 
@@ -260,22 +259,24 @@ const links = [
       const tag = m.playing ? `Playing · B${m.board}` : m.phase === "group" ? `#${m.turn}` : m.phase;
       // nothing in play can be bumped: busy boards and busy players can't start
       const busy = state.live.filter((l: any) => [l.p1, l.p2].some((p) => p === m.p1 || p === m.p2));
-      const starts = m.s1 !== null || m.playing ? ""
-        : busy.length
+      const starts = busy.length
           ? `<span class="start-on">${busy.map((l: any) => {
               const who = [m.p1, m.p2].filter((p) => p === l.p1 || p === l.p2).map((p) => esc(name(p))).join(" and ");
               return `${who} playing on board ${l.board}`;
             }).join(" · ")}</span>`
-          : `<span class="start-on">Start on board ${startButtons(key)}</span>`;
+          : `<span class="start-on">${startButtons(key, undefined, "Board ")}</span>`;
 
       const remove = m.s1 === null ? "" : `
         <button class="remove" data-action="clear" data-match="${key}" title="Delete result" aria-label="Delete the result of ${esc(name(m.p1))} vs ${esc(name(m.p2))}"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>`;
-      const extra = `
+      // from here a match is only started, or a finished one corrected;
+      // results of matches in play are entered on their board
+      const extra = m.playing ? `<span class="row-actions"></span>` : `
         <span class="row-actions">
-          <button class="edit" data-action="toggle" data-match="${key}">${open.has(key) ? "Close" : m.s1 !== null ? "Edit" : m.playing ? "Enter" : "Start / Enter"}</button>${remove}
+          <button class="edit" data-action="toggle" data-match="${key}">${open.has(key) ? "Close" : m.s1 !== null ? "Edit" : "Start"}</button>${remove}
         </span>
-        ${open.has(key) ? `<div class="editor">${scoreButtons(m)}${m.s1 === null ? `<div class="starts">${starts}</div>` : ""}</div>` : ""}`;
-      return `<li>${matchLine(m, name, tag, extra)}</li>`;
+        ${open.has(key) ? `<div class="editor">${m.s1 !== null ? scoreButtons(m) : `<div class="starts">${starts}</div>`}</div>` : ""}`;
+      // while the round runs, what has been played stands apart from what is left
+      return `<li class="${m.s1 !== null && !state.finished ? "done" : ""}">${matchLine(m, name, tag, extra)}</li>`;
     }).join("");
 
     // ---- manage ----------------------------------------------------
@@ -324,7 +325,6 @@ const links = [
       const m = state.matches.find((x: any) => String(x.id) === match);
       if (confirm(`Delete the result ${name(m.p1)} ${m.s1}–${m.s2} ${name(m.p2)}?`)) send(`/matches/${match}/clear`);
     }
-    else if (action === "skip") send(`/matches/${match}/skip`);
     else if (action === "start") {
       open.delete(match!);
       send(`/matches/${match}/start`, "POST", { board });

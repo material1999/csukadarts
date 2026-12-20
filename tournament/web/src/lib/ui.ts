@@ -60,7 +60,7 @@ export function groupTable(table: any[], name: (id: string) => string) {
   const rows = table.map((row, index) => {
     const rank = row["#"] <= 4 ? `<span class="rank-badge">${row["#"]}</span>` : `<span class="rank-plain">${row["#"]}</span>`;
     const cut = index === 4
-      ? `<tr class="cutoff"><td colspan="9"><span>Top 4 advance to the semi-finals</span></td></tr>`
+      ? `<tr class="cutoff"><td colspan="9"><span><b>Top 4 advance to the semi-finals</b></span></td></tr>`
       : "";
     return `${cut}
       <tr class="dt-tr">

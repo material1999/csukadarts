@@ -46,7 +46,6 @@ CREATE TABLE IF NOT EXISTS matches (
     p2 TEXT NOT NULL,
     s1 INTEGER,
     s2 INTEGER,
-    skipped INTEGER NOT NULL DEFAULT 0,
     playing INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS bonuses (
@@ -93,15 +92,16 @@ def _migrate(db):
         return [r["name"] for r in db.execute(f"PRAGMA table_info({table})")]
 
     for table, column in (
-        ("rounds", "bronze_legs"), ("matches", "skipped"), ("matches", "playing")
+        ("rounds", "bronze_legs"), ("matches", "playing")
     ):
         if column not in columns(table):
             db.execute(
                 f"ALTER TABLE {table} ADD COLUMN {column} INTEGER NOT NULL DEFAULT 0")
 
-    # markers were removed
+    # markers and skipping were removed
     for table, column in (
-        ("rounds", "markers"), ("rounds", "self_marking"), ("matches", "marker")
+        ("rounds", "markers"), ("rounds", "self_marking"), ("matches", "marker"),
+        ("matches", "skipped"),
     ):
         if column in columns(table):
             db.execute(f"ALTER TABLE {table} DROP COLUMN {column}")
@@ -345,7 +345,8 @@ def _games(matches_):
 def suggestions(db, round_id):
     """
     One match per board of the round, if there are that many, using only people
-    who aren't playing: those who have had the fewest matches come first.
+    who aren't playing: those who have had the fewest matches come first, and
+    between equals the one higher up in the match table.
     Matches that could all run side by side are picked first; any room left is
     filled with alternatives. The board is only a recommendation (the free one
     the two have used least), None while all are taken. Nothing is stored until
@@ -361,11 +362,9 @@ def suggestions(db, round_id):
     waiting = sorted(
         (m for m in all_matches if m["s1"] is None and not m["playing"]),
         key=lambda m: (
-            m["skipped"],
             PHASE_ORDER[m["phase"]],
             games[m["p1"]] + games[m["p2"]],
-            max(games[m["p1"]], games[m["p2"]]),
-            m["turn"],
+            m["turn"],  # then board, the order `matches` already has
         ),
     )
 
@@ -610,33 +609,13 @@ def start_match(db, round_id, match_id, board):
         raise RoundError("One of these players is busy on another board.")
 
     db.execute(
-        "UPDATE matches SET playing = 1, board = ?, skipped = 0 WHERE id = ?",
-        (board, match_id))
+        "UPDATE matches SET playing = 1, board = ? WHERE id = ?", (board, match_id))
 
 
 def stop_match(db, round_id, match_id):
     """Started by mistake: back among the matches still to play."""
     _get_match(db, round_id, match_id)
     db.execute("UPDATE matches SET playing = 0 WHERE id = ?", (match_id,))
-
-
-def skip_match(db, round_id, match_id):
-    """
-    Suggest something else for this board. Skipped matches are offered last,
-    so skipping again goes through all the choices.
-    """
-    current = {m["id"] for m in suggestions(db, round_id)}
-    if match_id not in current:
-        raise RoundError("That match is no longer suggested. Reload the page.")
-    old = _get_match(db, round_id, match_id)["skipped"]
-
-    db.execute(
-        "UPDATE matches SET skipped = 1 + (SELECT MAX(skipped) FROM matches"
-        " WHERE round_id = ?) WHERE id = ?", (round_id, match_id))
-    if match_id in {m["id"] for m in suggestions(db, round_id)}:
-        db.execute("UPDATE matches SET skipped = ? WHERE id = ?", (old, match_id))
-        raise RoundError(
-            "No other match can start right now, as everyone else is playing.")
 
 
 def sync(db, round_id):
