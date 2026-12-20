@@ -56,10 +56,15 @@ export function groupTable(table: any[], name: (id: string) => string) {
     .map((h, i) => `<th class="dt-th" data-align="${i < 2 ? "left" : "center"}">${h}</th>`)
     .join("");
 
-  const rows = table.map((row) => {
-    return `
-      <tr class="dt-tr ${row["#"] <= 4 ? "qualify" : ""}">
-        <td class="dt-td" data-muted>#${row["#"]}</td>
+  // the top 4 advance: black ranks, and a line under 4th when someone is below it
+  const rows = table.map((row, index) => {
+    const rank = row["#"] <= 4 ? `<span class="rank-badge">${row["#"]}</span>` : `<span class="rank-plain">${row["#"]}</span>`;
+    const cut = index === 4
+      ? `<tr class="cutoff"><td colspan="9"><span>Top 4 advance to the semi-finals</span></td></tr>`
+      : "";
+    return `${cut}
+      <tr class="dt-tr">
+        <td class="dt-td" data-muted>${rank}</td>
         <td class="dt-td"><span class="dt-player">${avatar(row.player_id)}<span>${esc(name(row.player_id))}</span></span></td>
         <td class="dt-td" data-align="center" data-bold>${row.matches_won}</td>
         <td class="dt-td" data-align="center">${row.matches_played}</td>

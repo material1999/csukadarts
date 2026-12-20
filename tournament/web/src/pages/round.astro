@@ -38,8 +38,8 @@ const links = [
     </div>
 
     <div id="next-block">
-      <PageSection id="up-next" eyebrow="UP NEXT" title="Suggested Matches" spaced />
-      <div id="suggestions" class="boards"></div>
+      <p id="up-next" class="eyebrow minor-heading">SUGGESTED NEXT</p>
+      <ul id="suggestions" class="suggest-list"></ul>
     </div>
 
     <PageSection id="standings" eyebrow="GROUP STAGE" title="Standings" spaced />
@@ -188,12 +188,12 @@ const links = [
       </article>`;
 
     // an empty slot: invisible copy of a card, so it takes exactly the same room
-    const blank = (title: string, message: string, rows: string, detail = "") =>
+    const blank = (title: string, message: string, rows: string) =>
       `<article class="board waiting placeholder">
         <header><span>${esc(title)}</span></header>
         <div class="board-body">
           <div class="ghost-content" aria-hidden="true">
-            <div class="versus">${`<div class="versus-player"><span class="big-avatar"></span><b>&nbsp;</b>${detail}</div>`.repeat(2)}</div>
+            <div class="versus">${`<div class="versus-player"><span class="big-avatar"></span><b>&nbsp;</b></div>`.repeat(2)}</div>
             ${rows}
           </div>
           <p class="empty">${esc(message)}</p>
@@ -217,18 +217,18 @@ const links = [
     }).join("");
 
     $("#next-block").hidden = state.finished;
-    const empty = "No match can start until a player is free";
+    // compact rows, so that the matches being played stand out; always one per board
+    const contender = (id: string, played: number, cls: string) =>
+      `<span class="contender ${cls}">${avatar(id, "small-avatar")}<span><b>${esc(name(id))}</b><small>${played} played</small></span></span>`;
     $("#suggestions").innerHTML = allBoards.map((_, i) => {
       const m = state.suggestions[i];
-      return m
-        ? card(m, m.board ? `SUGGESTED BOARD ${m.board}` : "UP NEXT", "waiting", `
-            <div class="board-tools">
-              <span class="start-on">Board ${startButtons(m.id, m.board)}</span>
-              ${m.phase === "group" ? `<button class="edit" data-action="skip" data-match="${m.id}" title="Suggest another match">Skip</button>` : ""}
-            </div>`)
-        : blank("NO SUGGESTION", empty,
-            `<div class="board-tools"><span class="btn">&nbsp;</span></div>`,
-            `<span class="dt-detail">&nbsp;</span>`);
+      if (!m) return `<li class="none">No match can start until a player is free</li>`;
+      return `<li>
+        <span class="phase">${esc(m.phase)}</span>
+        ${contender(m.p1, m.p1_played, "home")}<span class="vs">VS</span>${contender(m.p2, m.p2_played, "away")}
+        <span class="start-on">Board ${startButtons(m.id, m.board)}</span>
+        <span class="skip">${m.phase === "group" ? `<button class="edit" data-action="skip" data-match="${m.id}" title="Suggest another match">Skip</button>` : ""}</span>
+      </li>`;
     }).join("");
 
     $("#table").innerHTML = groupTable(state.table, name);
