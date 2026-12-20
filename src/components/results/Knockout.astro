@@ -52,7 +52,9 @@ const visible = columns.filter((c) => c.matches.length > 0);
             <div class:list={["match", column.final && "final"]}>
               {match.players.map((p: any) => (
                 <div class:list={["player", p.won && "won"]}>
-                  <img src={p.avatar} alt="" width="24" height="24" />
+                  <a class="avatar" href={`/players/${p.id}`} tabindex="-1" aria-hidden="true">
+                    <img src={p.avatar} alt="" width="24" height="24" />
+                  </a>
                   <a class="name" href={`/players/${p.id}`}>{p.name}</a>
                   <span class="score">{p.score}</span>
                 </div>
@@ -112,6 +114,11 @@ const visible = columns.filter((c) => c.matches.length > 0);
 
   .player + .player {
     border-top: 1px solid var(--border);
+  }
+
+  .avatar {
+    display: flex;
+    flex-shrink: 0;
   }
 
   .player img {

@@ -1,9 +1,7 @@
 ---
 /** Two players, their record and the share of wins as a split bar. */
 import {
-  getPlayer,
   getPlayerName,
-  getPlayerNickname,
   getAvatarUrl,
 } from "../../lib/players";
 
@@ -18,7 +16,6 @@ const side = async (id: string, wins: number, legs: number) => ({
   wins,
   legs,
   name: getPlayerName(id),
-  nickname: getPlayerNickname(id),
   avatar: await getAvatarUrl(id, 200),
 });
 
@@ -37,7 +34,6 @@ const draws = 100 - meShare - oppShare;
       <img src={me.avatar} alt="" width="100" height="100" />
     </a>
     <a href={`/players/${me.id}`} class="name">{me.name}</a>
-    <span class="nick">{me.nickname}</span>
   </div>
 
   <div class="score">
@@ -66,7 +62,6 @@ const draws = 100 - meShare - oppShare;
       <img src={opponent.avatar} alt="" width="100" height="100" />
     </a>
     <a href={`/players/${opponent.id}`} class="name">{opponent.name}</a>
-    <span class="nick">{opponent.nickname}</span>
   </div>
 </div>
 
@@ -125,11 +120,6 @@ const draws = 100 - meShare - oppShare;
 
   .side:has(.avatar:hover, .name:hover) .name {
     text-decoration: underline;
-  }
-
-  .nick {
-    color: var(--muted);
-    font-size: 12px;
   }
 
   .score {

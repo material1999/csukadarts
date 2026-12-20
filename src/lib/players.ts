@@ -135,9 +135,6 @@ export const getPlayer = (id: string) =>
 export const getPlayerName = (id: string) =>
   getPlayer(id)?.player || id;
 
-export const getPlayerNickname = (id: string) =>
-  getPlayer(id)?.nickname || "";
-
 // ============================================================
 // Avatars
 // ============================================================

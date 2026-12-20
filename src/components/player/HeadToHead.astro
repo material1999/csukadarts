@@ -1,10 +1,6 @@
 ---
 import DataTable from "../DataTable.astro";
-import {
-  getPlayerName,
-  getPlayerNickname,
-  getAvatarUrl,
-} from "../../lib/players";
+import { getPlayerName, getAvatarUrl } from "../../lib/players";
 import { formatPercent } from "../../lib/format";
 import { pairUrl } from "../../lib/urls";
 
@@ -52,7 +48,6 @@ const rows = await Promise.all(
       opponent: {
         id: opponentId,
         name: getPlayerName(opponentId),
-        detail: getPlayerNickname(opponentId),
         avatar: await getAvatarUrl(opponentId),
         href: `/players/${opponentId}`,
       },

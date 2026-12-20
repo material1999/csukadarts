@@ -40,8 +40,10 @@ const shade = (rate: number) =>
         {
           players.map((id) => (
             <th scope="col">
-              <img src={avatars[id]} alt="" width="24" height="24" />
-              <span>{initials(id)}</span>
+              <a class="column-link" href={`/players/${id}`} title={getPlayerName(id)} aria-label={getPlayerName(id)}>
+                <img src={avatars[id]} alt="" width="24" height="24" />
+                <span>{initials(id)}</span>
+              </a>
             </th>
           ))
         }
@@ -53,7 +55,9 @@ const shade = (rate: number) =>
         players.map((row) => (
           <tr>
             <th scope="row">
-              <img src={avatars[row]} alt="" width="24" height="24" />
+              <a href={`/players/${row}`} tabindex="-1" aria-hidden="true">
+                <img src={avatars[row]} alt="" width="24" height="24" />
+              </a>
               <a href={`/players/${row}`}>{getPlayerName(row)}</a>
             </th>
 
@@ -117,6 +121,25 @@ const shade = (rate: number) =>
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.08em;
+  }
+
+  /* a column header links to the player too */
+  .column-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .column-link img {
+    transition: transform 0.15s ease;
+  }
+
+  .column-link:hover img {
+    transform: scale(1.1);
+  }
+
+  .column-link:hover span {
+    text-decoration: underline;
   }
 
   thead th img {
