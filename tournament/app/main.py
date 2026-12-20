@@ -4,6 +4,7 @@ It only listens on this computer.
 """
 
 import datetime
+import mimetypes
 from urllib.parse import urlsplit
 
 from fastapi import FastAPI, Request
@@ -15,6 +16,11 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from . import core, repo, schedule
 
 WEB_DIST = repo.APP_DIR.parent / "web" / "dist"
+
+# Windows takes these from the registry, where .js is often plain text, and
+# browsers then refuse to run the pages' scripts
+mimetypes.add_type("text/javascript", ".js")
+mimetypes.add_type("text/css", ".css")
 
 app = FastAPI(title="CsukaDarts tournament")
 app.add_middleware(
