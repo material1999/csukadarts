@@ -241,7 +241,7 @@ class RoundTest(CopyOfRepo):
                 rid = core.create_round(
                     db, 2030, count, "2030-01-05", self.ids[:count], boards, seed=1)
                 self.assertFalse(core.live(db, rid))
-                self.assertEqual(len(core.suggestions(db, rid)), boards)
+                self.assertEqual(len(core.suggestions(db, rid)), 5)
                 while not core.finished(db, rid):
                     on_boards = self.start_all(db, rid)
                     self.assertTrue(on_boards)
@@ -277,10 +277,13 @@ class RoundTest(CopyOfRepo):
             before = [m["id"] for m in core.suggestions(db, rid)]
             self.assertEqual(before, sorted(before, key=table.index))
             self.assertEqual(before[0], table[0])
-            # starting one leaves the others where they were, moved up a place
-            core.start_match(db, rid, before[0], 1)
+            # starting one leaves those still possible where they were, on top
+            first, *others = core.suggestions(db, rid)
+            core.start_match(db, rid, first["id"], 1)
+            kept = [m["id"] for m in others
+                    if not {m["p1"], m["p2"]} & {first["p1"], first["p2"]}]
             after = [m["id"] for m in core.suggestions(db, rid)]
-            self.assertEqual(after[:len(before) - 1], before[1:])
+            self.assertEqual(after[:len(kept)], kept)
 
     def test_start_rules_and_stop(self):
         with core.connect() as db:
@@ -324,7 +327,7 @@ class RoundTest(CopyOfRepo):
                 startable = [
                     m for m in core.matches(db, rid)
                     if not {m["p1"], m["p2"]} & playing]
-                self.assertEqual(len(after), min(3, len(startable)))
+                self.assertEqual(len(after), min(5, len(startable)))
                 for m in after:
                     self.assertFalse({m["p1"], m["p2"]} & playing)
             # all boards taken: the last player has nobody to play

@@ -33,7 +33,7 @@ app in `app/` serves it and holds the round logic.
 
 ## Running the matches
 
-- **Suggested Matches** favours those who have played the fewest matches (then the
+- **Suggested Matches** (up to five) favours those who have played the fewest matches (then the
   order of the match table), and refills
   as matches start (some may then share a player, so you choose one). Pick
   a board to start on (the recommended one is in black) and the match moves

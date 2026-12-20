@@ -217,10 +217,10 @@ const links = [
     }).join("");
 
     $("#next-block").hidden = state.finished;
-    // compact rows, so that the matches being played stand out; always one per board
+    // compact rows, so that the matches being played stand out; always five, so the page keeps its height
     const contender = (id: string, played: number, cls: string) =>
       `<span class="contender ${cls}">${avatar(id, "small-avatar")}<span><b>${esc(name(id))}</b><small>${played} played</small></span></span>`;
-    $("#suggestions").innerHTML = allBoards.map((_, i) => {
+    $("#suggestions").innerHTML = Array.from({ length: 5 }, (_, i) => {
       const m = state.suggestions[i];
       if (!m) return `<li class="none">No match can start until a player is free</li>`;
       return `<li>

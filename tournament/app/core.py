@@ -342,13 +342,15 @@ def _games(matches_):
     return games
 
 
+SUGGESTIONS = 5
+
+
 def suggestions(db, round_id):
     """
-    One match per board of the round, if there are that many, using only people
-    who aren't playing: those who have had the fewest matches come first, and
+    Up to SUGGESTIONS matches, using only people who aren't playing: those who have had the fewest matches come first, and
     between equals the one higher up in the match table.
-    Matches that could all run side by side are picked first; any room left is
-    filled with alternatives. The board is only a recommendation (the free one
+    Enough that could run side by side to fill the boards are picked first, then
+    the next in line; all are listed in that order of priority. The board is only a recommendation (the free one
     the two have used least), None while all are taken. Nothing is stored until
     a match starts.
     """
@@ -370,14 +372,15 @@ def suggestions(db, round_id):
 
     busy = _playing(live(db, round_id))
     startable = [m for m in waiting if not {m["p1"], m["p2"]} & busy]
-    count = get_round(db, round_id)["boards"]
+    side_by_side = min(get_round(db, round_id)["boards"], SUGGESTIONS)
 
     chosen, taken = [], set()
     for match in startable:
-        if len(chosen) < count and not {match["p1"], match["p2"]} & taken:
+        if len(chosen) < side_by_side and not {match["p1"], match["p2"]} & taken:
             chosen.append(match)
             taken |= {match["p1"], match["p2"]}
-    chosen += [m for m in startable if m not in chosen][:count - len(chosen)]
+    chosen += [m for m in startable if m not in chosen][:SUGGESTIONS - len(chosen)]
+    chosen.sort(key=startable.index)
 
     free = free_boards(db, round_id)
     unused = list(free)
